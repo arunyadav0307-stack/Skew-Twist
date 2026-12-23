@@ -1,0 +1,29 @@
+[W1] C = v*e1S, e1 = 2 + 4x, N = 3n = 6, k = 1
+[W1] pairing table of the generator g = (0,0|0,0|2,4):
+     <g|g> = (phi1, phi2, phi3) = (0, 0, 0)   [all zero: pure v]
+[W1] true A-hull dim = 1; Omega-radical dim = 1 (Omega >= A-hull expected)
+[W1] Gram rank c = rank(Gamma) = k - dim(h_Omega) = 0; EA-CSS parameters: ((N=6, K=4, c=0; d_Q=1))_9
+[W1] EA-quantum-Singleton: K + 2(d_Q-1) = 4 <= N + c = 6
+[W1] NOTE: classical min distance of C is 2 but the QUANTUM distance
+       is d_Q = min wt(Omega-dual \ C) = 1 — the classical value is NOT the quantum one
+       (u-block vectors of weight 1 lie in the Omega-dual of any pure-v code).
+PASS - W1 hand example: pure-v code fully computed with quantum distance d_Q (not classical d) | h=1, r=0, K=4, d_Q=1
+[W2] CE1-type: C = span{(1|v)} over F4, N = 3:
+     true A-dual dim = 1 (expect 1 = span{(0|v)}); naive Euclidean dual of Phi(C) dim = 2 (expect 2)
+     true A-hull dim = 0 (expect 0); naive Euclidean hull dim = 1 — the naive Gray-map hull differs
+PASS - W2 ADVERSARIAL: naive Gray-map (Euclidean) hull != true A-hull | true hull=0, naive hull=1; duals 1 vs 2
+PASS - W3/W4/W5 F9 n=2 lam=3 split: invariance, hull, parameters, h_A <= h_Omega (60 codes) | failures: inv=0, hull=0, par=0, gray=0
+PASS - W3/W4/W5 F9 n=2 lam=4 field: invariance, hull, parameters, h_A <= h_Omega (60 codes) | failures: inv=0, hull=0, par=0, gray=0
+PASS - W3/W4/W5 F9 n=3 lam=1 self-dual-const: invariance, hull, parameters, h_A <= h_Omega (60 codes) | failures: inv=0, hull=0, par=0, gray=0
+PASS - W3/W4/W5 F4 n=2 lam=1 char2 non-semisimple: invariance, hull, parameters, h_A <= h_Omega (60 codes) | failures: inv=0, hull=0, par=0, gray=0
+PASS - W3/W4/W5 F4 n=3 lam=1 char2: invariance, hull, parameters, h_A <= h_Omega (60 codes) | failures: inv=0, hull=0, par=0, gray=0
+[W6] v*e1S: k=1, Gram rank c=0 (expect 0), K=4 (expect 4), classical d(C)=2 but QUANTUM d_Q=1
+[W6] v*e2S: k=1, Gram rank c=0 (expect 0), K=4 (expect 4), classical d(C)=2 but QUANTUM d_Q=1
+[W6] V: k=2, Gram rank c=0 (expect 0), K=2 (expect 2), classical d(C)=1 but QUANTUM d_Q=1
+[W6] NEGATIVE FINDING confirmed: pure-v self-orthogonal codes give CSS codes with
+     commuting stabilizers but d_Q = 1 (weight-1 u-block vectors lie in the Omega-dual)
+     — using classical d(C) as the quantum distance would be WRONG (distance trap).
+PASS - W6 pure-v CSS: r = 0 confirmed AND quantum distance trap confirmed (d_Q = 1 != d(C)) | 0 failures
+
+SUMMARY: 8/8 test groups PASS, 0 FAIL
+Reproduce: python3 CT3_INDEPENDENT_VERIFICATION.py > CT3_INDEPENDENT_VERIFICATION_OUTPUT.txt

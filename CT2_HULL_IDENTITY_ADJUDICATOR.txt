@@ -1,0 +1,19 @@
+[case 1] k = 2, |C| = 81, gram==brute both systems: True
+  basis rows: [(1, 0, 3, 0, 0, 0), (0, 1, 0, 3, 0, 0)]
+  hull MERGED (true C ∩ C^perp): dim 2: ((0, 1, 0, 3, 0, 0), (1, 0, 3, 0, 0, 0))
+  hull THREE-forms (T0b's RHS) : dim 0: ()
+  witness x = (0, 1, 0, 3, 0, 0): phi1 = 1, phi2 = 2, sum = 0, phi3 = 0
+
+[case 2] k = 2, |C| = 81, gram==brute both systems: True
+  basis rows: [(1, 0, 3, 0, 3, 5), (0, 1, 0, 3, 1, 3)]
+  hull MERGED (true C ∩ C^perp): dim 1: ((1, 1, 3, 3, 4, 8),)
+  hull THREE-forms (T0b's RHS) : dim 0: ()
+  witness x = (1, 1, 3, 3, 4, 8): phi1 = 1, phi2 = 2, sum = 0, phi3 = 0
+
+[case 3] k = 2, |C| = 81, gram==brute both systems: True
+  basis rows: [(1, 0, 3, 0, 6, 5), (0, 1, 0, 3, 1, 6)]
+  hull MERGED (true C ∩ C^perp): dim 1: ((1, 2, 3, 6, 8, 8),)
+  hull THREE-forms (T0b's RHS) : dim 0: ()
+  witness x = (1, 2, 3, 6, 8, 8): phi1 = 1, phi2 = 2, sum = 0, phi3 = 0
+
+[total] 13287 codes; discrepancies (merged != three-forms): 50; brute-verified small cases: 3
