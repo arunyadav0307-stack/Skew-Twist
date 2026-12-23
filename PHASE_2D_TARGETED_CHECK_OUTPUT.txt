@@ -1,0 +1,22 @@
+F9 axioms (spot): 2+2 = 1 ; -1 = 2 ; inverses OK
+
+Candidate A: g = (1,1 | 1,1 | 1,1) in M, Phi(g) = (1,1,1,1,1,1)
+  phi1(g,g) = 2   phi2(g,g) = 2   phi3(g,g) = 1
+  Omega(g,g) = phi1+phi2+phi3 = 2  (= -1 in F9:  2 )
+  CORRECTED VALUES CONFIRMED: phi3 = 1 (2+2=1 in char 3), Omega = 2 = -1 != 0
+  The written '2+2+4 = 8 = -1' is Z/9 arithmetic and is FALSE in F9.
+  Gamma_Omega = [[2]] -> rank 1 -> c = 1
+  K routes: N-2kE+c = 5, N-kE-dimrad = 5, N+2c-s_ext = 5 -> K = 5
+  |Omega-dual| = 9^5 = 59049 enumerated; d_Q = min wt(D\E) = 2; min nonzero wt(D) = 2
+  Omega(e_i, g) for i=0..5 (u|d0|d1 blocks): [1, 1, 2, 2, 1, 1] -> all nonzero, no wt-1 dual vector
+  K+c = 6 = N: maximally entangled; BDH: K+2(d-1) = 7 = N+c saturated; unassisted 7 > 6
+  CERTIFIED [[6,5,2;1]]_9 UNAFFECTED by the correction (rank [[2]] = rank [[8]] = 1).
+
+Candidate B: gB = (0,0 | 0,0 | 2,4): Omega(gB,gB) = 0 -> Gamma_Omega = (0), c = 0, K = 4 (unchanged)
+
+S1-corrected F4 example: g = (1 | v): phi = (1, 0, 0), Omega = 1 != 0 (S1 value re-confirmed)
+
+======================================================================
+TARGETED CHECK PASS: corrected F9 values confirmed via independent code;
+certified parameters of Candidates A and B unaffected; S1 value re-confirmed.
+Reproduce: python3 PHASE_2D_TARGETED_CHECK.py > PHASE_2D_TARGETED_CHECK_OUTPUT.txt
