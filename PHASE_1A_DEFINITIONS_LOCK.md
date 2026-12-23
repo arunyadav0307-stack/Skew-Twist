@@ -84,7 +84,7 @@ with the three scalar σ-sesquilinear forms on F^{3n} (σ-semilinear in the righ
 (W2) ⟨·,·⟩_κ is well-defined on M (depends only on coordinate representatives), additive in both slots, F-linear left, σ-semilinear right.
 (W3) Nondegeneracy: if ⟨x, y⟩_κ = 0 for all x ∈ M then y = 0. (Probe with coordinate elements; v² = 0 does not destroy nondegeneracy because the v-part of ⟨d, d'⟩ = d⁰d'¹ + d¹d'⁰ still separates d¹ from d⁰.)
 (W4) C^{⊥κ} is F-linear and T_ν-invariant with ν = λ^{−σ^{−1}} (proved; this is Theorem (T1)).
-(W5) h_κ(C) is F-linear and invariant under both T_λ and T_ν.
+(W5) h_κ(C) is F-linear and invariant under both T_λ and T_ν. **[CORRECTED in Phase 2E, 2026-12-22: the F-linearity clause is TRUE (all regimes, (T0b)). The invariance clause is FALSE in general: h_κ(C) need be invariant under NEITHER T_λ NOR T_ν outside Regime A — counterexample CE-T0c(b) (Phase 2B, F9, n=2, κ=0, λ=3: T_λ(h) ≠ h) and CE-T0c(a) (T_ν(h) ≠ h); both independently re-confirmed in Phase 2E (`PHASE_2E_ADJUDICATION_OUTPUT.txt`, section (A)). In Regime A (x^n−λ irreducible over F, which includes n=1) the invariance clause is TRUE and now PROVED (Phase 2E; Regime-A theorem in `MAIN_THEOREMS_DRAFT.md`). See also `CT1_AMENDED_THEOREMS.md` §2 and §5.]**
 
 ## 8. Free / weakly free / non-free (frozen terminology)
 

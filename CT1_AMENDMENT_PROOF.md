@@ -40,7 +40,7 @@ Setting: F = 𝔽₉ (x²+1 model, F.mul as in `CT3_INDEPENDENT_VERIFICATION.py`
 
 Both are genuine λ-QT codes (S-submodules) in Regime B. Hence bi-invariance AND one-sided invariance of h are false in Regime B. (Random-search evidence: 37 λ-side and 39 ν-side failures among 9,012 S-module codes in Regime B before filtering to the two exact anchors above.) ∎
 
-### 2.3 (T0c-AMENDED.3), (T2-AMENDED): Regime A — proofs and their status
+### 2.3 (T0c-AMENDED.3), (T2-AMENDED): Regime A — proofs and their status **[SUPERSEDED in Phase 2E, 2026-12-22: the general Regime-A case is now PROVED by a new route — the coordinate-subspace theorem for C^{⊥κ} in Regime A (Identity (1) + Lemma (Res) of `CT1_FULL_PROOF.md` §6, S a field, † bijective); complete proof in `MAIN_THEOREMS_DRAFT.md` Theorem D, numerically confirmed on 3,860 codes with 0 failures (`PHASE_2E_REGIMEA_CONFIRMATION_OUTPUT.txt`). Item (ii) below is BROKEN as a proof (it uses Lemma (†), which is FALSE — correction S8; its conclusions are TRUE as special cases of the proved theorem but the route must not be cited); item (i) is subsumed by the same theorem; item (iii)'s conjecture label is WITHDRAWN — the statement is a theorem, and it holds without the ν ≠ λ hypothesis. The text below is preserved as the historical record.]**
 
 **Regime A means f = x^n − λ irreducible over F (S a field), or n = 1 (S = F, T_λ = λI).**
 

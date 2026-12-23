@@ -65,7 +65,7 @@ Assume λ^{1+σ^{−1}} = 1, so ν = λ.
 *Proof.* If [x^{n−1}](zs) = 0 for all s ∈ S, take s = x^j, j = 0,…,n−2: [x^{n−1}](z x^j) = z_{n−1−j} = 0; take s = x^{n−1}: [x^{n−1}](z x^{n−1}) = z_0 (wrap terms land in degrees ≤ n−2). Hence z = 0. ∎
 
 **Lemma (†).** The map h ↦ h^† on S is σ-semilinear and anti-multiplicative: (ab)^† = λ^{−1}x a^† b^† (mod f).
-*Proof.* Semilinearity is clear. (ab)^† = x^{n−1}a^σ(x^{−1})b^σ(x^{−1}) = x^{1−n}(a^†b^†); and x^{1−n} = x·x^{−n} ≡ λ^{−1}x (mod f) since x^n ≡ λ. ∎
+*Proof.* Semilinearity is clear. (ab)^† = x^{n−1}a^σ(x^{−1})b^σ(x^{−1}) = x^{1−n}(a^†b^†); and x^{1−n} = x·x^{−n} ≡ λ^{−1}x (mod f) since x^n ≡ λ. ∎ **[CORRECTED in Phase 2E, 2026-12-22 — correction S8. Lemma (†) is FALSE. The proof evaluates (ab)^† using the UNREDUCED product ab; the true (ab)^† is computed from ab reduced mod f to degree < n, and the two differ whenever deg(ab) ≥ n. Hand-verified counterexample (𝔽₉ = 𝔽₃[t]/(t²+1), n = 2, λ = 3, κ = 0, σ = id, a = b = x): (ab)^† = (x²)^† = 3x whereas λ^{−1}·x·a^†b^† = 6x ≠ 3x (here 3⁻¹ = 6 in 𝔽₉). Numerically the identity fails 150–170 of 200 random pairs in every regime tested (Regime B 𝔽₉ n=2 λ=3; Regime A 𝔽₉ n=2 λ∈{4,5,7}; 𝔽₄ n=3 λ=1) — `PHASE_2E_ADJUDICATION_OUTPUT.txt`, section (C). The ratio (ab)^†/(a^†b^†) is not constant depending only on λ, x (section (C2) of the same output); no replacement law is claimed, and none is needed. Consequences: (i) Identity (1) and Lemma (Res) above are CORRECT (their proofs do not use (†); both re-verified Phase 2E); (ii) (C1a) is correct as stated (proved from Identity (1) + Lemma (Res) alone); (iii) the STATEMENTS (C1b), (C1c) remain TRUE and have complete new proofs not using (†): h = g·W by direct substitution into the three conditions of (C1a), Ann(g) ⊆ W trivially, dim_F h = dim_F W − dim_F Ann(g) by rank–nullity for the F-linear map s ↦ gs, and LCD ⟺ W = Ann(g); verified 80/80 in both regimes (`PHASE_2E_ADJUDICATION_DEF_OUTPUT.txt`, section (D)); (iv) the clause "W is an S-submodule" in the old proof loses its proof — observed true in 80/80 tested one-generator codes but UNPROVED and unnecessary, so it is dropped from the paper's statements (`MAIN_THEOREMS_DRAFT.md`, Theorem E); (v) the proof register line below is corrected accordingly.]*
 
 **Proof of (C1a).** Let C = gS and y ∈ M ≅ S³ (coordinatewise identification via the power basis). By Identity (1):
 
@@ -85,6 +85,6 @@ Likewise φ₂(gs, y) = 0 ∀s ⟺ g₂ (y²)^† = 0, and φ₃(gs, y) = 0 ∀s
 | (T2) | δ-splitting + closure operators S₊/S₋ + decoupling (Step 4) + isotropy |
 | (T3a–d) | (T0), (T1), Lemma (E) |
 | (T3e) | CRT squarefreeness, semisimple module theory |
-| (C1) | Identity (1), Lemma (Res), Lemma (†) |
+| (C1) | Identity (1), Lemma (Res) — **[corrected Phase 2E: Lemma (†) REMOVED, FALSE (correction S8, see §6)]** |
 
 No step assumes field-linearity beyond F-linearity, freeness of C, or 2κ ≡ 0 (mod m). Where a hypothesis is used it is stated in `CT1_EXACT_THEOREM.md` §Remarks.

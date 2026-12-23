@@ -1,0 +1,12 @@
+(a) dimC=1 dimh=1 Tlam(h)=h: True  Tnu(h)=h: False
+(b) dimC=5 dimh=1 h=[(0, 0, 0, 0, 1, 7)]
+    Tlam(h)=h: False (docs claim False)   Tnu(h)=h: True (docs claim True)
+F9 n=2 Regime-A lambdas: [4, 5, 7, 8]
+
+==== (E) NEW Regime-A claim: C^{perp} coordinate structure; dichotomy; bi-invariance ====
+==== (F) nu = lambda case in Regime A (kappa=0, lam^2 = 1, lam != 1) ====
+F3 n=2 lam=2: nu=2 (nu==lam: True), x^2-lam irreducible: True
+Regime A nu=lam F3 n=2 lam=2 (random 300): 300 codes | dual-coord ok 300 bad 0 | dichotomy ok 300 bad 0 | iff ok 300 bad 0 | bi-inv ok 300 bad 0
+F9 n=2 lam=2: nu=2 (nu==lam: True), x^2-lam irreducible: False
+
+==== done ====
