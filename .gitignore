@@ -1,0 +1,4 @@
+# Raw Drive download staging (unpacked paper is in source_paper/; keep on disk, out of git)
+google_drive/
+__pycache__/
+*.pyc
