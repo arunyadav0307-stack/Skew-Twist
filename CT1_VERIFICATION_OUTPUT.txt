@@ -1,0 +1,30 @@
+PASS - T1a/b shift-adjoint + S=T_nu^-1 (k=0, n=3, lam=1) | 
+PASS - T1a/b shift-adjoint + S=T_nu^-1 (k=0, n=3, lam=2) | 
+PASS - T1a/b shift-adjoint + S=T_nu^-1 (k=0, n=2, lam=1) | 
+PASS - T1a/b shift-adjoint + S=T_nu^-1 (k=0, n=4, lam=2) | 
+PASS - T1a/b shift-adjoint + S=T_nu^-1 (k=0, n=1, lam=1) | 
+PASS - T1a/b shift-adjoint + S=T_nu^-1 (k=1, n=3, lam=1) | 
+PASS - T1a/b shift-adjoint + S=T_nu^-1 (k=1, n=3, lam=2) | 
+PASS - T1a/b shift-adjoint + S=T_nu^-1 (k=1, n=2, lam=1) | 
+PASS - T1a/b shift-adjoint + S=T_nu^-1 (k=1, n=4, lam=2) | 
+PASS - T1a/b shift-adjoint + S=T_nu^-1 (k=1, n=1, lam=1) | 
+[info] subspaces of F4^3: 44 (expect 44)
+PASS - SetA T3b dim formula == kernel dim (exhaustive 44^3 codes) | 85184 codes, failures=0
+PASS - SetA T3c hull sets: phi-forms == direct-pairing (exhaustive) | failures=0
+PASS - SetA path C full pair enumeration (all k<=4) == formula hull | 2000 codes, failures=0
+PASS - SetA all codes QT-invariant | failures=0
+[info] SetA: separable 2744/85184; hull trivial in 68880; free 18524, weakly free 66660
+PASS - SetB T3b/c kappa=1 exhaustive A==B | 85184 codes, failures=0
+PASS - N2/N3 v^2=v pairing gives DIFFERENT hull (coupling indispensable) | (components, k, dim correct, dim v2v) = (((), (), ((0, 0, 1),)), 1, 1, 0)
+[info] F64 subspaces: 1-dim gens 4161 (expect 4161), 2-dim RREFs 4161 (expect 4161)
+PASS - SetC T2a dichotomy h in {0,V} EXHAUSTIVE (k=0, lam=w, all 8324 codes) | 8324 codes; h=V cases=2; formula failures=0
+PASS - SetC T2b/c non-separable => h = 0 (exhaustive) | violations=0
+PASS - SetC T2b every h=V case is V and C = A0 x V | h=V cases=2, bad=0
+PASS - SetD T3b/c kappa=1 lam=w self-dual-constant sample | 600 codes, failures=0
+PASS - SetE T3b/c non-semisimple p|n random S-modules | 300 codes (197 brute-forced), failures=0+0
+PASS - N1 naive intertwinement FALSE: naive dual dim 2 != true dual dim 1 | naive=2, true=1, true hull=0
+PASS - T1c dual closure: C^{perp k} is nu-QT (30 random samples) | 
+
+SUMMARY: 23/23 test groups PASS, 0 FAIL
+Reproduce: python3 ct1_verification.py > CT1_VERIFICATION_OUTPUT.txt  (seed 20261222)
+EXIT:0
