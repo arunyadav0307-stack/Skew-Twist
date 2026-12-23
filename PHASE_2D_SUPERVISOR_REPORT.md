@@ -34,7 +34,17 @@ Produce `MAIN_THEOREMS_DRAFT.md`: paper-ready statements with complete proofs of
 
 ## 7. Git commit details
 
-See the final section of this report, completed at commit time: branch, commit hash(es), working-tree status, and push status (recorded exactly as they occurred — a push is claimed only if it actually succeeds).
+All work was committed to branch `arena/acd50401-skew-twist` and **pushed successfully to origin** (`git push origin arena/acd50401-skew-twist`, exit 0; GitHub confirmed creation of the branch on `arunyadav0307-stack/Skew-Twist`). Five commits, all earlier phase files preserved (nothing deleted or overwritten; the two Phase 2C/2B files carrying correction S6 were edited in place with visible dated markers, and their pre-correction text remains in git history):
+
+| Commit | Content |
+|---|---|
+| `5cc9c48` | Phase 0/0B: literature audit, gap analysis, novelty gate, feasibility, computational plan, pilot verification |
+| `5731a13` | Phase 1A/1B: definitions lock, Lemma (E), CT1 theorem + full proof, independent verification, hostile checks |
+| `9338a19` | Phase 2A/2B: CT2 criteria, CT1 amendments + repair register, CT3 feasibility and candidate constructions |
+| `696e46c` | Phase 2C: parameter convention lock, quantum dimension derivation, Candidate A certification [[6,5,2;1]]₉, re-audit 5/5 |
+| `04f4220` | Phase 2D: source paper unpacked, correction S6, targeted independent check, paper-development roadmap, theorem statements, this report |
+
+Working-tree status at the time of this report: **clean** (`git status --short` empty after the final commit). The raw Google Drive download remains on disk in `google_drive/` but is git-ignored (the unpacked original source paper is committed in `source_paper/`).
 
 ## 8. Gate
 
