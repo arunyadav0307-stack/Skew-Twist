@@ -381,7 +381,9 @@ the left slot and $\sigma$-semilinear in the right slot:
 \varphi_{3}(x,y)=\langle x^{2},y^{3}\rangle_{\sigma}
 +\langle x^{3},y^{2}\rangle_{\sigma}.
 \end{equation}
-The form $\varphi_{3}$ is the \emph{coupling form}.
+The form $\varphi_{3}$ is the \emph{coupling form}.  For $u,v\in M$ we write
+$\varphi_{i}(u,v)$ as a shorthand for $\varphi_{i}(\Phi u,\Phi v)$ whenever the
+arguments are elements of $M$.
 
 \begin{lemma}[coupling expansion]\label{lem:expansion}
 For all $x,y\in M$,
@@ -430,9 +432,16 @@ $\Gamma_{i}=(\varphi_{i}(b_{a},b_{b}))_{a,b}$ ($i=1,2,3$) and the stacked matrix
 \Gamma=(\Gamma_{1}\mid\Gamma_{2}\mid\Gamma_{3})
 \end{equation}
 of size $k\times 3k$ (horizontal concatenation) are attached to the three
-forms on $\Phi(C)$; the vertical $3k\times k$ stacking of the same blocks has
-the same rank, so every dimension statement below is independent of this
-choice.  \end{definition}
+forms on $\Phi(C)$.  The vertical $3k\times k$ stacking of the same blocks is
+$\widetilde{\Gamma}^{\mathsf T}$ in the notation of Theorem~\ref{thm:dim}, so
+its rank is $\rank_{\F}(\widetilde{\Gamma})$; this need not agree with
+$\rank_{\F}(\Gamma)$ when $\sigma^{2}\ne\mathrm{id}$ (an explicit example
+with $\rank_{\F}(\Gamma)\ne\rank_{\F}(\widetilde{\Gamma})$ is recorded in
+the audit material accompanying this paper), while for
+$\sigma^{2}=\mathrm{id}$ the two ranks agree by Theorem~\ref{thm:dim}.  Every
+dimension statement below is phrased in terms of $\widetilde{\Gamma}$, whose
+definition is fixed in Theorem~\ref{thm:dim}, so no choice of stacking
+enters.  \end{definition}
 
 \begin{definition}[regimes; LCD, self-orthogonality, self-duality]\label{def:regimes}
 Let $f=x^{n}-\lambda\in\F[x]$ and $S=\F[x]/\langle f\rangle$.
@@ -581,7 +590,7 @@ For every $\F$-linear $C\subseteq M$,
 \begin{equation}\label{eq:radical}
 h_{\kappa}(C)=C\cap C^{\perp_{\kappa}}
 =\Phi^{-1}(\operatorname{Rad}\Phi C)
-=\{x\in C:\varphi_{i}(C,x)=0,\ i=1,2,3\},
+=\{x\in C:\varphi_{i}(c,x)=0\text{ for all }c\in C,\ i=1,2,3\},
 \end{equation}
 where $\operatorname{Rad}\Phi C
 =\bigcap_{i=1}^{3}\{z\in\Phi C:\varphi_{i}(\Phi C,z)=0\}$ (the right radical of $\Phi C$; see the slot-convention remark below).  Moreover
@@ -653,10 +662,11 @@ and \eqref{eq:dual-dim} follows.
 \end{proof}
 
 \begin{theorem}[coupling-inclusive hull dimension and generators]\label{thm:dim}
-Let $C$ be a $\lambda$-QT code of dimension $k$ and $\{b_{a}\}$ an $\F$-basis
+Let $C\subseteq M$ be $\F$-linear of dimension $k$ (in particular, $C$ may be
+any $\lambda$-QT code) and $\{b_{a}\}$ an $\F$-basis
 of $\Phi(C)$, with $\Gamma$ as in \eqref{eq:Gamma}.  Put
 $\widetilde{\Gamma}=(\Gamma_{1}^{\mathsf T}\mid\Gamma_{2}^{\mathsf T}\mid\Gamma_{3}^{\mathsf T})$,
-so that $(\widetilde{\Gamma})_{(i,b),a}=(\Gamma_{i})_{ba}$.  Then
+so that $(\widetilde{\Gamma})_{a,(i,b)}=(\Gamma_{i})_{ba}$.  Then
 \begin{enumerate}
 \item[\textup{(a)}] $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}(\widetilde{\Gamma})$; the right
 side is independent of the chosen basis;
@@ -665,8 +675,8 @@ side is independent of the chosen basis;
 equivalently, if $B$ is the $3n\times k$ matrix with columns $b_{a}$, then
 $\Phi(h_{\kappa}(C))=\{Bt^{\mathsf T}:\ t\in\F^{1\times k},\ t^{\sigma}\cdot\widetilde{\Gamma}=0\}$.
 \end{enumerate}
-Both statements hold in Regimes A, B and C alike, with no freeness or
-coprimality hypothesis.  If $\sigma^{2}=\mathrm{id}$ then
+Both statements hold in Regimes A, B and C alike, with no invariance,
+freeness or coprimality hypothesis.  If $\sigma^{2}=\mathrm{id}$ then
 $\widetilde{\Gamma}=\Gamma^{\sigma}$ entrywise, so
 $\rank_{\F}(\widetilde{\Gamma})=\rank_{\F}(\Gamma)$ and
 $t^{\sigma}\cdot\widetilde{\Gamma}=0$ is equivalent to $t\cdot\Gamma=0$; in
@@ -677,19 +687,39 @@ $\Phi(h_{\kappa}(C))=\{\sum_{a}t_{a}b_{a}:t\cdot\Gamma=0\}$.
 \begin{proof}
 Write $z=\sum_{a}t_{a}b_{a}=Bt^{\mathsf T}$ with the row vector
 $t=(t_{a})\in\F^{1\times k}$; since $\{b_{a}\}$ is a basis of $\Phi(C)$,
-$z$ ranges over $\Phi(C)$ bijectively with $t$.  By
-Lemma~\ref{lem:expansion} and right-slot $\sigma$-semilinearity,
-$z\in\Phi(h_{\kappa}(C))$ if and only if
+$z$ ranges over $\Phi(C)$ bijectively with $t$.  Since $\Phi$ is an
+$\F$-linear bijection, $\Phi(h_{\kappa}(C))=\Phi(C)\cap\Phi(C^{\perp_{\kappa}})$,
+and for $z\in\Phi(C)$ membership $\Phi^{-1}(z)\in C^{\perp_{\kappa}}$ holds if
+and only if $\langle c,\Phi^{-1}(z)\rangle_{\kappa}=0$ for all $c\in C$, which
+by Lemma~\ref{lem:expansion} (with the shorthand of Section~\ref{sec:setting})
+holds if and only if $\varphi_{i}(\Phi c,z)=0$ for all $c\in C$ and all $i$;
+since $\{\Phi c:c\in C\}=\Phi(C)=\operatorname{span}_{\F}\{b_{a}\}$ and each
+$\varphi_{i}$ is additive and $\F$-linear in the left slot, this is equivalent
+to $\varphi_{i}(b_{b},z)=0$ for all $b$ and $i$.  By additivity and right-slot
+$\sigma$-semilinearity,
 $\varphi_{i}(b_{b},z)=\sum_{a}t_{a}^{\sigma}\varphi_{i}(b_{b},b_{a})
 =\sum_{a}t_{a}^{\sigma}(\Gamma_{i})_{ba}=0$ for all $i$ and $b$, if and only if
-$t^{\sigma}\cdot\widetilde{\Gamma}=0$; this proves (b).  Moreover
-$t\mapsto t^{\sigma}$ is a bijection of $\F^{1\times k}$, so the solution set
-of $t^{\sigma}\cdot\widetilde{\Gamma}=0$ has $\F$-dimension
-$k-\rank_{\F}(\widetilde{\Gamma})$ (rank--nullity); since
+$t^{\sigma}\cdot\widetilde{\Gamma}=0$, because
+$(t^{\sigma}\cdot\widetilde{\Gamma})_{(i,b)}=\sum_{a}t_{a}^{\sigma}(\Gamma_{i})_{ba}$;
+this proves (b).  For (a), $t\mapsto t^{\sigma}$ is a bijection of
+$\F^{1\times k}$ with inverse $s\mapsto s^{\sigma^{-1}}$, so the solution set
+$S=\{t:t^{\sigma}\cdot\widetilde{\Gamma}=0\}$ is an $\F$-subspace, and
+$t\mapsto t^{\sigma}$ maps $S$ onto the right kernel
+$\{s:s\cdot\widetilde{\Gamma}=0\}$ of the $\F$-linear map
+$s\mapsto s\cdot\widetilde{\Gamma}$ on $\F^{1\times 3k}$; if
+$s^{1},\dots,s^{d}$ is an $\F$-basis of that kernel, then
+$t^{j}=(s^{j})^{\sigma^{-1}}$ ($1\le j\le d$) is an $\F$-basis of $S$,
+since $t^{\sigma}\in\operatorname{span}_{\F}\{s^{j}\}$ if and only if
+$t\in\operatorname{span}_{\F}\{t^{j}\}$ and $\F$-independence is preserved by
+$t\mapsto t^{\sigma}$.  Rank--nullity gives
+$\dim_{\F}S=k-\rank_{\F}(\widetilde{\Gamma})$; since
 $t\mapsto\sum_{a}t_{a}b_{a}$ is an $\F$-linear bijection onto $\Phi(C)$,
-$\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}(\widetilde{\Gamma})$, which proves (a).
-Basis-independence holds because $h_{\kappa}(C)$ is defined without a basis,
-and both sides of (a) are then equal.
+$\Phi(h_{\kappa}(C))$ is the image of $S$ and
+$\dim_{\F}h_{\kappa}(C)=\dim_{\F}\Phi(h_{\kappa}(C))=k-\rank_{\F}(\widetilde{\Gamma})$,
+which proves (a).  Finally, (a) has been proved for an arbitrary basis
+$\{b_{a}\}$ of $\Phi(C)$, and its left-hand side $\dim_{\F}h_{\kappa}(C)$ is
+defined without a basis; hence the right-hand side, and in particular
+$\rank_{\F}(\widetilde{\Gamma})$, is independent of the chosen basis.
 \end{proof}
 
 \begin{remark}[status of Theorem~\ref{thm:dim}]\label{rem:dim-status}
@@ -697,9 +727,11 @@ The shape ``dimension equals $k$ minus the rank of a Gram matrix'' is
 classical for codes over fields, and appears in this shape for field-alphabet
 multi-twisted codes in~\cite{TakiEldinSole} (Thm.~25 there); the
 rank--nullity step itself is routine and is not claimed as new.  The content
-of Theorem~\ref{thm:dim} is the correct coupling-inclusive $\Gamma$
-\eqref{eq:Gamma} over the mixed non-reduced alphabet \eqref{eq:alphabet} and
-the validity in all three regimes, including the non-semisimple one.
+of Theorem~\ref{thm:dim} is the correct coupling-inclusive Gram data over the
+mixed non-reduced alphabet \eqref{eq:alphabet} --- the transposed stacking
+$\widetilde{\Gamma}$ built from \eqref{eq:Gamma} --- together with the
+validity in all three regimes, including the non-semisimple one, and the
+absence of any invariance, freeness or coprimality hypothesis.
 \end{remark}
 
 \subsection{Hull structure in the irreducible regime}
@@ -909,12 +941,16 @@ no statement is asserted for Regime C, so nothing has to be proved there.
 Let $C$ be a $\lambda$-QT code, any regime, any module type.  Then
 \begin{enumerate}
 \item[\textup{(a)}] $C$ is $\kappa$-Galois LCD if and only if
-$\rank_{\F}(\widetilde{\Gamma})=k$ (with $\widetilde{\Gamma}$ as in
-Theorem~\ref{thm:dim}; when $\sigma^{2}=\mathrm{id}$ this reads
+$\rank_{\F}(\widetilde{\Gamma})=k$ (here $\widetilde{\Gamma}
+=(\Gamma_{1}^{\mathsf T}\mid\Gamma_{2}^{\mathsf T}\mid\Gamma_{3}^{\mathsf T})$
+is the coupling-inclusive Gram matrix of Theorem~\ref{thm:dim}, formed from
+the right-slot forms \eqref{eq:forms}, and the hull is the right-slot hull of
+Definition~\ref{def:pairing}; when $\sigma^{2}=\mathrm{id}$ this reads
 $\rank_{\F}(\Gamma)=k$);
-\item[\textup{(b)}] $C\subseteq C^{\perp_{\kappa}}$ if and only if $\Gamma=0$;
-\item[\textup{(c)}] $C=C^{\perp_{\kappa}}$ if and only if $\Gamma=0$ and
-$2k=3n$;
+\item[\textup{(b)}] $C\subseteq C^{\perp_{\kappa}}$ if and only if $\Gamma=0$
+(equivalently $\widetilde{\Gamma}=0$);
+\item[\textup{(c)}] $C=C^{\perp_{\kappa}}$ if and only if $\Gamma=0$
+(equivalently $\widetilde{\Gamma}=0$) and $2k=3n$;
 \item[\textup{(d)}] if $C=g\cdot S$ with $g=(g_{1},g_{2},g_{3})\in M$, then
 \textup{(i)} $y\in C^{\perp_{\kappa}}$ if and only if
 $g_{1}(y^{1})^{\dagger}=0$, $g_{2}(y^{2})^{\dagger}=0$ and

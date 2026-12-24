@@ -1142,3 +1142,37 @@ examined in full.
 %  (statements, proofs, abstract, Introduction (2), Conclusion) via build/assemble.py edits
 %  E7-E12 and build/intro.tex, build/conclusion.tex; full record in PHASE_5_SUPERVISOR_REVIEW.md.
 %  Branch arena/acd50401-skew-twist.]
+
+% =====================================================================
+% PHASE 5.1 NOTE (2026-12-24, additive; historical text above untouched)
+% =====================================================================
+% 1. The only open item of the Phase 5 review is closed: the general
+%    hull-dimension statement is PROVED IN FULL.  Theorem 3.5 of the
+%    assembled manuscript (label thm:dim) is stated for every F-linear
+%    C subset M (in particular every lambda-QT code), every kappa, in
+%    Regimes A, B and C alike, and its proof is complete and valid
+%    (Phi F-linear bijection; left-slot linearity; right-slot
+%    sigma-semilinearity; t -> t^sigma bijection with inverse
+%    s -> s^{sigma^{-1}}; rank-nullity; basis-independence since the
+%    left-hand side is basis-free).  Proposition 3.12(a) follows from
+%    Theorem 3.5(a) and is correct with the matrix Gamma~=(Gamma_1^T|
+%    Gamma_2^T|Gamma_3^T) and the right-slot hull convention.
+% 2. A SECOND defect of the historical text was found in Phase 5.1 and
+%    repaired at assembly level: the sentence in Definition 2.1 "the
+%    vertical 3k x k stacking of the same blocks has the same rank" is
+%    FALSE when sigma^2 != id.  Explicit F-linear counterexample over
+%    F_27 = F_3[w]/<w^3-w+1>, kappa=1, sigma:x->x^3 (sigma^2!=id), n=2:
+%    b1=(0,w,0), b2=(0,0,u) with w=((0,0,1),(1,2,1)), u=((0,0,1),(0,1,0));
+%    <w,w>_sigma=(0,1,1), <w,u>_sigma=0, <u,w>_sigma=(1,1,2); then
+%    Gamma_1=0, Gamma_2=[[q,0],[0,0]], Gamma_3=[[0,0],[r,0]] with
+%    q=(0,1,1), r=(1,1,2), so rank Gamma = 2 while rank Gamma~ = 1.
+%    On this code dim h = 1 = k-rank Gamma~ (Theorem 3.5(a) true) and
+%    dim L = 0 = k-rank Gamma for the left-slot set L; the old printed
+%    formula "dim h = k-rank Gamma" is exactly dim L, the dimension of
+%    the LEFT-slot radical, and fails for the hull h when sigma^2!=id.
+% 3. All values above were recomputed with corrected independent F_27
+%    arithmetic in Phase 5.1 (an earlier rank routine had an inverse
+%    bug, x^26=1 instead of x^25=1/x; corrected and re-run).  Full
+%    record, including the exact statements now proved and the compact
+%    theorem table: PHASE_5_1_SCOPE_CLOSURE.md.  Branch:
+%    arena/acd50401-skew-twist.
