@@ -1,6 +1,6 @@
 # Cover Letter — DRAFT (for author approval; nothing may be sent without the author's review)
 
-**Status: DRAFT — updated in Phase 6.1 with the supplied author data. The two bracketed items marked REQUIRED must be resolved before this letter is sent.**
+**Status: DRAFT — updated in Phase 6.2. Both formerly required items are resolved: the generative-AI declaration is inserted in the manuscript, and the corresponding author is designated. The letter awaits the corresponding author's final approval before sending.**
 
 ---
 
@@ -39,17 +39,17 @@ We are pleased to submit our manuscript *"Galois duality and hull structure for 
 - Competing interests: The authors declare no competing interests. (The declarations-tool document will be uploaded with the submission.)
 - Data and code availability: as stated in the manuscript.
 
-**[REQUIRED — AI-USE DISCLOSURE: this letter must not be sent while this item is unresolved.]** AI-assisted tools were used substantially in the preparation of this manuscript. The journal's Guide for Authors requires a generative-AI declaration in the manuscript (new section before the reference list) at first submission. The authors have declined to include that declaration at this stage, and the matter is unresolved; the compliance analysis is in `AI_POLICY_COMPLIANCE_STATUS.md`. This letter does not state or imply that no AI tools were used, and the package is not represented as compliant until the item is settled.
+**Use of generative AI in manuscript preparation:** The authors used an AI assistant accessed through Arena.ai's Agent Mode substantially in preparing this manuscript; a full and accurate disclosure has been inserted in the manuscript as a new section before the reference list, in accordance with the journal's policy, and the authors take full responsibility for the content of the article.
 
-**[REQUIRED — CORRESPONDING AUTHOR: to be designated by the author team; the journal requires the designation on the title page and in the submission system.]**
+**Corresponding author:** Arun Kumar Yadav (arunyadav0307@gmail.com), School of Basic and Applied Sciences, K.R. Mangalam University, Gurugram, India.
 
 Thank you for considering our manuscript. We look forward to the referees' comments.
 
 Yours sincerely,
 
-[Corresponding author — designation pending; proposal: Arun Kumar Yadav, arunyadav0307@gmail.com]
+Arun Kumar Yadav (corresponding author) — School of Basic and Applied Sciences, K.R. Mangalam University, Gurugram, India — arunyadav0307@gmail.com
 On behalf of all authors: Arun Kumar Yadav, Vipin Gupta
 
 ---
 
-*End of draft. This letter has not been sent and must not be sent without the corresponding author's review and approval, and not while the AI-declaration item remains unresolved.*
+*End of draft. This letter has not been sent and must not be sent without the corresponding author's review and approval.*

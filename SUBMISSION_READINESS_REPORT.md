@@ -38,3 +38,19 @@ Unresolved items, precisely: (1) **the generative-AI declaration** (mandatory po
 ## 6. Git
 
 Only authorized submission-preparation changes were committed: the manuscript front-matter/abstract/declaration edits (authorized author decisions, no mathematical content), the updated compile of the PDF, the updated build script, and the submission documents. Exact commit, branch, and tree status are reported in the session report to the supervisor. Nothing has been submitted to the journal.
+
+
+---
+
+# Phase 6.2 Addendum — Final Author Approval and Package Closure (2026-12-24)
+
+Both pending decisions were approved by the supervisor and applied:
+
+1. **Generative-AI declaration — APPLIED.** Inserted as a new section immediately before the reference list (official Elsevier template; accurate, non-minimized disclosure; authors' responsibility statement; no invented tools/dates/usage details). Verified in the compiled PDF. Full record: `AI_POLICY_COMPLIANCE_STATUS.md` (RESOLVED: APPLIED).
+2. **Corresponding author — APPLIED.** Arun Kumar Yadav (arunyadav0307@gmail.com), School of Basic and Applied Sciences, K.R. Mangalam University, Gurugram, India — designated with the corresponding-author marker and footnote on the title page; verified in the PDF.
+
+**Verification of the actual final files:** 3-pass compile — 0 errors, 0 undefined references/citations; corresponding-author footnote correct (asterisk marker on the first author's name); AI declaration rendered immediately before "References"; abstract 240 words (≤ 250 limit); **page count 26 → 27, justified by the inserted generative-AI declaration section (the only content addition)**. Mathematical baseline verified: all 30 statement blocks byte-identical; Introduction→Declarations body identical; Declarations section and bibliography identical; keywords/MSC identical; `verify_all.py` passes (30/30).
+
+**Consistency confirmed across the package:** cover letter (AI disclosure statement + corresponding author now reflected; nothing left unresolved), title page (designation and declaration present), highlights (unchanged, compliant), author declarations (funding, competing interest, data/code availability — unchanged and consistent; the Option C statement's pinned commit verified accessible), CRediT draft (placeholders only), acknowledgements (absent by design, no confirmed material).
+
+**Final classification: READY AFTER MINOR ADMINISTRATIVE ACTION.** Remaining actions are administrative, performed by the corresponding author at upload: complete the declarations tool and upload its .docx; approve/send the cover letter; enter the metadata and upload the files at https://submit.elsevier.com/FFA. Optional choices remain open (CRediT roles, OA vs subscription, supplementary upload, repository strengthening). Nothing has been submitted to the journal.

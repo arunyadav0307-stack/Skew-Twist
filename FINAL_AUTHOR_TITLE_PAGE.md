@@ -1,6 +1,6 @@
 # Final Author / Title Page (as applied in the manuscript)
 
-Applied in `main_research_paper.tex` via `build/assemble.py` (edits E20–E23) and compiled into `main_research_paper.pdf` (26 pages, 0 LaTeX errors, 0 undefined references/citations; numbering unchanged; all 30 theorem-like statement blocks byte-identical to the verified baseline).
+Applied in `main_research_paper.tex` via `build/assemble.py` (edits E20–E25) and compiled into `main_research_paper.pdf` (27 pages, 0 LaTeX errors, 0 undefined references/citations; numbering unchanged; all 30 theorem-like statement blocks byte-identical to the verified baseline; 26 → 27 pages justified by the inserted generative-AI declaration section).
 
 ## Title
 
@@ -13,13 +13,13 @@ Applied in `main_research_paper.tex` via `build/assemble.py` (edits E20–E23) a
 
 No postal street addresses and no ORCIDs were supplied and none were invented. The state field is omitted because "Gurugram, India" is what was supplied.
 
-## Corresponding author — OPEN AUTHOR DECISION
+## Corresponding author — DESIGNATED AND APPLIED (Phase 6.2)
 
-The supplied decisions did **not** designate a corresponding author, and no author role was invented (per instruction). The manuscript's title page therefore carries the line:
+**Arun Kumar Yadav**, School of Basic and Applied Sciences, K.R. Mangalam University, Gurugram, India — arunyadav0307@gmail.com. Applied in the manuscript with the corresponding-author marker on the first author's name and the title-page footnote:
 
-> *Corresponding author: to be designated by the author team. Author emails: arunyadav0307@gmail.com (A. K. Yadav); vipin@gurugramuniversity.com (V. Gupta).*
+> *Corresponding author: Arun Kumar Yadav (arunyadav0307@gmail.com); co-author email: Vipin Gupta (vipin@gurugramuniversity.com).*
 
-The journal **requires** the corresponding author to be clearly indicated with an email on the title page (Guide for Authors, accessed 2026-12-24), so this designation must be supplied before submission. Proposal for confirmation: **Arun Kumar Yadav (arunyadav0307@gmail.com)**; Vipin Gupta (vipin@gurugramuniversity.com) otherwise. On confirmation, one line in `build/assemble.py` is updated and the PDF recompiled.
+Verified in the compiled PDF (page 1).
 
 ## Approved abstract (applied; 240 words, within the journal's 250-word limit)
 
@@ -40,4 +40,5 @@ MSC2020: 94B05, 94B15, 11T71
 - **Funding:** This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 - **Declaration of competing interest:** The authors declare no competing interests.
 - **Data and code availability:** The verification code that regenerates every printed numerical value reported in this article is publicly available at https://github.com/arunyadav0307-stack/Skew-Twist at commit 9f79ae347625d74ebf5f1fdd62eb6a7082bab750 (files verify_all.py, phase51/ and phase52/).
-- **Not present by author decision / absence of factual material:** the generative-AI declaration (declined by the author — see `AI_POLICY_COMPLIANCE_STATUS.md`; this is a mandatory unresolved item) and acknowledgements (no factual material confirmed).
+- **Generative-AI declaration (Phase 6.2, author-approved):** a new section *Declaration of generative AI and AI-assisted technologies in the manuscript preparation process* immediately before the reference list — official Elsevier template, accurate disclosure, authors' responsibility statement (see `AI_POLICY_COMPLIANCE_STATUS.md`, RESOLVED: APPLIED).
+- **Not present:** acknowledgements (no factual material confirmed; none invented).

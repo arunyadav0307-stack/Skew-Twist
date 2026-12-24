@@ -174,9 +174,9 @@ preamble = r"""\documentclass[preprint,12pt]{elsarticle}
 \texorpdfstring{$\lambda$}{lambda}-quasi-twisted codes over a mixed
 alphabet, with an application to entanglement-assisted quantum codes}
 
-\author[inst1]{Arun Kumar Yadav}
+\author[inst1]{Arun Kumar Yadav\corref{cor1}}
 \author[inst2]{Vipin Gupta}
-\cortext[cor1]{Corresponding author: to be designated by the author team. Author emails: arunyadav0307@gmail.com (A.~K. Yadav); vipin@gurugramuniversity.com (V.~Gupta)}
+\cortext[cor1]{Corresponding author: Arun Kumar Yadav (arunyadav0307@gmail.com); co-author email: Vipin Gupta (vipin@gurugramuniversity.com)}
 
 \affiliation[inst1]{organization={School of Basic and Applied Sciences, K.R. Mangalam University},
             city={Gurugram},
@@ -243,7 +243,13 @@ at commit\\
 
 """
 
-out = preamble + "\n" + intro + "\n" + body.rstrip() + "\n\n" + concl + "\n" + decls + "\n" + bib + "\n\\end{document}\n"
+ai_decl = r"""\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+During the preparation of this work the author(s) used an AI assistant accessed through Arena.ai's Agent Mode in order to assist in developing the manuscript text and the presentation of its proofs, in revising the manuscript in response to review, in designing and implementing the computational verification of the explicit finite-field examples reported in this article, and in preparing the accompanying submission material. After using this tool/service, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.
+
+"""
+
+out = preamble + "\n" + intro + "\n" + body.rstrip() + "\n\n" + concl + "\n" + decls + "\n" + ai_decl + "\n" + bib + "\n\\end{document}\n"
 # typesetting fix (recorded in PHASE_4_SUPERVISOR_REPORT.md): the Phase 3 core file
 # contains two literal Unicode em-dashes that pdftex rejects; replace with LaTeX ---
 assert out.count('\u2014') == 2, out.count('\u2014')
