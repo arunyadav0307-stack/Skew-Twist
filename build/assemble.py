@@ -30,6 +30,47 @@ edits = [
     # E6: fix dangling cross-reference to the removed draft note
     ("New in this\npaper, subject to the literature-access note at the end of this draft:",
      "New in this\npaper, subject to the literature-access qualification stated in\nSection~\\ref{sec:intro}:"),
+    # E7 (Phase 5, 2026-12-24): Theorem 3.3, slot-convention repair. The automorphism
+    # sigma acts on the right slot of the pairing (Def 2.1), so the hull element
+    # occupies the right slot; the left-slot form printed for general kappa is valid
+    # only when sigma^2 = id (equivalently m | 2*kappa).  Explicit counterexample for
+    # sigma^2 != id over F27 with kappa=1, n=2, dim C=3 (lambda-QT) is recorded in
+    # PHASE_5_SUPERVISOR_REVIEW.md.  The repaired right-slot forms hold for every kappa.
+    ("=\\{x\\in C:\\varphi_{i}(x,C)=0,\\ i=1,2,3\\},\n\\end{equation}\nwhere $\\operatorname{Rad}\\Phi C\n=\\bigcap_{i=1}^{3}\\{z\\in\\Phi C:\\varphi_{i}(z,\\Phi C)=0\\}$.  Moreover",
+     "=\\{x\\in C:\\varphi_{i}(C,x)=0,\\ i=1,2,3\\},\n\\end{equation}\nwhere $\\operatorname{Rad}\\Phi C\n=\\bigcap_{i=1}^{3}\\{z\\in\\Phi C:\\varphi_{i}(\\Phi C,z)=0\\}$ (the right radical of $\\Phi C$; see the slot-convention remark below).  Moreover"),
+    # E7b (Phase 5): insert the explanatory remark after the proof of Theorem 3.3
+    ("$x,y\\in h_{\\kappa}(C)$ we have $x\\in C$ and $y\\in C^{\\perp_{\\kappa}}$, hence\n$\\langle x,y\\rangle_{\\kappa}=0$ by definition of the dual.\n\\end{proof}",
+     "$x,y\\in h_{\\kappa}(C)$ we have $x\\in C$ and $y\\in C^{\\perp_{\\kappa}}$, hence\n$\\langle x,y\\rangle_{\\kappa}=0$ by definition of the dual.\n\\end{proof}\n\n\\medskip\\noindent\\textbf{Remark (slot convention in \\eqref{eq:radical}).}\nIn Definition~\\ref{def:pairing} the automorphism $\\sigma$ acts on the right\nslot, so membership in $C^{\\perp_{\\kappa}}$ is tested as\n$\\langle c,x\\rangle_{\\kappa}=0$ for all $c\\in C$: the hull element occupies\nthe right slot.  Accordingly $\\operatorname{Rad}\\Phi C$ is the right\nradical $\\bigcap_{i}\\{z\\in\\Phi C:\\varphi_{i}(\\Phi C,z)=0\\}$, and the third\nexpression of \\eqref{eq:radical} places the hull element in the right slot.\nIf $\\sigma^{2}=\\mathrm{id}$ -- equivalently $m\\mid 2\\kappa$, in particular\n$\\kappa=0$ -- then $(\\varphi_{i}(u,v))^{\\sigma}=\\varphi_{i}(v,u)$ for all\n$u,v\\in\\F^{3n}$, the two slots may be exchanged, and \\eqref{eq:radical} reads\nin either slot order; this covers $\\kappa=0$, every worked example of this\npaper, and the whole of Section~\\ref{sec:eaqecc}.  For $\\sigma^{2}\\ne\\mathrm{id}$\nthe two slot orders define different sets in general (an explicit example is\nrecorded in the audit material accompanying this paper), and only the\nright-slot forms above are correct."),
+    # E7c (Phase 5, 2026-12-24): proof of Theorem 3.3, the slot-swap step itself
+    ("if and only if\n$\\Phi y\\in\\bigcap_{i}\\{z:\\varphi_{i}(z,\\Phi C)=0\\}$, the second slot running\nover $\\Phi C$ because $\\Phi$ is a bijection $C\\to\\Phi C$.",
+     "if and only if\n$\\Phi y\\in\\bigcap_{i}\\{z:\\varphi_{i}(\\Phi C,z)=0\\}$, the first slot running\nover $\\Phi C$ because $\\Phi$ is a bijection $C\\to\\Phi C$."),
+    # E8 (Phase 5, 2026-12-24): Theorem 3.5, slot-convention repair.  Correct general
+    # forms use Gtilde = (Gamma_1^T | Gamma_2^T | Gamma_3^T); when sigma^2 = id,
+    # Gtilde = Gamma^sigma entrywise, rank Gtilde = rank Gamma, and the printed
+    # forms (k - rank Gamma; t.Gamma = 0) are correct.  Counterexample for
+    # sigma^2 != id recorded in PHASE_5_SUPERVISOR_REVIEW.md.
+    ("\\begin{theorem}[coupling-inclusive hull dimension and generators]\\label{thm:dim}\nLet $C$ be a $\\lambda$-QT code of dimension $k$ and $\\{b_{a}\\}$ an $\\F$-basis\nof $\\Phi(C)$, with $\\Gamma$ as in \\eqref{eq:Gamma}.  Then\n\\begin{enumerate}\n\\item[\\textup{(a)}] $\\dim_{\\F}h_{\\kappa}(C)=k-\\rank_{\\F}(\\Gamma)$; the right\nside is independent of the chosen basis;\n\\item[\\textup{(b)}] $\\Phi(h_{\\kappa}(C))\n=\\bigl\\{\\textstyle\\sum_{a}t_{a}b_{a}:\\ t=(t_{a})\\in\\F^{1\\times k},\\ t\\cdot\\Gamma=0\\bigr\\}$;\nequivalently, if $B$ is the $3n\\times k$ matrix with columns $b_{a}$, then\n$\\Phi(h_{\\kappa}(C))=\\{Bt^{\\mathsf T}:\\ t\\in\\F^{1\\times k},\\ t\\cdot\\Gamma=0\\}$.\n\\end{enumerate}\nBoth statements hold in Regimes A, B and C alike, with no freeness or\ncoprimality hypothesis.\n\\end{theorem}\n\n\\begin{proof}\n(a) The map $L\\colon C\\to\\F^{3k}$, $x\\mapsto(\\varphi_{i}(x,b_{a}))_{i,a}$, is\n$\\F$-linear (left-slot linearity) and\n$\\ker L=h_{\\kappa}(C)$ by Theorem~\\ref{thm:radical}\n($\\varphi_{i}(x,C)=0$ iff $\\varphi_{i}(x,b_{a})=0$ for all $a$).  In the\nbasis $\\{b_{a}\\}$ of $C$ and the standard basis of $\\F^{3k}$ the matrix of\n$L$ is the vertical stacking of the transposed blocks $\\Gamma_{i}^{\\mathsf T}$,\na $3k\\times k$ matrix of rank $\\rank_{\\F}(\\Gamma)$; rank--nullity over $\\F$\ngives $\\dim_{\\F}h_{\\kappa}(C)=k-\\rank_{\\F}(\\Gamma)$.  Basis-independence\nholds because $L$ is defined without a basis; a change of basis replaces\n$\\Gamma$ by $P\\Gamma Q$ with $P,Q$ invertible, preserving rank.\n(b) Writing $z=\\sum_{a}t_{a}b_{a}=Bt^{\\mathsf T}$ with the row vector\n$t=(t_{a})\\in\\F^{1\\times k}$,\nTheorem~\\ref{thm:radical} and left-slot linearity give\n$z\\in\\Phi(h_{\\kappa}(C))$ iff $\\varphi_{i}(z,b_{b})=0$ for all $i,b$ iff\n$\\sum_{a}t_{a}(\\Gamma_{i})_{ab}=0$ for all $i,b$ iff $t\\cdot\\Gamma=0$.\n\\end{proof}",
+     "\\begin{theorem}[coupling-inclusive hull dimension and generators]\\label{thm:dim}\nLet $C$ be a $\\lambda$-QT code of dimension $k$ and $\\{b_{a}\\}$ an $\\F$-basis\nof $\\Phi(C)$, with $\\Gamma$ as in \\eqref{eq:Gamma}.  Put\n$\\widetilde{\\Gamma}=(\\Gamma_{1}^{\\mathsf T}\\mid\\Gamma_{2}^{\\mathsf T}\\mid\\Gamma_{3}^{\\mathsf T})$,\nso that $(\\widetilde{\\Gamma})_{(i,b),a}=(\\Gamma_{i})_{ba}$.  Then\n\\begin{enumerate}\n\\item[\\textup{(a)}] $\\dim_{\\F}h_{\\kappa}(C)=k-\\rank_{\\F}(\\widetilde{\\Gamma})$; the right\nside is independent of the chosen basis;\n\\item[\\textup{(b)}] $\\Phi(h_{\\kappa}(C))\n=\\bigl\\{\\textstyle\\sum_{a}t_{a}b_{a}:\\ t=(t_{a})\\in\\F^{1\\times k},\\ t^{\\sigma}\\cdot\\widetilde{\\Gamma}=0\\bigr\\}$;\nequivalently, if $B$ is the $3n\\times k$ matrix with columns $b_{a}$, then\n$\\Phi(h_{\\kappa}(C))=\\{Bt^{\\mathsf T}:\\ t\\in\\F^{1\\times k},\\ t^{\\sigma}\\cdot\\widetilde{\\Gamma}=0\\}$.\n\\end{enumerate}\nBoth statements hold in Regimes A, B and C alike, with no freeness or\ncoprimality hypothesis.  If $\\sigma^{2}=\\mathrm{id}$ then\n$\\widetilde{\\Gamma}=\\Gamma^{\\sigma}$ entrywise, so\n$\\rank_{\\F}(\\widetilde{\\Gamma})=\\rank_{\\F}(\\Gamma)$ and\n$t^{\\sigma}\\cdot\\widetilde{\\Gamma}=0$ is equivalent to $t\\cdot\\Gamma=0$; in\nthat case the statements read $\\dim_{\\F}h_{\\kappa}(C)=k-\\rank_{\\F}(\\Gamma)$ and\n$\\Phi(h_{\\kappa}(C))=\\{\\sum_{a}t_{a}b_{a}:t\\cdot\\Gamma=0\\}$.\n\\end{theorem}\n\n\\begin{proof}\nWrite $z=\\sum_{a}t_{a}b_{a}=Bt^{\\mathsf T}$ with the row vector\n$t=(t_{a})\\in\\F^{1\\times k}$; since $\\{b_{a}\\}$ is a basis of $\\Phi(C)$,\n$z$ ranges over $\\Phi(C)$ bijectively with $t$.  By\nLemma~\\ref{lem:expansion} and right-slot $\\sigma$-semilinearity,\n$z\\in\\Phi(h_{\\kappa}(C))$ if and only if\n$\\varphi_{i}(b_{b},z)=\\sum_{a}t_{a}^{\\sigma}\\varphi_{i}(b_{b},b_{a})\n=\\sum_{a}t_{a}^{\\sigma}(\\Gamma_{i})_{ba}=0$ for all $i$ and $b$, if and only if\n$t^{\\sigma}\\cdot\\widetilde{\\Gamma}=0$; this proves (b).  Moreover\n$t\\mapsto t^{\\sigma}$ is a bijection of $\\F^{1\\times k}$, so the solution set\nof $t^{\\sigma}\\cdot\\widetilde{\\Gamma}=0$ has $\\F$-dimension\n$k-\\rank_{\\F}(\\widetilde{\\Gamma})$ (rank--nullity); since\n$t\\mapsto\\sum_{a}t_{a}b_{a}$ is an $\\F$-linear bijection onto $\\Phi(C)$,\n$\\dim_{\\F}h_{\\kappa}(C)=k-\\rank_{\\F}(\\widetilde{\\Gamma})$, which proves (a).\nBasis-independence holds because $h_{\\kappa}(C)$ is defined without a basis,\nand both sides of (a) are then equal.\n\\end{proof}"),
+    # E9 (Phase 5, 2026-12-24): Proposition 3.12(a) inherits the same repair
+    ("\\item[\\textup{(a)}] $C$ is $\\kappa$-Galois LCD if and only if\n$\\rank_{\\F}(\\Gamma)=k$;",
+     "\\item[\\textup{(a)}] $C$ is $\\kappa$-Galois LCD if and only if\n$\\rank_{\\F}(\\widetilde{\\Gamma})=k$ (with $\\widetilde{\\Gamma}$ as in\nTheorem~\\ref{thm:dim}; when $\\sigma^{2}=\\mathrm{id}$ this reads\n$\\rank_{\\F}(\\Gamma)=k$);"),
+    ("(a) $h_{\\kappa}(C)=0$ iff $\\dim_{\\F}h_{\\kappa}(C)=0$ iff $\\rank_{\\F}(\\Gamma)=k$,\nby Theorem~\\ref{thm:dim}(a).",
+     "(a) $h_{\\kappa}(C)=0$ iff $\\dim_{\\F}h_{\\kappa}(C)=0$ iff $\\rank_{\\F}(\\widetilde{\\Gamma})=k$,\nby Theorem~\\ref{thm:dim}(a)."),
+    # E10 (Phase 5): precise citation in Proposition 3.12(b) (the step uses Lemma 3.1)
+    ("iff\n$C\\subseteq C^{\\perp_{\\kappa}}$ by Theorem~\\ref{thm:radical}.",
+     "iff\n$C\\subseteq C^{\\perp_{\\kappa}}$ by Lemma~\\ref{lem:expansion}."),
+    # E11 (Phase 5): Proposition 4.2 proof, slot order made consistent with repaired Thm 3.3
+    ("If $x\\in h_{A}$ then $\\varphi_{i}(x,c)=0$ for all $c\\in C$ and each $i$\n(Theorem~\\ref{thm:radical}),",
+     "If $x\\in h_{A}$ then $\\varphi_{i}(c,x)=0$ for all $c\\in C$ and each $i$\n(Theorem~\\ref{thm:radical}),"),
+    # E13 (Phase 5, 2026-12-24): Proposition 4.1 proof -- the second substitution as
+    # printed ("y^1=y^3=0 gives <x^3,y^2>=0 for all y^2") omits the <x^2,y^2> term;
+    # the three substitutions do prove nondegeneracy, but in the order x^1=0, x^2=0,
+    # x^3=0.  Reordered below; statement unchanged and true.
+    ("$y^{2}=y^{3}=0$ gives $\\langle x^{1},y^{1}\\rangle=0$ for all $y^{1}$, so\n$x^{1}=0$ (nondegeneracy of the standard form on $\\F^{n}$); then\n$y^{1}=y^{3}=0$ gives $\\langle x^{3},y^{2}\\rangle=0$ for all $y^{2}$, so\n$x^{3}=0$; then $y^{1}=y^{2}=0$ gives $\\langle x^{2},y^{3}\\rangle=0$ for all\n$y^{3}$, so $x^{2}=0$.",
+     "$y^{2}=y^{3}=0$ gives $\\langle x^{1},y^{1}\\rangle=0$ for all $y^{1}$, so\n$x^{1}=0$ (nondegeneracy of the standard form on $\\F^{n}$); then\n$y^{1}=y^{2}=0$ gives $\\langle x^{2},y^{3}\\rangle=0$ for all $y^{3}$, so\n$x^{2}=0$; then $y^{1}=y^{3}=0$ gives $\\langle x^{3},y^{2}\\rangle=0$ for all\n$y^{2}$ (as $x^{2}=0$), so $x^{3}=0$."),
+    # E12 (Phase 5, 2026-12-24): define the F9 numeral convention at first use
+    ("\\item[\\textup{(a)}] over $\\F_{9}$ with $n=2$, $\\lambda=3$ (so $x^{2}-3$\nsplits over $\\F_{9}$), $\\kappa=0$, the $\\lambda$-QT code",
+     "\\item[\\textup{(a)}] over $\\F_{9}=\\F_{3}[t]/\\langle t^{2}+1\\rangle$, whose\nelements are written $0,\\ldots,8$ via $a+bt\\mapsto a+3b$ (so $t=3$, $2=-1$,\n$1+t=4$, $2t=6$, $1+2t=7$, $2+2t=8$), with $n=2$, $\\lambda=3$ (so\n$x^{2}-3$ splits over $\\F_{9}$), $\\kappa=0$, the $\\lambda$-QT code"),
 ]
 for old, new in edits:
     n = body.count(old)
@@ -54,8 +95,8 @@ preamble = r"""\documentclass[preprint,12pt]{elsarticle}
 \biboptions{numbers,sort&compress}
 
 \hypersetup{
-  pdftitle={Galois duality and hull structure for non-separable lambda-quasi-twisted codes over a mixed alphabet, with an application to entanglement-assisted quantum codes},
-  pdfauthor={Arun Kumar Yadav; Pooja Soni; Vipin Gupta; Manju Pruthi},
+  pdftitle={Galois duality and hull structure for lambda-quasi-twisted codes over a mixed alphabet, with an application to entanglement-assisted quantum codes},
+  pdfauthor={[Author list to be supplied and confirmed by the author team]},
   pdfsubject={Coding theory}
 }
 \urlstyle{same}
@@ -90,29 +131,13 @@ preamble = r"""\documentclass[preprint,12pt]{elsarticle}
 \texorpdfstring{$\lambda$}{lambda}-quasi-twisted codes over a mixed
 alphabet, with an application to entanglement-assisted quantum codes}
 
-\author[inst1]{Arun Kumar Yadav\corref{cor1}}
-\ead{arunyadav0307@gmail.com}
-\cortext[cor1]{Corresponding author}
-\author[inst2]{Pooja Soni}
-\author[inst3]{Vipin Gupta}
-\author[inst4]{Manju Pruthi}
+\author[inst1]{[Author name(s) to be supplied and confirmed by the author team]\corref{cor1}}
+\cortext[cor1]{Corresponding author and email to be supplied by the author team}
 
-\affiliation[inst1]{organization={School of Basic and Applied Sciences, K.R. Mangalam University},
-            city={Gurugram},
-            state={Haryana},
-            country={India}}
-\affiliation[inst2]{organization={Department of Mathematics, Lovely Professional University},
-            state={Punjab},
-            country={India}}
-\affiliation[inst3]{organization={Department of Mathematics, Gurugram University},
-            city={Gurugram},
-            state={Haryana},
-            country={India}}
-\affiliation[inst4]{organization={Department of Mathematics, Indira Gandhi University},
-            addressline={Meerpur},
-            city={Rewari},
-            state={Haryana},
-            country={India}}
+\affiliation[inst1]{organization={[Affiliation(s) to be supplied and confirmed by the author team]},
+            city={[City to be supplied]},
+            state={[State to be supplied]},
+            country={[Country to be supplied]}}
 
 \begin{abstract}
 This paper develops the $\kappa$-Galois duality and hull theory of
@@ -126,9 +151,10 @@ because $v^{2}=0$, while the $\langle x^{3},y^{3}\rangle_{\sigma}$ term is
 absent. Consequently the naive transport of the dual to the profile space is
 false already at $n=1$, and the correct intertwinement is between the hull
 and the radical. The hull is $\F$-linear and totally $\kappa$-isotropic, the
-dual has dimension $3n-k$, and $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}\Gamma$
-for a coupling-inclusive Gram matrix $\Gamma$ in every regime, with explicit
-generators. In the irreducible regime $x^{n}-\lambda$ the dual is a
+dual has dimension $3n-k$, and $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}\widetilde{\Gamma}$
+for a coupling-inclusive Gram matrix $\widetilde{\Gamma}$ in every regime,
+with explicit generators; for $\sigma^{2}=\mathrm{id}$ (in particular
+$\kappa=0$) $\widetilde{\Gamma}$ may be replaced by the Gram matrix $\Gamma$. In the irreducible regime $x^{n}-\lambda$ the dual is a
 coordinate subspace determined by three projection bits of $C$ alone, the
 hull satisfies the dichotomy $h_{\kappa}(C)\in\{0,V\}$ with
 $h_{\kappa}(C)=V$ exactly for the separable codes $C=A_{0}\times V$, and

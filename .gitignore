@@ -6,3 +6,6 @@ __pycache__/
 toolchain/texlivejs/*
 !toolchain/texlivejs/harness.js
 !toolchain/texlivejs/t1cmr.fd
+
+# LaTeX build products (reproducible: see PHASE_4_COMPILATION_LOG.txt recipe)
+build/compile/

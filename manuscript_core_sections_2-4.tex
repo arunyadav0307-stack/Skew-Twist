@@ -1118,3 +1118,27 @@ examined in full.
 %      audit notes in the bibliography, "Note on the references of this draft") was replaced by the
 %      Introduction (Section 1), the Conclusion (Section 5), and REFERENCE_AUDIT_PHASE4.md.
 %  Full record: PHASE_4_SUPERVISOR_REPORT.md and PHASE_4_COMPILATION_LOG.txt. Branch arena/acd50401-skew-twist.]
+
+% [2026-12-24, Phase 5 note (appended, additive; the content above is unchanged).
+%  Supervisor review of the integrated manuscript found a genuine mathematical defect in
+%  the kappa-general form of three statements, traceable to the pairing convention: in
+%  Definition 2.1 the automorphism sigma acts on the RIGHT slot, so the hull element sits
+%  in the right slot, whereas (3.1) of Theorem 3.3 (and Rad as printed), Theorems 3.5(a),(b)
+%  (dim h = k - rank Gamma; t.Gamma = 0) and Proposition 3.12(a) place it in the left slot.
+%  The slot exchange is valid iff sigma^2 = id (m | 2*kappa) -- true for every case ever
+%  computed in this project (F9, F4, F3 all have sigma^2 = id automatically) and for all
+%  of Section 4 (kappa = 0) -- so no computational check could detect it, and every printed
+%  value and every Section 2/4 result is unaffected.  For sigma^2 != id the printed forms
+%  are FALSE: explicit counterexample over F27 = F3[w]/<w^3 - w + 1>, kappa = 1, n = 2,
+%  lambda = r^2 with r not in F3, a 3-dimensional lambda-QT code C (so the failure occurs
+%  INSIDE the lambda-QT class): the true hull and the printed set {x in C : phi_i(x,C) = 0}
+%  are different 1-dimensional subspaces, the printed generator set {t.a_b : t.Gamma = 0}
+%  differs from Phi(h), and in a 2-dimensional example dim h = 1 while k - rank Gamma = 0.
+%  Correct general forms (proved and verified in Phase 5): h = {x in C : phi_i(C,x) = 0}
+%  (right radical); dim h = k - rank Gtilde with Gtilde = (Gamma_1^T | Gamma_2^T | Gamma_3^T);
+%  Phi(h) = {sum t_a b_a : t^sigma . Gtilde = 0}; LCD iff rank Gtilde = k.  When sigma^2 = id,
+%  Gtilde = Gamma^sigma entrywise and all printed forms are correct as they stand.
+%  The integrated manuscript main_research_paper.tex has been corrected accordingly
+%  (statements, proofs, abstract, Introduction (2), Conclusion) via build/assemble.py edits
+%  E7-E12 and build/intro.tex, build/conclusion.tex; full record in PHASE_5_SUPERVISOR_REVIEW.md.
+%  Branch arena/acd50401-skew-twist.]

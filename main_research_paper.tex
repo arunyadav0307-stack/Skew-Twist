@@ -8,8 +8,8 @@
 \biboptions{numbers,sort&compress}
 
 \hypersetup{
-  pdftitle={Galois duality and hull structure for non-separable lambda-quasi-twisted codes over a mixed alphabet, with an application to entanglement-assisted quantum codes},
-  pdfauthor={Arun Kumar Yadav; Pooja Soni; Vipin Gupta; Manju Pruthi},
+  pdftitle={Galois duality and hull structure for lambda-quasi-twisted codes over a mixed alphabet, with an application to entanglement-assisted quantum codes},
+  pdfauthor={[Author list to be supplied and confirmed by the author team]},
   pdfsubject={Coding theory}
 }
 \urlstyle{same}
@@ -44,29 +44,13 @@
 \texorpdfstring{$\lambda$}{lambda}-quasi-twisted codes over a mixed
 alphabet, with an application to entanglement-assisted quantum codes}
 
-\author[inst1]{Arun Kumar Yadav\corref{cor1}}
-\ead{arunyadav0307@gmail.com}
-\cortext[cor1]{Corresponding author}
-\author[inst2]{Pooja Soni}
-\author[inst3]{Vipin Gupta}
-\author[inst4]{Manju Pruthi}
+\author[inst1]{[Author name(s) to be supplied and confirmed by the author team]\corref{cor1}}
+\cortext[cor1]{Corresponding author and email to be supplied by the author team}
 
-\affiliation[inst1]{organization={School of Basic and Applied Sciences, K.R. Mangalam University},
-            city={Gurugram},
-            state={Haryana},
-            country={India}}
-\affiliation[inst2]{organization={Department of Mathematics, Lovely Professional University},
-            state={Punjab},
-            country={India}}
-\affiliation[inst3]{organization={Department of Mathematics, Gurugram University},
-            city={Gurugram},
-            state={Haryana},
-            country={India}}
-\affiliation[inst4]{organization={Department of Mathematics, Indira Gandhi University},
-            addressline={Meerpur},
-            city={Rewari},
-            state={Haryana},
-            country={India}}
+\affiliation[inst1]{organization={[Affiliation(s) to be supplied and confirmed by the author team]},
+            city={[City to be supplied]},
+            state={[State to be supplied]},
+            country={[Country to be supplied]}}
 
 \begin{abstract}
 This paper develops the $\kappa$-Galois duality and hull theory of
@@ -80,9 +64,10 @@ because $v^{2}=0$, while the $\langle x^{3},y^{3}\rangle_{\sigma}$ term is
 absent. Consequently the naive transport of the dual to the profile space is
 false already at $n=1$, and the correct intertwinement is between the hull
 and the radical. The hull is $\F$-linear and totally $\kappa$-isotropic, the
-dual has dimension $3n-k$, and $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}\Gamma$
-for a coupling-inclusive Gram matrix $\Gamma$ in every regime, with explicit
-generators. In the irreducible regime $x^{n}-\lambda$ the dual is a
+dual has dimension $3n-k$, and $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}\widetilde{\Gamma}$
+for a coupling-inclusive Gram matrix $\widetilde{\Gamma}$ in every regime,
+with explicit generators; for $\sigma^{2}=\mathrm{id}$ (in particular
+$\kappa=0$) $\widetilde{\Gamma}$ may be replaced by the Gram matrix $\Gamma$. In the irreducible regime $x^{n}-\lambda$ the dual is a
 coordinate subspace determined by three projection bits of $C$ alone, the
 hull satisfies the dichotomy $h_{\kappa}(C)\in\{0,V\}$ with
 $h_{\kappa}(C)=V$ exactly for the separable codes $C=A_{0}\times V$, and
@@ -105,6 +90,10 @@ Galois duality \sep hulls \sep quasi-twisted codes \sep mixed alphabets \sep ent
 \end{keyword}
 \end{frontmatter}
 
+% [2026-12-24, Phase 5 correction note (additive): contribution (2) and the
+%  hull/radical sentence below were corrected for the slot-convention repair of
+%  Theorems 3.3 and 3.5 and the corresponding definition of Rad; the manuscript
+%  text changes are itemized in PHASE_5_SUPERVISOR_REVIEW.md.]
 \section{Introduction}\label{sec:intro}
 
 The hull of a linear code $C$ is the intersection $C\cap C^{\perp}$ of the code
@@ -202,12 +191,14 @@ The contributions of this paper are as follows.
 its vanishing is equivalent to the vanishing of $\varphi_{1},\varphi_{2},
 \varphi_{3}$ (Lemma~2.2, Lemma~2.5); the naive transport of the dual is false
 (Proposition~3.2).
-(2) The hull equals the radical $\Phi^{-1}(\operatorname{Rad}\Phi C)$, is
+(2) The hull equals the radical $\Phi^{-1}(\operatorname{Rad}\Phi C)$ of the
+three forms (the right radical; Theorem~3.3), is
 $\F$-linear and totally $\kappa$-isotropic (Theorem~3.3), the dual always has
-dimension $3n-k$ (Lemma~3.4), and $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}\Gamma$
-with the coupling-inclusive Gram matrix $\Gamma$, together with effective
-generators, in every regime and with no freeness or coprimality hypothesis
-(Theorem~3.5).
+dimension $3n-k$ (Lemma~3.4), and $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}\widetilde{\Gamma}$
+with a coupling-inclusive Gram matrix $\widetilde{\Gamma}$, together with
+effective generators, in every regime and with no freeness or coprimality
+hypothesis; when $\sigma^{2}=\mathrm{id}$ (in particular $\kappa=0$)
+$\widetilde{\Gamma}$ may be replaced by $\Gamma$ (Theorem~3.5).
 (3) In the irreducible regime $x^{n}-\lambda$ over $\F$ the dual is a
 coordinate subspace determined by three projection bits of $C$ alone and the
 hull satisfies the dichotomy $h_{\kappa}(C)\in\{0,V\}$ with
@@ -590,10 +581,10 @@ For every $\F$-linear $C\subseteq M$,
 \begin{equation}\label{eq:radical}
 h_{\kappa}(C)=C\cap C^{\perp_{\kappa}}
 =\Phi^{-1}(\operatorname{Rad}\Phi C)
-=\{x\in C:\varphi_{i}(x,C)=0,\ i=1,2,3\},
+=\{x\in C:\varphi_{i}(C,x)=0,\ i=1,2,3\},
 \end{equation}
 where $\operatorname{Rad}\Phi C
-=\bigcap_{i=1}^{3}\{z\in\Phi C:\varphi_{i}(z,\Phi C)=0\}$.  Moreover
+=\bigcap_{i=1}^{3}\{z\in\Phi C:\varphi_{i}(\Phi C,z)=0\}$ (the right radical of $\Phi C$; see the slot-convention remark below).  Moreover
 $h_{\kappa}(C)$ is $\F$-linear and totally $\kappa$-isotropic:
 $\langle x,y\rangle_{\kappa}=0$ for all $x,y\in h_{\kappa}(C)$.
 \end{theorem}
@@ -601,7 +592,7 @@ $\langle x,y\rangle_{\kappa}=0$ for all $x,y\in h_{\kappa}(C)$.
 \begin{proof}
 By Lemma~\ref{lem:expansion}, $y\in C^{\perp_{\kappa}}$ if and only if
 $\varphi_{i}(\Phi c,\Phi y)=0$ for all $c\in C$ and $i=1,2,3$, if and only if
-$\Phi y\in\bigcap_{i}\{z:\varphi_{i}(z,\Phi C)=0\}$, the second slot running
+$\Phi y\in\bigcap_{i}\{z:\varphi_{i}(\Phi C,z)=0\}$, the first slot running
 over $\Phi C$ because $\Phi$ is a bijection $C\to\Phi C$.  Intersecting with
 $y\in C$ and applying $\Phi^{-1}$ gives \eqref{eq:radical}.  $\F$-linearity
 holds because $C$ and $C^{\perp_{\kappa}}$ are $\F$-linear
@@ -609,6 +600,22 @@ holds because $C$ and $C^{\perp_{\kappa}}$ are $\F$-linear
 $x,y\in h_{\kappa}(C)$ we have $x\in C$ and $y\in C^{\perp_{\kappa}}$, hence
 $\langle x,y\rangle_{\kappa}=0$ by definition of the dual.
 \end{proof}
+
+\medskip\noindent\textbf{Remark (slot convention in \eqref{eq:radical}).}
+In Definition~\ref{def:pairing} the automorphism $\sigma$ acts on the right
+slot, so membership in $C^{\perp_{\kappa}}$ is tested as
+$\langle c,x\rangle_{\kappa}=0$ for all $c\in C$: the hull element occupies
+the right slot.  Accordingly $\operatorname{Rad}\Phi C$ is the right
+radical $\bigcap_{i}\{z\in\Phi C:\varphi_{i}(\Phi C,z)=0\}$, and the third
+expression of \eqref{eq:radical} places the hull element in the right slot.
+If $\sigma^{2}=\mathrm{id}$ -- equivalently $m\mid 2\kappa$, in particular
+$\kappa=0$ -- then $(\varphi_{i}(u,v))^{\sigma}=\varphi_{i}(v,u)$ for all
+$u,v\in\F^{3n}$, the two slots may be exchanged, and \eqref{eq:radical} reads
+in either slot order; this covers $\kappa=0$, every worked example of this
+paper, and the whole of Section~\ref{sec:eaqecc}.  For $\sigma^{2}\ne\mathrm{id}$
+the two slot orders define different sets in general (an explicit example is
+recorded in the audit material accompanying this paper), and only the
+right-slot forms above are correct.
 
 \begin{lemma}[dimension of the dual]\label{lem:dual-dim}
 For every $\F$-linear $C\subseteq M$ (any $\kappa$, no invariance or
@@ -647,35 +654,42 @@ and \eqref{eq:dual-dim} follows.
 
 \begin{theorem}[coupling-inclusive hull dimension and generators]\label{thm:dim}
 Let $C$ be a $\lambda$-QT code of dimension $k$ and $\{b_{a}\}$ an $\F$-basis
-of $\Phi(C)$, with $\Gamma$ as in \eqref{eq:Gamma}.  Then
+of $\Phi(C)$, with $\Gamma$ as in \eqref{eq:Gamma}.  Put
+$\widetilde{\Gamma}=(\Gamma_{1}^{\mathsf T}\mid\Gamma_{2}^{\mathsf T}\mid\Gamma_{3}^{\mathsf T})$,
+so that $(\widetilde{\Gamma})_{(i,b),a}=(\Gamma_{i})_{ba}$.  Then
 \begin{enumerate}
-\item[\textup{(a)}] $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}(\Gamma)$; the right
+\item[\textup{(a)}] $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}(\widetilde{\Gamma})$; the right
 side is independent of the chosen basis;
 \item[\textup{(b)}] $\Phi(h_{\kappa}(C))
-=\bigl\{\textstyle\sum_{a}t_{a}b_{a}:\ t=(t_{a})\in\F^{1\times k},\ t\cdot\Gamma=0\bigr\}$;
+=\bigl\{\textstyle\sum_{a}t_{a}b_{a}:\ t=(t_{a})\in\F^{1\times k},\ t^{\sigma}\cdot\widetilde{\Gamma}=0\bigr\}$;
 equivalently, if $B$ is the $3n\times k$ matrix with columns $b_{a}$, then
-$\Phi(h_{\kappa}(C))=\{Bt^{\mathsf T}:\ t\in\F^{1\times k},\ t\cdot\Gamma=0\}$.
+$\Phi(h_{\kappa}(C))=\{Bt^{\mathsf T}:\ t\in\F^{1\times k},\ t^{\sigma}\cdot\widetilde{\Gamma}=0\}$.
 \end{enumerate}
 Both statements hold in Regimes A, B and C alike, with no freeness or
-coprimality hypothesis.
+coprimality hypothesis.  If $\sigma^{2}=\mathrm{id}$ then
+$\widetilde{\Gamma}=\Gamma^{\sigma}$ entrywise, so
+$\rank_{\F}(\widetilde{\Gamma})=\rank_{\F}(\Gamma)$ and
+$t^{\sigma}\cdot\widetilde{\Gamma}=0$ is equivalent to $t\cdot\Gamma=0$; in
+that case the statements read $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}(\Gamma)$ and
+$\Phi(h_{\kappa}(C))=\{\sum_{a}t_{a}b_{a}:t\cdot\Gamma=0\}$.
 \end{theorem}
 
 \begin{proof}
-(a) The map $L\colon C\to\F^{3k}$, $x\mapsto(\varphi_{i}(x,b_{a}))_{i,a}$, is
-$\F$-linear (left-slot linearity) and
-$\ker L=h_{\kappa}(C)$ by Theorem~\ref{thm:radical}
-($\varphi_{i}(x,C)=0$ iff $\varphi_{i}(x,b_{a})=0$ for all $a$).  In the
-basis $\{b_{a}\}$ of $C$ and the standard basis of $\F^{3k}$ the matrix of
-$L$ is the vertical stacking of the transposed blocks $\Gamma_{i}^{\mathsf T}$,
-a $3k\times k$ matrix of rank $\rank_{\F}(\Gamma)$; rank--nullity over $\F$
-gives $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}(\Gamma)$.  Basis-independence
-holds because $L$ is defined without a basis; a change of basis replaces
-$\Gamma$ by $P\Gamma Q$ with $P,Q$ invertible, preserving rank.
-(b) Writing $z=\sum_{a}t_{a}b_{a}=Bt^{\mathsf T}$ with the row vector
-$t=(t_{a})\in\F^{1\times k}$,
-Theorem~\ref{thm:radical} and left-slot linearity give
-$z\in\Phi(h_{\kappa}(C))$ iff $\varphi_{i}(z,b_{b})=0$ for all $i,b$ iff
-$\sum_{a}t_{a}(\Gamma_{i})_{ab}=0$ for all $i,b$ iff $t\cdot\Gamma=0$.
+Write $z=\sum_{a}t_{a}b_{a}=Bt^{\mathsf T}$ with the row vector
+$t=(t_{a})\in\F^{1\times k}$; since $\{b_{a}\}$ is a basis of $\Phi(C)$,
+$z$ ranges over $\Phi(C)$ bijectively with $t$.  By
+Lemma~\ref{lem:expansion} and right-slot $\sigma$-semilinearity,
+$z\in\Phi(h_{\kappa}(C))$ if and only if
+$\varphi_{i}(b_{b},z)=\sum_{a}t_{a}^{\sigma}\varphi_{i}(b_{b},b_{a})
+=\sum_{a}t_{a}^{\sigma}(\Gamma_{i})_{ba}=0$ for all $i$ and $b$, if and only if
+$t^{\sigma}\cdot\widetilde{\Gamma}=0$; this proves (b).  Moreover
+$t\mapsto t^{\sigma}$ is a bijection of $\F^{1\times k}$, so the solution set
+of $t^{\sigma}\cdot\widetilde{\Gamma}=0$ has $\F$-dimension
+$k-\rank_{\F}(\widetilde{\Gamma})$ (rank--nullity); since
+$t\mapsto\sum_{a}t_{a}b_{a}$ is an $\F$-linear bijection onto $\Phi(C)$,
+$\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}(\widetilde{\Gamma})$, which proves (a).
+Basis-independence holds because $h_{\kappa}(C)$ is defined without a basis,
+and both sides of (a) are then equal.
 \end{proof}
 
 \begin{remark}[status of Theorem~\ref{thm:dim}]\label{rem:dim-status}
@@ -860,8 +874,10 @@ $2k=3n$ by Lemma~\ref{lem:dual-dim}
 Without the irreducibility hypothesis of Theorem~\ref{thm:regimeA}, its
 statements fail in Regime B:
 \begin{enumerate}
-\item[\textup{(a)}] over $\F_{9}$ with $n=2$, $\lambda=3$ (so $x^{2}-3$
-splits over $\F_{9}$), $\kappa=0$, the $\lambda$-QT code
+\item[\textup{(a)}] over $\F_{9}=\F_{3}[t]/\langle t^{2}+1\rangle$, whose
+elements are written $0,\ldots,8$ via $a+bt\mapsto a+3b$ (so $t=3$, $2=-1$,
+$1+t=4$, $2t=6$, $1+2t=7$, $2+2t=8$), with $n=2$, $\lambda=3$ (so
+$x^{2}-3$ splits over $\F_{9}$), $\kappa=0$, the $\lambda$-QT code
 $C_{1}=v\,e_{1}S$ with $e_{1}=2+4x$ has $h_{\kappa}(C_{1})=C_{1}$ of dimension
 $1\notin\{0,\dim_{\F}V\}$; and the non-separable $\lambda$-QT code
 $C_{2}=S(1\mid ve_{1})+S(0\mid ve_{2})$ of dimension $3$, $e_{2}=2+8x$, has
@@ -893,7 +909,9 @@ no statement is asserted for Regime C, so nothing has to be proved there.
 Let $C$ be a $\lambda$-QT code, any regime, any module type.  Then
 \begin{enumerate}
 \item[\textup{(a)}] $C$ is $\kappa$-Galois LCD if and only if
-$\rank_{\F}(\Gamma)=k$;
+$\rank_{\F}(\widetilde{\Gamma})=k$ (with $\widetilde{\Gamma}$ as in
+Theorem~\ref{thm:dim}; when $\sigma^{2}=\mathrm{id}$ this reads
+$\rank_{\F}(\Gamma)=k$);
 \item[\textup{(b)}] $C\subseteq C^{\perp_{\kappa}}$ if and only if $\Gamma=0$;
 \item[\textup{(c)}] $C=C^{\perp_{\kappa}}$ if and only if $\Gamma=0$ and
 $2k=3n$;
@@ -911,12 +929,12 @@ $\dim_{\F}h_{\kappa}(C)=\dim_{\F}W-\dim_{\F}\operatorname{Ann}(g)$;
 \end{proposition}
 
 \begin{proof}
-(a) $h_{\kappa}(C)=0$ iff $\dim_{\F}h_{\kappa}(C)=0$ iff $\rank_{\F}(\Gamma)=k$,
+(a) $h_{\kappa}(C)=0$ iff $\dim_{\F}h_{\kappa}(C)=0$ iff $\rank_{\F}(\widetilde{\Gamma})=k$,
 by Theorem~\ref{thm:dim}(a).
 (b) $\Gamma=0$ iff $\varphi_{i}(b_{a},b_{b})=0$ for all $i,a,b$, iff
 $\varphi_{i}$ vanishes on $\Phi(C)\times\Phi(C)$ (additivity and the linearity
 types of the forms reduce vanishing to basis pairs), iff
-$C\subseteq C^{\perp_{\kappa}}$ by Theorem~\ref{thm:radical}.
+$C\subseteq C^{\perp_{\kappa}}$ by Lemma~\ref{lem:expansion}.
 (c) If $C=C^{\perp_{\kappa}}$ then $\Gamma=0$ by (b) and
 $k=\dim_{\F}C^{\perp_{\kappa}}=3n-k$ (Lemma~\ref{lem:dual-dim}),
 so $2k=3n$.  Conversely $\Gamma=0$ gives $C\subseteq C^{\perp_{\kappa}}$ by
@@ -979,9 +997,9 @@ For nondegeneracy let $\Omega(x,y)=\langle x^{1},y^{1}\rangle
 +\langle x^{3},y^{2}\rangle$ vanish for all $y$.  Taking
 $y^{2}=y^{3}=0$ gives $\langle x^{1},y^{1}\rangle=0$ for all $y^{1}$, so
 $x^{1}=0$ (nondegeneracy of the standard form on $\F^{n}$); then
-$y^{1}=y^{3}=0$ gives $\langle x^{3},y^{2}\rangle=0$ for all $y^{2}$, so
-$x^{3}=0$; then $y^{1}=y^{2}=0$ gives $\langle x^{2},y^{3}\rangle=0$ for all
-$y^{3}$, so $x^{2}=0$.
+$y^{1}=y^{2}=0$ gives $\langle x^{2},y^{3}\rangle=0$ for all $y^{3}$, so
+$x^{2}=0$; then $y^{1}=y^{3}=0$ gives $\langle x^{3},y^{2}\rangle=0$ for all
+$y^{2}$ (as $x^{2}=0$), so $x^{3}=0$.
 \end{proof}
 
 \begin{proposition}[the classical hull inside the $\Omega$-radical; strictness]\label{prop:strict}
@@ -997,7 +1015,7 @@ dimension $1$.
 \end{proposition}
 
 \begin{proof}
-If $x\in h_{A}$ then $\varphi_{i}(x,c)=0$ for all $c\in C$ and each $i$
+If $x\in h_{A}$ then $\varphi_{i}(c,x)=0$ for all $c\in C$ and each $i$
 (Theorem~\ref{thm:radical}), hence $\Omega(x,c)=0$ for all $c\in C$, i.e.\
 $x\in\operatorname{rad}_{\Omega}$.  For the strictness statement let
 $\F=\F_{9}$ (characteristic $3$), $n=1$, $g=(0\mid 1+v)$, so
@@ -1214,6 +1232,9 @@ project's audit history are recorded in the repository and are cited nowhere
 as proof.
 \end{remark}
 
+% [2026-12-24, Phase 5 correction note (additive): the summary sentence on
+%  Theorems 3.3 and 3.5 below was corrected for the slot-convention repair;
+%  itemized in PHASE_5_SUPERVISOR_REVIEW.md.]
 \section{Concluding remarks and scope}\label{sec:conclusion}
 
 This paper develops the $\kappa$-Galois duality and hull theory of
@@ -1225,11 +1246,13 @@ exactly when the two coordinate forms and the coupling form $\varphi_{3}$
 vanish, with the $\langle x^{3},y^{3}\rangle_{\sigma}$ term annihilated by
 $v^{2}=0$ (Lemmas~2.2 and~2.5); as a consequence, the naive field-style
 transport of the dual to the profile image is false, already at $n=1$
-(Proposition~3.2). The hull is the radical of the three forms and is totally
+(Proposition~3.2). The hull is the radical of the three forms (the right radical) and is totally
 $\kappa$-isotropic (Theorem~3.3); the dual always has dimension $3n-k$
-(Lemma~3.4); and $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}\Gamma$ with the
+(Lemma~3.4); and $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}\widetilde{\Gamma}$ with a
 coupling-inclusive Gram matrix, with explicit generators, in every regime
-and with no freeness or coprimality hypothesis (Theorem~3.5). In the
+and with no freeness or coprimality hypothesis; for $\sigma^{2}=\mathrm{id}$
+(in particular $\kappa=0$) $\widetilde{\Gamma}$ may be replaced by $\Gamma$
+(Theorem~3.5). In the
 irreducible regime $x^{n}-\lambda$ the dual is a coordinate subspace
 determined by three projection bits of $C$ alone, the hull takes only the
 values $0$ and $V$, it equals $V$ exactly for the separable codes
