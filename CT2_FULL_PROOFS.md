@@ -12,7 +12,7 @@
 
 (L3) **T1.** C^{⊥κ} is ν-QT with ν = λ^{−σ^{−1}}; the adjoint of T_λ is T_ν^{−1} (wrap λ^{σ^{−1}}).
 
-(L4) **Nondegeneracy.** The forms separate points of M: for 0 ≠ x ∈ M there is y with ⟨x|y⟩ ≠ 0; consequently dim_F C + dim_F C^{⊥κ} = 3n.
+(L4) **Nondegeneracy.** The forms separate points of M: for 0 ≠ x ∈ M there is y with ⟨x|y⟩ ≠ 0; consequently dim_F C + dim_F C^{⊥κ} = 3n. [PROOF COMPLETED in Phase 3, 2026-12-22 — correction S11: the implication 'nondegenerate ⟹ dim_F C^{⊥κ} = 3n − dim_F C' is not immediate from the nondegeneracy statement alone; a complete proof requires the σ-substitution z = Φ(y)^σ, nondegeneracy of the F-bilinear coupling form B, and finiteness of F. The statement is TRUE; the complete proof is supplied in the manuscript, Lemma 3.4 (manuscript_core_sections_2-4.tex). No statement changes; only the proof obligation is discharged.]
 
 ---
 

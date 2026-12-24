@@ -31,7 +31,7 @@
 
 1. **Candidate A is the paper's flagship example.** Prepare it as a fully worked, self-contained computation: the code, its generator, the three forms on the generator, Ω, Γ_Ω, c, K (shown by the master formula), d_Q with the weight-1 exclusion and the realizing vector, the Singleton-regime check, and the resulting MDS-EAQECC statement — with every number produced by the consolidated script of §1.1.
 2. **Candidate B as the negative-result companion:** the distance trap, stated as the proved pure-v family proposition plus the certified instance; this is what justifies the paper's rule that no distance is inferred through the Gray map (Theorem A(c) is the anchor).
-3. **The strictness example** (h_A = 0 ⊊ rad_Ω = C) as the one-line proof that the coupling term changes the entanglement count, not just the hull — place it in §5 next to Theorem F, with the certified 72-code family as a remark.
+3. **The strictness example** (h_A = 0 ⊊ rad_Ω = C) as the one-line proof that the coupling term changes the entanglement count, not just the hull — place it in §5 next to Theorem F, with the certified strictness family (9 codes / 72 generator vectors, correction S9) as a remark.
 4. **Do not add new examples.** Two codes and one strictness example are the budgeted set (Phase 2B rule: at most two candidate quantum constructions — respected). Resist the temptation to compute more codes; the paper needs the arc, not a table.
 
 ## 4. Section-by-section writing plan (per roadmap §8's seven sections)

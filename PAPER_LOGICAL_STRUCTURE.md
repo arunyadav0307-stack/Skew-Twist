@@ -47,7 +47,7 @@
 *Connects to:* Item 9 (the codes themselves).
 
 **Item 9 — Certified constructions (paper §6).**
-*Content:* Example H. Candidate A: 𝔽₉, n = 2, λ = 1, C = g·S with g = (1,1|1,1|1,1) → [[6,5,2;1]]₉, maximally entangled, strictly entanglement-assisted, BDH-saturated in the established regime — an MDS-EAQECC; every printed arithmetic value machine-checked (the S6 correction story told in one sentence as the reason for the print-check discipline). Candidate B: [[6,4,1]]₉ and the proved pure-v family statement d_Q = 1 — the certified distance trap (classical distance ≠ quantum distance; no Gray-map inference). The strictness family of 72 codes. Reproducibility statement (one consolidated script planned; existing harnesses listed).
+*Content:* Example H. Candidate A: 𝔽₉, n = 2, λ = 1, C = g·S with g = (1,1|1,1|1,1) → [[6,5,2;1]]₉, maximally entangled, strictly entanglement-assisted, BDH-saturated in the established regime — an MDS-EAQECC; every printed arithmetic value machine-checked (the S6 correction story told in one sentence as the reason for the print-check discipline). Candidate B: [[6,4,1]]₉ and the proved pure-v family statement d_Q = 1 — the certified distance trap (classical distance ≠ quantum distance; no Gray-map inference). The strictness family (9 distinct one-dimensional codes, 72 generator vectors — precision correction S9; `verify_all.py` section D3). Reproducibility statement (one consolidated script planned; existing harnesses listed).
 *Source:* Example H of `MAIN_THEOREMS_DRAFT.md`; `CT3_CANDIDATE_CONSTRUCTIONS.md` (S6-corrected); `CT3_PHASE2C_REAUDIT.py` (5/5); `PHASE_2D_TARGETED_CHECK.py`.
 *Connects to:* Item 10 (positioning against the literature and the source paper).
 

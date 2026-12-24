@@ -43,7 +43,7 @@ Structural consequences (proved in CT2_FULL_PROOFS.md §3):
 (c) In char 2 with p | n there exist additional self-orthogonal codes not contained in V (hand example CT2-C4); in char ≠ 2 no such code occurs in the tested scope. So (b) has no analogue outside field-S; the criterion Γ = 0 is the correct general statement.
 
 ### CT2-T3 (κ-Galois self-duality) — criterion + existence analysis
-C = C^{⊥κ} **⟺ Γ = 0 and 2k = 3n**. (From CT2-T2 and nondegeneracy: dim C + dim C^⊥ = 3n.)  
+C = C^{⊥κ} **⟺ Γ = 0 and 2k = 3n**. (From CT2-T2 and nondegeneracy: dim C + dim C^⊥ = 3n. [PROOF COMPLETED in Phase 3, 2026-12-22 — correction S11: the implication 'nondegenerate ⟹ dim_F C^{⊥κ} = 3n − dim_F C' is not immediate from the nondegeneracy statement alone; a complete proof requires the σ-substitution z = Φ(y)^σ, nondegeneracy of the F-bilinear coupling form B, and finiteness of F. The statement is TRUE; the complete proof is supplied in the manuscript, Lemma 3.4 (manuscript_core_sections_2-4.tex). No statement changes; only the proof obligation is discharged.])  
 Existence: **no κ-Galois self-dual code exists in the field-S dichotomy regime** (self-orthogonal ⊆ {0, V}, dim ≤ n < 3n/2). In general: none exists in any tested parameter set (full censuses at n = 2 over 𝔽₉: max self-orthogonal dim = 2 < 3; 2,000 random modules over n = 2, 3, 4 in 8 regimes; Phase 1A's 85,184-code census has 3n/2 = 4.5 ∉ ℤ). **A general nonexistence proof is NOT claimed; the framework admits self-dual codes only if some S-module reaches totally-isotropic dimension 3n/2 — open in general.**
 
 ### CT2-C1 (one-generator specializations) — free rank-1
