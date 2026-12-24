@@ -22,22 +22,22 @@ Status key: **✓ met** · **✗ action required** · **⚠ author decision** ·
 
 | Item | Requirement (official) | Status |
 |---|---|---|
-| Title | Concise and informative; avoid abbreviations and formulae where possible unless established ([GFA], mandatory) | **⚠ author confirmation** — current title: *Galois duality and hull structure for λ-quasi-twisted codes over a mixed alphabet, with an application to entanglement-assisted quantum codes* (λ and QT are established in coding theory; wording is author item #10) |
-| Abstract | Concise, factual, **≤ 250 words**; standalone; avoid references and non-standard abbreviations ([GFA], mandatory) | **✗ action required** — current abstract ≈270 words (inline math = 1 word each; 287 expanded). Trimmed 240-word draft with all claims preserved: `SUBMISSION_READINESS_REPORT.md` §6, `build/abstract_trim_draft.txt`. Author approval needed |
-| Keywords | **1–7 keywords**, in English; avoid "and"/"of" multi-word forms; abbreviations only if established ([GFA], mandatory) | **✓ met** — 6 keywords present: Galois duality; hulls; quasi-twisted codes; mixed alphabets; entanglement-assisted quantum codes; LCD codes. Author may confirm (item #12) |
+| Title | Concise and informative; avoid abbreviations and formulae where possible unless established ([GFA], mandatory) | **⚠ author confirmation** (item #10) — unchanged; λ and QT are established in coding theory |
+| Abstract | Concise, factual, **≤ 250 words**; standalone; avoid references and non-standard abbreviations ([GFA], mandatory) | **✓ applied** — the approved 240-word abstract is in the manuscript (within the limit; all claims preserved, verified) |
+| Keywords | **1–7 keywords**, in English; avoid "and"/"of" multi-word forms; abbreviations only if established ([GFA], mandatory) | **✓ met** — 6 keywords in the manuscript (item #12 confirmation remains) |
 | Mathematics subject classification | **Not stated officially** in [GFA] | **✓ present anyway** — MSC2020 94B05, 94B15, 11T71 in the manuscript; no action required |
 
 ## 3. Authorship and title page
 
 | Item | Requirement (official) | Status |
 |---|---|---|
-| Author names | Given and family names; order matches submission system; accurate spelling ([GFA], mandatory) | **✗/⚠** — placeholder in `\author{}`; author must supply (item #1–2) |
+| Author names | Given and family names; order matches submission system; accurate spelling ([GFA], mandatory) | **✓ applied** — Arun Kumar Yadav; Vipin Gupta, in the stated order, in the manuscript title page (Phase 6.1) |
 | Authorship criteria | All authors must have made substantial contributions (three criteria) and be accountable ([GFA], mandatory) | **⚠ author confirmation** |
-| Affiliations | Full name and postal address of each affiliation incl. country, superscript letters ([GFA], mandatory) | **✗/⚠** — placeholder in `\affiliation{}`; author must supply (item #3) |
-| Corresponding author | Single corresponding author; full contact details incl. email **on the title page**; kept up to date; affiliation determines publishing-agreement eligibility ([GFA], mandatory) | **✗/⚠** — placeholder in `\cortext{}`; author must supply name + email (item #4) |
+| Affiliations | Full name and postal address of each affiliation incl. country, superscript letters ([GFA], mandatory) | **✓ applied** — both supplied affiliations (institution, Gurugram, India) in the manuscript; street/postal addresses were not supplied and were not invented |
+| Corresponding author | Single corresponding author; full contact details incl. email **on the title page**; kept up to date; affiliation determines publishing-agreement eligibility ([GFA], mandatory) | **✗ OPEN — author decision** — both emails are on the title page; the designation was not supplied and was not invented; the title page reads "to be designated by the author team"; proposal: Arun Kumar Yadav |
 | ORCID | **Not stated officially** in [GFA] | **⚠ optional** — provide if available (item #5); the submission system may request it |
 | Authorship changes | Definitive author list at submission; changes only before acceptance via Authorship Change Request form; **no changes after acceptance** ([GFA]) | **⚠ warning to author** — verify names/order with utmost care before submitting |
-| Title page | Title-page details required **in the manuscript** ([GFA], mandatory); a *separate* title-page file is **not** stated officially; **no anonymized manuscript** (single anonymized review) | **✗/⚠** — manuscript carries the title page with placeholders to be filled; no separate file needed |
+| Title page | Title-page details required **in the manuscript** ([GFA], mandatory); a *separate* title-page file is **not** stated officially; **no anonymized manuscript** (single anonymized review) | **✓ applied** (authors, affiliations, emails) **✗** (corresponding-author designation pending) |
 
 ## 4. Files and formatting
 
@@ -47,7 +47,7 @@ Status key: **✓ met** · **✗ action required** · **⚠ author decision** ·
 | LaTeX template | Elsevier LaTeX template "encouraged" (els-cas-templates); instructions at elsevier.com/latex ([GFA], recommendation) | **✓ noted** — manuscript uses standard `elsarticle`; the guide encourages but does not require the CAS template; no change made |
 | Figures / tables / artwork | Editable text, cited in order, captions; artwork as separate files per artwork instructions ([GFA], mandatory if present) | **n/a** — the manuscript contains **no figures and no tables** (verified) |
 | Supplementary material | Encouraged; cited, captioned, submitted with the manuscript ([GFA], recommendation) | **⚠ optional** — the verification code could be uploaded as supplementary or linked (author decision) |
-| Highlights | **Encouraged**: 3–5 bullets, each ≤ 85 characters incl. spaces, as a separate editable file with "highlights" in the name ([GFA], recommendation) | **⚠/✗ if used** — compliant draft of 5 bullets provided in `FINAL_SUBMISSION_FILE_LIST.md` §3; author approval needed |
+| Highlights | **Encouraged**: 3–5 bullets, each ≤ 85 characters incl. spaces, as a separate editable file with "highlights" in the name ([GFA], recommendation) | **✓ prepared** — `highlights.txt`, 5 bullets, 85/85/70/83/81 characters (verified) |
 
 ## 5. References and citations
 
@@ -66,12 +66,12 @@ Status key: **✓ met** · **✗ action required** · **⚠ author decision** ·
 | Item | Requirement (official) | Status |
 |---|---|---|
 | Submission declaration | Implied at submission: not previously published (preprint/thesis exceptions); not under consideration elsewhere; approved by all authors and responsible authorities; not to be republished in the same form ([GFA]) | **⚠ author confirmation** — see `AUTHOR_INFORMATION_AND_DECLARATIONS.md` §2.1 |
-| Declaration of competing interests | All authors must disclose; **declarations tool must be completed** ([DEC]); resulting **Word document uploaded** at the attach/upload step; "I have nothing to declare" option exists; journal-role text if an author is an editor ([GFA], mandatory) | **✗/⚠** — author must complete the tool and decide the declaration; template in `AUTHOR_INFORMATION_AND_DECLARATIONS.md` §2.2 |
-| Funding | Must be disclosed, including sponsor role; if none, include the standard sentence *"This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors."* ([GFA], mandatory) | **✗/⚠** — author must state the true position; both standard wordings provided in `AUTHOR_INFORMATION_AND_DECLARATIONS.md` §2.3; **nothing invented** |
-| Generative-AI declaration | **Must be declared** at first submission, as a new section **before the reference list**; official template provided; "If AI tools have been used a disclosure statement is required upon submission" ([GFA], mandatory when applicable) | **✗/⚠ applicable** — AI assistance was used substantially in preparing this manuscript; the declaration is therefore required and its wording contains an author attestation. Ready-to-paste text in `AUTHOR_INFORMATION_AND_DECLARATIONS.md` §2.4. Must be added to the manuscript and approved by the author |
-| Research data — **Option C** | **Required**: deposit research data (incl. software/code) in a repository and link it at submission, **or** submit a statement explaining why sharing is not possible; the statement will appear in the published article ([GFA], mandatory) | **✗/⚠** — author decision + wording; draft statements (deposit link / explanatory) in `AUTHOR_INFORMATION_AND_DECLARATIONS.md` §2.5. The verification code already exists in a public GitHub repository (link to be confirmed by the author) |
-| CRediT author contributions | "Corresponding authors are encouraged" to state CRediT roles ([GFA], recommendation) | **⚠ optional** — draft placeholder in `AUTHOR_INFORMATION_AND_DECLARATIONS.md` §2.6 |
-| Acknowledgements | Separate section directly before the reference list, if any ([GFA]) | **⚠ optional** — none currently present; author decision (item #6) |
+| Declaration of competing interests | All authors must disclose; **declarations tool must be completed** ([DEC]); resulting **Word document uploaded** at the attach/upload step; "I have nothing to declare" option exists; journal-role text if an author is an editor ([GFA], mandatory) | **✓ text applied** — "The authors declare no competing interests." in the manuscript **✗ ⚠** author action: complete the tool, upload the generated .docx |
+| Funding | Must be disclosed, including sponsor role; if none, include the standard sentence *"This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors."* ([GFA], mandatory) | **✓ applied** — the official no-funding sentence is in the manuscript's Declarations section |
+| Generative-AI declaration | **Must be declared** at first submission, as a new section **before the reference list**; official template provided; "If AI tools have been used a disclosure statement is required upon submission" ([GFA], mandatory when applicable) | **✗ BLOCKING — declined by the author (Phase 6.1).** AI assistance was used substantially; omission violates a mandatory policy; submission blocked until resolved; not inserted per instruction; not concealed; no false non-use declaration. See `AI_POLICY_COMPLIANCE_STATUS.md` |
+| Research data — **Option C** | **Required**: deposit research data (incl. software/code) in a repository and link it at submission, **or** submit a statement explaining why sharing is not possible; the statement will appear in the published article ([GFA], mandatory) | **✓ statement applied** — commit-pinned public URL with verified accessible files (inspected unauthenticated). **⚠ reported:** default branch main shows only README.md; for full robustness: merge to main / tag a release, and/or a DOI-bearing deposit if the editor requires it. No overclaiming. See `AUTHOR_INFORMATION_AND_DECLARATIONS.md` §2.5 |
+| CRediT author contributions | "Corresponding authors are encouraged" to state CRediT roles ([GFA], recommendation) | **✓ draft prepared** — `CREDIT_AUTHOR_CONTRIBUTIONS.md`; roles left as placeholders (not invented) |
+| Acknowledgements | Separate section directly before the reference list, if any ([GFA]) | **not included** — no factual material confirmed; none invented (YSGP source-note candidate pending, item #17) |
 | Ethics approval / consent | As applicable ([GFA]) | **n/a** — pure mathematics, no human/animal subjects |
 | Sex- and gender-based analyses | Guidance where research involves humans/animals/eukaryotic cells ([GFA]) | **n/a** |
 | Image manipulation / AI-generated images | Policies for graphical images ([GFA]) | **n/a** — no images |
@@ -85,7 +85,7 @@ Status key: **✓ met** · **✗ action required** · **⚠ author decision** ·
 | Spelling/grammar check | Advised before submission ([GFA]) | **✓/⚠** — compiled text reviewed; author should still run a final pass |
 | Inclusive language | Guidance applies ([GFA]) | **✓ met** — nothing flagged |
 | Submission checklist ([GFA]) | Corresponding author designated with full details; all files uploaded incl. tables/captions/supplementary; spelling/grammar checked; all references cited both ways; permissions obtained; APC responsibility acknowledged for OA | **✗/⚠** — items 1–3 pending per the ✗ entries above; references ✓; permissions n/a; APC ⚠ only if OA chosen |
-| Cover letter | **Not stated officially** in [GFA] | **⚠ prepared per supervisor instruction** — `COVER_LETTER_DRAFT.md`; paste into the submission system's cover-letter field if present ([SUB]) |
+| Cover letter | **Not stated officially** in [GFA] | **✓ updated draft** — `COVER_LETTER_DRAFT.md` with real author data and an accurate AI-status block; author approval required before sending |
 
 ## 8. Post-acceptance information (for planning)
 
