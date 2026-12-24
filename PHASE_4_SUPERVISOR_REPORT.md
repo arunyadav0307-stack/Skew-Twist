@@ -55,7 +55,7 @@ No new random search was launched; no Phase 0–3 campaign was repeated (one `ve
 
 ## 8. Git (supervisor point 8)
 
-Committed and pushed on `arena/acd50401-skew-twist` — see the final report §7 for the commit hash and push result (filled in after the command runs). Preserved: every Phase 0–3 file, `source_paper/`, and the phase records. `toolchain/` and `build/` intermediates are gitignored or committed as appropriate; the 25-page PDF, the reference audit, the compilation log, and this report are committed.
+Committed and pushed on `arena/acd50401-skew-twist`. Manuscript commit **`8295b99`** ("Phase 4: complete manuscript main_research_paper.tex (compiled, 25 pp), reference audit (26 entries verified), compilation log, supervisor report"; 17 files, +3,744 lines); `git push origin arena/acd50401-skew-twist` succeeded: `1618918..8295b99` (push exit 0). A follow-up commit carrying this report's completed git section is pushed alongside it. Preserved: every Phase 0–3 file, `source_paper/`, and the phase records. The 63 MB TeX tree is gitignored (harness.js and t1cmr.fd are committed); the 25-page PDF, the reference audit, the compilation log, and this report are committed.
 
 ---
 
@@ -67,5 +67,5 @@ Committed and pushed on `arena/acd50401-skew-twist` — see the final report §7
 4. **Whether all major references were checked:** YES — all 26 entries verified against direct sources this phase; prior PARTIAL statuses preserved; no metadata invented.
 5. **Whether any mathematical change was necessary:** NO. The mathematical core is unchanged; only typesetting (two em-dashes) and bibliographic changes were made, both recorded explicitly (§4 above).
 6. **Remaining genuine manuscript-critical issue:** None blocking. Two author-side items remain by nature of a draft for review: (a) the source paper's author affiliations were reused with its TBD address placeholders omitted — full postal addresses should be supplied before submission; (b) the four paywalled/partial sources named in audit §6 keep the novelty sentence qualified — this is deliberate and preserved, not an unresolved defect.
-7. **Git:** branch `arena/acd50401-skew-twist`; commit and push result recorded in the delivery message (this file is committed together with the manuscript).
+7. **Git:** branch `arena/acd50401-skew-twist`; commit `8295b99` (+ follow-up report commit); push succeeded (`1618918..8295b99`, exit 0); working tree clean of tracked changes after the follow-up commit.
 8. **Gate: PROCEED.** The complete author-ready draft exists and compiles cleanly; the bibliography is verified; the consistency check passes on all ten points; nothing blocks supervisor review.
