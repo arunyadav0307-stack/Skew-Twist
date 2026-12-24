@@ -15,7 +15,7 @@ The current files themselves, not the Phase 5 report alone: `main_research_paper
 
 The manuscript did **not** state the old formula `dim h = k − rank Γ` (with the horizontal Γ = (Γ₁|Γ₂|Γ₃)). After the Phase 5 repairs it stated:
 
-> **Theorem 3.5 (as found, verbatim in relevant part).** *Let C be a λ-QT code of dimension k and {bₐ} an 𝔽-basis of Φ(C), with Γ as in (2.5). Put Γ̃ = (Γ₁ᵀ | Γ₂ᵀ | Γ₃ᵀ), so that (Γ̃)₍ᵢ,ᵦ₎,ₐ = (Γᵢ)ᵦₐ. Then (a) dim_𝔽 h_κ(C) = k − rank_𝔽(Γ̃); the right side is independent of the chosen basis; (b) Φ(h_κ(C)) = {Σₐ tₐ bₐ : t ∈ 𝔽^{1×k}, t^σ·Γ̃ = 0}; … Both statements hold in Regimes A, B and C alike, with no freeness or coprimality hypothesis. If σ² = id then Γ̃ = Γ^σ entrywise, so rank_𝔽(Γ̃) = rank_𝔽(Γ) and t^σ·Γ̃ = 0 is equivalent to t·Γ = 0; in that case the statements read dim_𝔽 h_κ(C) = k − rank_𝔽(Γ) and Φ(h_κ(C)) = {Σₐ tₐ bₐ : t·Γ = 0}.*
+> **Theorem 3.5 (as found, verbatim in relevant part).** *Let C be a λ-QT code of dimension k and {bₐ} an 𝔽-basis of Φ(C), with Γ as in (2.6). Put Γ̃ = (Γ₁ᵀ | Γ₂ᵀ | Γ₃ᵀ), so that (Γ̃)₍ᵢ,ᵦ₎,ₐ = (Γᵢ)ᵦₐ. Then (a) dim_𝔽 h_κ(C) = k − rank_𝔽(Γ̃); the right side is independent of the chosen basis; (b) Φ(h_κ(C)) = {Σₐ tₐ bₐ : t ∈ 𝔽^{1×k}, t^σ·Γ̃ = 0}; … Both statements hold in Regimes A, B and C alike, with no freeness or coprimality hypothesis. If σ² = id then Γ̃ = Γ^σ entrywise, so rank_𝔽(Γ̃) = rank_𝔽(Γ) and t^σ·Γ̃ = 0 is equivalent to t·Γ = 0; in that case the statements read dim_𝔽 h_κ(C) = k − rank_𝔽(Γ) and Φ(h_κ(C)) = {Σₐ tₐ bₐ : t·Γ = 0}.*
 
 So the version in force was the **Γ̃-version, for every κ and every regime** — and the open question of the Phase 5 report concerned (i) whether this statement is actually proved, and (ii) the fate of the old Γ-form within the λ-QT class at σ² ≠ id. Both are resolved below.
 
@@ -69,7 +69,7 @@ All at the generator level (`build/assemble.py`), each recorded as a dated comme
 3. **(E15)** Theorem 3.5 statement: hypothesis generalized from "λ-QT code" to "C ⊆ M 𝔽-linear of dimension k (in particular, C may be any λ-QT code)" — the exact scope of what is proved; and the index placement corrected to (Γ̃)_{a,(i,b)} = (Γᵢ)_{ba}.
 4. **(E15b)** Theorem 3.5 closing sentence: "no invariance, freeness or coprimality hypothesis".
 5. **(E16)** Theorem 3.5 proof: expanded to full explicitness — the reduction to basis pairs, the semilinear-bijection dimension argument, and the basis-independence sentence are each written out in full (the argument itself is unchanged and was valid).
-6. **(E17)** Remark 3.6 (rem:dim-status): "the correct coupling-inclusive Γ (2.5)" replaced by "the correct coupling-inclusive Gram data … the transposed stacking Γ̃ built from (2.5)" plus the no-invariance clause — the remark had named Γ where the theorem uses Γ̃.
+6. **(E17)** Remark 3.6 (rem:dim-status): "the correct coupling-inclusive Γ (2.6)" replaced by "the correct coupling-inclusive Gram data … the transposed stacking Γ̃ built from (2.6)" plus the no-invariance clause — the remark had named Γ where the theorem uses Γ̃.
 7. **(E18a)** Proposition 3.12(a): matrix, right-slot forms and right-slot hull spelled out in the statement.
 8. **(E18b)** Proposition 3.12(b),(c): "(equivalently Γ̃ = 0)" added.
 9. **(E19)** Theorem 3.3, third expression: "φᵢ(C,x)=0" clarified to "φᵢ(c,x)=0 for all c ∈ C".
