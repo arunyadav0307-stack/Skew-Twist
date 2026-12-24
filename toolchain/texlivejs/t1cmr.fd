@@ -1,0 +1,20 @@
+%% t1cmr.fd -- local toolchain override (Phase 4 compilation harness, Skew-Twist project)
+%% The bundled TeX Live 2016-era tree ships the AE virtual fonts but not the EC
+%% (ecrm*) fonts, and elsarticle.cls selects T1/cmr before \usepackage{ae} can
+%% act. This fd file, found first by kpathsea in the working directory, maps
+%% the T1/cmr family onto the metric-identical AE virtual fonts instead.
+%% Not part of the manuscript source; copy into the compile directory only.
+\ProvidesFile{t1cmr.fd}[2026/12/24 T1/cmr via AE virtual fonts for the local toolchain]
+\DeclareFontFamily{T1}{cmr}{}
+\DeclareFontShape{T1}{cmr}{m}{n}{<-> ssub * aer/m/n}{}
+\DeclareFontShape{T1}{cmr}{m}{it}{<-> ssub * aer/m/it}{}
+\DeclareFontShape{T1}{cmr}{m}{sl}{<-> ssub * aer/m/sl}{}
+\DeclareFontShape{T1}{cmr}{m}{sc}{<-> ssub * aer/m/sc}{}
+\DeclareFontShape{T1}{cmr}{bx}{n}{<-> ssub * aer/bx/n}{}
+\DeclareFontShape{T1}{cmr}{bx}{it}{<-> ssub * aer/bx/it}{}
+\DeclareFontShape{T1}{cmr}{bx}{sl}{<-> ssub * aer/bx/sl}{}
+\DeclareFontShape{T1}{cmr}{b}{n}{<-> ssub * aer/b/n}{}
+\DeclareFontShape{T1}{cmr}{b}{it}{<-> ssub * aer/b/it}{}
+\DeclareFontShape{T1}{cmr}{b}{sl}{<-> ssub * aer/bx/sl}{}
+\DeclareFontShape{T1}{cmr}{m}{ui}{<-> ssub * aer/m/it}{}
+\endinput

@@ -1,0 +1,796 @@
+This is pdfTeX, Version 3.1415926-1.40.11 (TeX Live 2010)
+ restricted \write18 enabled.
+entering extended mode
+(./main_research_paper.tex
+LaTeX2e <2015/10/01> patch level 1
+(./elsarticle.cls
+Document Class: elsarticle 2026/01/09, 3.5: Elsevier Ltd
+(//texmf-dist/tex/latex/ae/ae.sty (//texmf-dist/tex/latex/base/fontenc.sty
+(//texmf-dist/tex/latex/base/t1enc.def) (//texmf-dist/tex/latex/ae/t1aer.fd)))
+(//texmf-dist/tex/latex/base/fontenc.sty (//texmf-dist/tex/latex/base/t1enc.def
+)) (//texmf-dist/tex/latex/base/article.cls
+Document Class: article 2014/09/29 v1.4h Standard LaTeX document class
+(//texmf-dist/tex/latex/base/size12.clo))
+(//texmf-dist/tex/latex/graphics/graphicx.sty
+(//texmf-dist/tex/latex/graphics/keyval.sty)
+(//texmf-dist/tex/latex/graphics/graphics.sty
+(//texmf-dist/tex/latex/graphics/trig.sty)
+(//texmf-dist/tex/latex/latexconfig/graphics.cfg)
+(//texmf-dist/tex/latex/pdftex-def/pdftex.def
+(//texmf-dist/tex/generic/oberdiek/infwarerr.sty)
+(//texmf-dist/tex/generic/oberdiek/ltxcmds.sty))))
+(//texmf-dist/tex/latex/natbib/natbib.sty))
+(//texmf-dist/tex/latex/base/fontenc.sty (//texmf-dist/tex/latex/base/t1enc.def
+)) (//texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(//texmf-dist/tex/latex/amsmath/amstext.sty
+(//texmf-dist/tex/latex/amsmath/amsgen.sty))
+(//texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(//texmf-dist/tex/latex/amsmath/amsopn.sty))
+(//texmf-dist/tex/latex/amsfonts/amssymb.sty
+(//texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(//texmf-dist/tex/latex/amscls/amsthm.sty)
+(//texmf-dist/tex/latex/hyperref/hyperref.sty
+(//texmf-dist/tex/generic/oberdiek/hobsub-hyperref.sty
+(//texmf-dist/tex/generic/oberdiek/hobsub-generic.sty))
+(//texmf-dist/tex/generic/ifxetex/ifxetex.sty)
+(//texmf-dist/tex/latex/oberdiek/auxhook.sty)
+(//texmf-dist/tex/latex/oberdiek/kvoptions.sty)
+(//texmf-dist/tex/latex/hyperref/pd1enc.def)
+(//texmf-dist/tex/latex/latexconfig/hyperref.cfg)
+(//texmf-dist/tex/latex/url/url.sty))
+
+Package hyperref Message: Driver (autodetected): hpdftex.
+
+(//texmf-dist/tex/latex/hyperref/hpdftex.def
+(//texmf-dist/tex/latex/oberdiek/rerunfilecheck.sty))
+No file main_research_paper.aux.
+(//texmf-dist/tex/context/base/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (//texmf-dist/tex/latex/oberdiek/epstopdf-base.sty
+(//texmf-dist/tex/latex/oberdiek/grfext.sty)
+(//texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(//texmf-dist/tex/latex/hyperref/nameref.sty
+(//texmf-dist/tex/generic/oberdiek/gettitlestring.sty))
+(//texmf-dist/tex/latex/amsfonts/umsa.fd)
+(//texmf-dist/tex/latex/amsfonts/umsb.fd)
+(//texmf-dist/tex/latex/amsfonts/ueuf.fd) [1{//texmf-dist/fonts/map/pdftex/updm
+ap/pdftex.map}]
+
+Package natbib Warning: Citation `Massey1992' on page 2 undefined on input line
+ 113.
+
+
+Package natbib Warning: Citation `Sendrier1997' on page 2 undefined on input li
+ne 114.
+
+
+Package natbib Warning: Citation `FanZhang2017' on page 2 undefined on input li
+ne 117.
+
+
+Package natbib Warning: Citation `LiuPan2020' on page 2 undefined on input line
+ 119.
+
+
+Package natbib Warning: Citation `LiuFanLiu2018' on page 2 undefined on input l
+ine 120.
+
+
+Package natbib Warning: Citation `BDH2006' on page 2 undefined on input line 12
+5.
+
+
+Package natbib Warning: Citation `BDH2014' on page 2 undefined on input line 12
+5.
+
+
+Package natbib Warning: Citation `WildeBrun' on page 2 undefined on input line 
+129.
+
+
+Package natbib Warning: Citation `GuendaJitmanGulliver' on page 2 undefined on 
+input line 130.
+
+
+Package natbib Warning: Citation `GalindoHernandoMatsumotoRuano' on page 2 unde
+fined on input line 132.
+
+
+Package natbib Warning: Citation `GHR2021' on page 2 undefined on input line 13
+4.
+
+
+Package natbib Warning: Citation `LiuYuHu2019' on page 2 undefined on input lin
+e 135.
+
+
+Package natbib Warning: Citation `Cao2021' on page 2 undefined on input line 13
+6.
+
+
+Overfull \hbox (4.89969pt too wide) in paragraph at lines 122--140
+[]\T1/aer/m/n/12 The hull is the common source of two phenomena. Trivial hull c
+haracterizes
+
+Package natbib Warning: Citation `YSGP' on page 2 undefined on input line 142.
+
+[2]
+
+Package natbib Warning: Citation `Bajalan' on page 3 undefined on input line 16
+8.
+
+
+Package natbib Warning: Citation `JoseSharma' on page 3 undefined on input line
+ 168.
+
+
+Package natbib Warning: Citation `GaoWuFu' on page 3 undefined on input line 16
+9.
+
+
+Package natbib Warning: Citation `ZhengKongZhang' on page 3 undefined on input 
+line 171.
+
+
+Package natbib Warning: Citation `ZhangKongZheng2026' on page 3 undefined on in
+put line 171.
+
+
+Package natbib Warning: Citation `ShuklaAMC2026' on page 3 undefined on input l
+ine 173.
+
+
+Package natbib Warning: Citation `ShuklaArXiv2026' on page 3 undefined on input
+ line 174.
+
+
+Package natbib Warning: Citation `YSGP' on page 3 undefined on input line 194.
+
+[3]
+
+Package natbib Warning: Citation `BDH2006' on page 4 undefined on input line 22
+9.
+
+
+Package natbib Warning: Citation `BDH2014' on page 4 undefined on input line 22
+9.
+
+
+Package natbib Warning: Citation `WildeBrun' on page 4 undefined on input line 
+229.
+
+
+Package natbib Warning: Citation `GalindoHernandoMatsumotoRuano' on page 4 unde
+fined on input line 229.
+
+
+Package natbib Warning: Citation `GuendaJitmanGulliver' on page 4 undefined on 
+input line 230.
+
+[4]
+
+Package natbib Warning: Citation `TakiEldinSole' on page 5 undefined on input l
+ine 240.
+
+
+Package natbib Warning: Citation `ZhengKongZhang' on page 5 undefined on input 
+line 241.
+
+
+Package natbib Warning: Citation `Bajalan' on page 5 undefined on input line 24
+4.
+
+
+Package natbib Warning: Citation `JoseSharma' on page 5 undefined on input line
+ 244.
+
+
+LaTeX Warning: Reference `sec:setting' on page 5 undefined on input line 250.
+
+
+LaTeX Warning: Reference `sec:duality' on page 5 undefined on input line 252.
+
+
+LaTeX Warning: Reference `sec:eaqecc' on page 5 undefined on input line 255.
+
+
+LaTeX Warning: Reference `sec:conclusion' on page 5 undefined on input line 259
+.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 270.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\kappa' on input line 270.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 270.
+
+[5]
+
+LaTeX Warning: Reference `eq:pairing' on page 6 undefined on input line 306.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 330.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\lambda' on input line 330.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 330.
+
+[6]
+Overfull \hbox (16.71141pt too wide) detected at line 392
+[]\OML/cmm/m/it/12 '[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x; y\OT1/cmr/m/n/12 ) =
+ \OMS/cmsy/m/n/12 h\OML/cmm/m/it/12 x[]; y[]\OMS/cmsy/m/n/12 i[]\OML/cmm/m/it/1
+2 ;  '[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x; y\OT1/cmr/m/n/12 ) = \OMS/cmsy/m/n
+/12 h\OML/cmm/m/it/12 x[]; y[]\OMS/cmsy/m/n/12 i[]\OML/cmm/m/it/12 ;  '[]\OT1/c
+mr/m/n/12 (\OML/cmm/m/it/12 x; y\OT1/cmr/m/n/12 ) = \OMS/cmsy/m/n/12 h\OML/cmm/
+m/it/12 x[]; y[]\OMS/cmsy/m/n/12 i[] \OT1/cmr/m/n/12 + \OMS/cmsy/m/n/12 h\OML/c
+mm/m/it/12 x[]; y[]\OMS/cmsy/m/n/12 i[]\OML/cmm/m/it/12 :
+
+LaTeX Warning: Reference `eq:pairing' on page 7 undefined on input line 411.
+
+
+LaTeX Warning: Reference `eq:expansion' on page 7 undefined on input line 425.
+
+[7]
+
+LaTeX Warning: Reference `eq:expansion' on page 8 undefined on input line 428.
+
+
+LaTeX Warning: Reference `eq:alphabet' on page 8 undefined on input line 463.
+
+
+LaTeX Warning: Reference `lem:expansion' on page 8 undefined on input line 467.
+
+
+
+Package natbib Warning: Citation `TakiEldinSole' on page 8 undefined on input l
+ine 472.
+
+
+Package natbib Warning: Citation `ZhengKongZhang' on page 8 undefined on input 
+line 482.
+
+[8]
+
+Package natbib Warning: Citation `YSGP' on page 9 undefined on input line 489.
+
+
+Package natbib Warning: Citation `TakiEldinSole' on page 9 undefined on input l
+ine 493.
+
+
+Package natbib Warning: Citation `Bajalan' on page 9 undefined on input line 49
+5.
+
+
+Package natbib Warning: Citation `JoseSharma' on page 9 undefined on input line
+ 496.
+
+
+Package natbib Warning: Citation `GaoWuFu' on page 9 undefined on input line 49
+7.
+
+
+Package natbib Warning: Citation `ZhengKongZhang' on page 9 undefined on input 
+line 500.
+
+
+Package natbib Warning: Citation `ZhangKongZheng2026' on page 9 undefined on in
+put line 500.
+
+
+Package natbib Warning: Citation `ShuklaAMC2026' on page 9 undefined on input l
+ine 502.
+
+
+Package natbib Warning: Citation `ShuklaArXiv2026' on page 9 undefined on input
+ line 503.
+
+
+LaTeX Warning: Reference `eq:alphabet' on page 9 undefined on input line 505.
+
+
+LaTeX Warning: Reference `lem:expansion' on page 9 undefined on input line 506.
+
+
+
+LaTeX Warning: Reference `sec:intro' on page 9 undefined on input line 509.
+
+
+LaTeX Warning: Reference `eq:alphabet' on page 9 undefined on input line 510.
+
+
+LaTeX Warning: Reference `lem:expansion' on page 9 undefined on input line 511.
+
+
+
+LaTeX Warning: Reference `sec:duality' on page 9 undefined on input line 512.
+
+
+LaTeX Warning: Reference `sec:eaqecc' on page 9 undefined on input line 512.
+
+
+LaTeX Warning: Reference `lem:expansion' on page 9 undefined on input line 533.
+
+
+[9]
+
+LaTeX Warning: Reference `lem:expansion' on page 10 undefined on input line 574
+.
+
+
+LaTeX Warning: Reference `lem:expansion' on page 10 undefined on input line 582
+.
+
+
+LaTeX Warning: Reference `thm:radical' on page 10 undefined on input line 583.
+
+
+LaTeX Warning: Reference `lem:expansion' on page 10 undefined on input line 602
+.
+
+
+LaTeX Warning: Reference `eq:radical' on page 10 undefined on input line 606.
+
+
+LaTeX Warning: Reference `lem:welldefined' on page 10 undefined on input line 6
+08.
+
+[10]
+
+LaTeX Warning: Reference `lem:expansion' on page 11 undefined on input line 627
+.
+
+
+LaTeX Warning: Reference `eq:forms' on page 11 undefined on input line 636.
+
+
+LaTeX Warning: Reference `eq:B' on page 11 undefined on input line 636.
+
+
+LaTeX Warning: Reference `eq:dual-dim' on page 11 undefined on input line 645.
+
+
+LaTeX Warning: Reference `eq:Gamma' on page 11 undefined on input line 650.
+
+
+LaTeX Warning: Reference `thm:radical' on page 11 undefined on input line 666.
+
+
+LaTeX Warning: Reference `thm:radical' on page 11 undefined on input line 676.
+
+[11]
+
+LaTeX Warning: Reference `thm:dim' on page 12 undefined on input line 681.
+
+
+Package natbib Warning: Citation `TakiEldinSole' on page 12 undefined on input 
+line 684.
+
+
+LaTeX Warning: Reference `thm:dim' on page 12 undefined on input line 686.
+
+
+LaTeX Warning: Reference `eq:Gamma' on page 12 undefined on input line 687.
+
+
+LaTeX Warning: Reference `eq:alphabet' on page 12 undefined on input line 687.
+
+[12]
+Overfull \hbox (15.62082pt too wide) in paragraph at lines 741--748
+[]\T1/aer/m/n/12 (coordinate theorem) $\OML/cmm/m/it/12 C[] \OT1/cmr/m/n/12 = \
+OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 y \OMS/cmsy/m/n/12 2 \OML/cmm/m/it/12 M \OT1/
+cmr/m/n/12 :  \OML/cmm/m/it/12 y[] \OT1/cmr/m/n/12 = 0[]\OML/cmm/m/it/12 a;  y[
+] \OT1/cmr/m/n/12 = 0[]\OML/cmm/m/it/12 b[]c[];  y[] \OT1/cmr/m/n/12 =
+
+LaTeX Warning: Reference `prop:module' on page 13 undefined on input line 760.
+
+
+LaTeX Warning: Reference `lem:expansion' on page 13 undefined on input line 762
+.
+
+
+LaTeX Warning: Reference `lem:identity' on page 13 undefined on input line 769.
+
+
+
+LaTeX Warning: Reference `lem:res' on page 13 undefined on input line 770.
+
+[13]
+
+LaTeX Warning: Reference `prop:module' on page 14 undefined on input line 794.
+
+
+LaTeX Warning: Reference `thm:regimeA' on page 14 undefined on input line 830.
+
+
+LaTeX Warning: Reference `thm:regimeA' on page 14 undefined on input line 834.
+
+[14]
+
+LaTeX Warning: Reference `thm:regimeA' on page 15 undefined on input line 844.
+
+
+LaTeX Warning: Reference `thm:regimeA' on page 15 undefined on input line 849.
+
+
+LaTeX Warning: Reference `lem:dual-dim' on page 15 undefined on input line 855.
+
+
+
+LaTeX Warning: Reference `thm:regimeA' on page 15 undefined on input line 860.
+
+
+Overfull \hbox (8.8202pt too wide) in paragraph at lines 860--863
+[]\T1/aer/bx/n/12 Proposition 3.11 \T1/aer/m/n/12 (sharpness: the boundary is r
+eal)\T1/aer/bx/n/12 . \T1/aer/m/it/12 Without the irreducibility
+(//texmf-dist/tex/latex/ae/t1aett.fd)
+Overfull \hbox (9.33919pt too wide) in paragraph at lines 893--895
+[]\T1/aer/bx/n/12 Proposition 3.12 \T1/aer/m/n/12 (LCD, self-orthogonality, sel
+f-duality criteria; one-generator
+[15]
+
+LaTeX Warning: Reference `thm:dim' on page 16 undefined on input line 915.
+
+
+LaTeX Warning: Reference `thm:radical' on page 16 undefined on input line 919.
+
+
+LaTeX Warning: Reference `lem:dual-dim' on page 16 undefined on input line 921.
+
+
+
+LaTeX Warning: Reference `lem:identity' on page 16 undefined on input line 925.
+
+
+
+LaTeX Warning: Reference `lem:res' on page 16 undefined on input line 926.
+
+
+LaTeX Warning: Reference `thm:regimeA' on page 16 undefined on input line 926.
+
+
+LaTeX Warning: Reference `sec:duality' on page 16 undefined on input line 942.
+
+
+LaTeX Warning: Reference `thm:radical' on page 16 undefined on input line 944.
+
+
+LaTeX Warning: Reference `thm:dim' on page 16 undefined on input line 944.
+
+
+LaTeX Warning: Reference `cor:regimeA' on page 16 undefined on input line 949.
+
+
+Overfull \hbox (2.8298pt too wide) in paragraph at lines 943--952
+\T1/aer/m/n/12 (c) are elementary consequences of Theorems [] and [] and of non
+degeneracy;
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 954.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\lambda' on input line 954.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 954.
+
+
+Package natbib Warning: Citation `BDH2006' on page 16 undefined on input line 9
+68.
+
+
+Package natbib Warning: Citation `BDH2014' on page 16 undefined on input line 9
+68.
+
+
+Package natbib Warning: Citation `WildeBrun' on page 16 undefined on input line
+ 968.
+
+[16]
+
+LaTeX Warning: Reference `thm:radical' on page 17 undefined on input line 990.
+
+
+LaTeX Warning: Reference `thm:radical' on page 17 undefined on input line 1001.
+
+
+
+LaTeX Warning: Reference `thm:dim' on page 17 undefined on input line 1007.
+
+
+LaTeX Warning: Reference `thm:dim' on page 17 undefined on input line 1008.
+
+
+LaTeX Warning: Reference `prop:strict' on page 17 undefined on input line 1014.
+
+
+
+LaTeX Warning: Reference `prop:Omega' on page 17 undefined on input line 1021.
+
+[17]
+
+LaTeX Warning: Reference `prop:Omega' on page 18 undefined on input line 1047.
+
+
+Package natbib Warning: Citation `BDH2006' on page 18 undefined on input line 1
+075.
+
+
+Package natbib Warning: Citation `BDH2014' on page 18 undefined on input line 1
+075.
+
+
+Package natbib Warning: Citation `WildeBrun' on page 18 undefined on input line
+ 1075.
+
+
+Package natbib Warning: Citation `GalindoHernandoMatsumotoRuano' on page 18 und
+efined on input line 1075.
+
+
+Package natbib Warning: Citation `WildeBrun' on page 18 undefined on input line
+ 1084.
+
+[18]
+
+Package natbib Warning: Citation `WildeBrun' on page 19 undefined on input line
+ 1107.
+
+
+LaTeX Warning: Reference `thm:conversion' on page 19 undefined on input line 11
+10.
+
+
+Package natbib Warning: Citation `BDH2006' on page 19 undefined on input line 1
+111.
+
+
+Package natbib Warning: Citation `BDH2014' on page 19 undefined on input line 1
+111.
+
+
+Package natbib Warning: Citation `WildeBrun' on page 19 undefined on input line
+ 1111.
+
+
+Package natbib Warning: Citation `GalindoHernandoMatsumotoRuano' on page 19 und
+efined on input line 1111.
+
+
+Package natbib Warning: Citation `GuendaJitmanGulliver' on page 19 undefined on
+ input line 1116.
+
+
+LaTeX Warning: Reference `thm:conversion' on page 19 undefined on input line 11
+19.
+
+
+Package natbib Warning: Citation `BDH2006' on page 19 undefined on input line 1
+120.
+
+
+Package natbib Warning: Citation `BDH2014' on page 19 undefined on input line 1
+120.
+
+
+Package natbib Warning: Citation `LA' on page 19 undefined on input line 1121.
+
+
+Package natbib Warning: Citation `Sok2021' on page 19 undefined on input line 1
+122.
+
+
+Package natbib Warning: Citation `ChristensenEtAl' on page 19 undefined on inpu
+t line 1122.
+
+
+Package natbib Warning: Citation `GHW' on page 19 undefined on input line 1123.
+
+
+
+LaTeX Warning: Reference `thm:conversion' on page 19 undefined on input line 11
+35.
+
+
+LaTeX Warning: Reference `prop:Omega' on page 19 undefined on input line 1141.
+
+
+LaTeX Warning: Reference `rem:standard' on page 19 undefined on input line 1153
+.
+
+[19]
+
+LaTeX Warning: Reference `ex:A' on page 20 undefined on input line 1156.
+
+
+LaTeX Warning: Reference `thm:conversion' on page 20 undefined on input line 11
+64.
+
+
+LaTeX Warning: Reference `rem:standard' on page 20 undefined on input line 1165
+.
+
+
+Overfull \hbox (3.43442pt too wide) in paragraph at lines 1157--1166
+[]\T1/aer/m/n/12 The values $\OML/cmm/m/it/12 '[]\OT1/cmr/m/n/12 (\OML/cmm/m/it
+/12 g; g\OT1/cmr/m/n/12 ) = 2$\T1/aer/m/n/12 , $\OML/cmm/m/it/12 '[]\OT1/cmr/m/
+n/12 (\OML/cmm/m/it/12 g; g\OT1/cmr/m/n/12 ) = 2$\T1/aer/m/n/12 , $\OML/cmm/m/i
+t/12 '[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 g; g\OT1/cmr/m/n/12 ) =
+
+LaTeX Warning: Reference `ex:B' on page 20 undefined on input line 1181.
+
+
+LaTeX Warning: Reference `prop:naive' on page 20 undefined on input line 1191.
+
+
+LaTeX Warning: Reference `ex:B' on page 20 undefined on input line 1194.
+
+
+LaTeX Warning: Reference `prop:purev' on page 20 undefined on input line 1197.
+
+[20]
+
+LaTeX Warning: Reference `sec:setting' on page 21 undefined on input line 1201.
+
+
+
+LaTeX Warning: Reference `sec:eaqecc' on page 21 undefined on input line 1201.
+
+
+LaTeX Warning: Reference `ex:A' on page 21 undefined on input line 1205.
+
+
+LaTeX Warning: Reference `ex:B' on page 21 undefined on input line 1205.
+
+
+LaTeX Warning: Reference `prop:strict' on page 21 undefined on input line 1206.
+
+
+
+LaTeX Warning: Reference `rem:reduction' on page 21 undefined on input line 120
+7.
+
+
+LaTeX Warning: Reference `thm:regimeA' on page 21 undefined on input line 1208.
+
+
+
+LaTeX Warning: Reference `prop:criteria' on page 21 undefined on input line 120
+8.
+
+[21]
+
+LaTeX Warning: Reference `sec:setting' on page 22 undefined on input line 1265.
+
+
+
+LaTeX Warning: Reference `sec:duality' on page 22 undefined on input line 1265.
+
+
+
+LaTeX Warning: Reference `sec:eaqecc' on page 22 undefined on input line 1266.
+
+
+Package natbib Warning: Citation `YSGP' on page 22 undefined on input line 1275
+.
+
+
+Package natbib Warning: Citation `YSGP' on page 22 undefined on input line 1277
+.
+
+
+Package natbib Warning: Citation `YSGP' on page 22 undefined on input line 1285
+.
+
+[22]
+Underfull \hbox (badness 1590) in paragraph at lines 1296--1300
+[]\T1/aer/m/n/12 J. L. Massey, Linear codes with complementary duals, \T1/aer/m
+/it/12 Discrete
+
+Underfull \hbox (badness 10000) in paragraph at lines 1296--1300
+\T1/aer/m/it/12 Mathematics \T1/aer/m/n/12 106--107 (1992), 337--342. doi:10.10
+16/0012-
+
+Underfull \hbox (badness 1990) in paragraph at lines 1316--1320
+[]\T1/aer/m/n/12 X. Liu, Y. Fan, H. Liu, Galois LCD codes over finite fields,
+
+Underfull \hbox (badness 7944) in paragraph at lines 1316--1320
+\T1/aer/m/it/12 Finite Fields and Their Applications \T1/aer/m/n/12 49(1) (2018
+), 227--242.
+[23]
+Underfull \hbox (badness 2961) in paragraph at lines 1351--1357
+[]\T1/aer/m/n/12 A. K. Shukla, O. P. Pandey, V. Mishra, S. Pathak, A. K.
+
+Underfull \hbox (badness 6157) in paragraph at lines 1362--1366
+[]\T1/aer/m/n/12 T. A. Brun, I. Devetak, M.-H. Hsieh, Correcting quantum
+
+Underfull \hbox (badness 5878) in paragraph at lines 1362--1366
+\T1/aer/m/n/12 errors with entanglement, \T1/aer/m/it/12 Science \T1/aer/m/n/12
+ 314(5798) (2006), 436--439.
+
+Underfull \hbox (badness 1377) in paragraph at lines 1367--1371
+[]\T1/aer/m/n/12 T. A. Brun, I. Devetak, M.-H. Hsieh, Catalytic quantum error
+
+Underfull \hbox (badness 1675) in paragraph at lines 1372--1376
+[]\T1/aer/m/n/12 M. M. Wilde, T. A. Brun, Optimal entanglement formulas for
+
+Underfull \hbox (badness 2088) in paragraph at lines 1377--1381
+[]\T1/aer/m/n/12 K. Guenda, S. Jitman, T. A. Gulliver, Constructions of good
+
+Underfull \hbox (badness 5133) in paragraph at lines 1389--1394
+\T1/aer/m/n/12 error correcting codes from RS codes and BCH codes with
+[24]
+Underfull \hbox (badness 2277) in paragraph at lines 1399--1404
+[]\T1/aer/m/n/12 B. Cao, MDS codes with Galois hulls of arbitrary dimensions
+
+Underfull \hbox (badness 2846) in paragraph at lines 1399--1404
+\T1/aer/m/n/12 and the related entanglement-assisted quantum error correction,
+
+Underfull \hbox (badness 8113) in paragraph at lines 1411--1415
+\T1/aer/m/it/12 Theory \T1/aer/m/n/12 68(6) (2022), 3942--3950. doi:10.1109/TIT
+.2022.3149291;
+
+Underfull \hbox (badness 2005) in paragraph at lines 1421--1427
+[]\T1/aer/m/n/12 R. B. Christensen, C. Munuera, F. R. F. Pereira, D. Ruano,
+
+Underfull \hbox (badness 1097) in paragraph at lines 1421--1427
+\T1/aer/m/n/12 An algorithmic approach to entanglement-assisted quantum error-
+
+Package natbib Warning: There were undefined citations.
+
+[25] (./main_research_paper.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+)
+
+Package rerunfilecheck Warning: File `main_research_paper.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(see the transcript file for additional information)<//texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmbx12.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmex1
+0.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb><//texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmmi12.pfb><//texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmmi6.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><//texmf
+-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb><//texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmr10.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb
+><//texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb><//texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmr6.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmr
+8.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb><//texmf-dist/font
+s/type1/public/amsfonts/cm/cmsy10.pfb><//texmf-dist/fonts/type1/public/amsfonts
+/cm/cmsy6.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><//texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><//texmf-dist/fonts/type1/public/a
+msfonts/cm/cmti10.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb><
+//texmf-dist/fonts/type1/public/amsfonts/cm/cmti7.pfb><//texmf-dist/fonts/type1
+/public/amsfonts/cm/cmtt12.pfb><//texmf-dist/fonts/type1/public/amsfonts/euler/
+eufm10.pfb><//texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><//texm
+f-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb>
+Output written on main_research_paper.pdf (25 pages, 383952 bytes).
+Transcript written on main_research_paper.log.
+[harness:msg] {"command":"success"}
+[harness] saved main_research_paper.aux 8618 bytes
+[harness] saved main_research_paper.out 866 bytes
+[harness] saved main_research_paper.log 36174 bytes
+[harness] PDF written: 383952 bytes -> /home/user/Skew-Twist/build/compile/main_research_paper.pdf

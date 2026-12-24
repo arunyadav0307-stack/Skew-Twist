@@ -1,0 +1,218 @@
+[harness] restored main_research_paper.aux 8618 bytes
+[harness] restored main_research_paper.out 866 bytes
+This is pdfTeX, Version 3.1415926-1.40.11 (TeX Live 2010)
+ restricted \write18 enabled.
+entering extended mode
+(./main_research_paper.tex
+LaTeX2e <2015/10/01> patch level 1
+(./elsarticle.cls
+Document Class: elsarticle 2026/01/09, 3.5: Elsevier Ltd
+(//texmf-dist/tex/latex/ae/ae.sty (//texmf-dist/tex/latex/base/fontenc.sty
+(//texmf-dist/tex/latex/base/t1enc.def) (//texmf-dist/tex/latex/ae/t1aer.fd)))
+(//texmf-dist/tex/latex/base/fontenc.sty (//texmf-dist/tex/latex/base/t1enc.def
+)) (//texmf-dist/tex/latex/base/article.cls
+Document Class: article 2014/09/29 v1.4h Standard LaTeX document class
+(//texmf-dist/tex/latex/base/size12.clo))
+(//texmf-dist/tex/latex/graphics/graphicx.sty
+(//texmf-dist/tex/latex/graphics/keyval.sty)
+(//texmf-dist/tex/latex/graphics/graphics.sty
+(//texmf-dist/tex/latex/graphics/trig.sty)
+(//texmf-dist/tex/latex/latexconfig/graphics.cfg)
+(//texmf-dist/tex/latex/pdftex-def/pdftex.def
+(//texmf-dist/tex/generic/oberdiek/infwarerr.sty)
+(//texmf-dist/tex/generic/oberdiek/ltxcmds.sty))))
+(//texmf-dist/tex/latex/natbib/natbib.sty))
+(//texmf-dist/tex/latex/base/fontenc.sty (//texmf-dist/tex/latex/base/t1enc.def
+)) (//texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(//texmf-dist/tex/latex/amsmath/amstext.sty
+(//texmf-dist/tex/latex/amsmath/amsgen.sty))
+(//texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(//texmf-dist/tex/latex/amsmath/amsopn.sty))
+(//texmf-dist/tex/latex/amsfonts/amssymb.sty
+(//texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(//texmf-dist/tex/latex/amscls/amsthm.sty)
+(//texmf-dist/tex/latex/hyperref/hyperref.sty
+(//texmf-dist/tex/generic/oberdiek/hobsub-hyperref.sty
+(//texmf-dist/tex/generic/oberdiek/hobsub-generic.sty))
+(//texmf-dist/tex/generic/ifxetex/ifxetex.sty)
+(//texmf-dist/tex/latex/oberdiek/auxhook.sty)
+(//texmf-dist/tex/latex/oberdiek/kvoptions.sty)
+(//texmf-dist/tex/latex/hyperref/pd1enc.def)
+(//texmf-dist/tex/latex/latexconfig/hyperref.cfg)
+(//texmf-dist/tex/latex/url/url.sty))
+
+Package hyperref Message: Driver (autodetected): hpdftex.
+
+(//texmf-dist/tex/latex/hyperref/hpdftex.def
+(//texmf-dist/tex/latex/oberdiek/rerunfilecheck.sty))
+(./main_research_paper.aux) (//texmf-dist/tex/context/base/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (//texmf-dist/tex/latex/oberdiek/epstopdf-base.sty
+(//texmf-dist/tex/latex/oberdiek/grfext.sty)
+(//texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(//texmf-dist/tex/latex/hyperref/nameref.sty
+(//texmf-dist/tex/generic/oberdiek/gettitlestring.sty))
+(./main_research_paper.out) (./main_research_paper.out)
+(//texmf-dist/tex/latex/amsfonts/umsa.fd)
+(//texmf-dist/tex/latex/amsfonts/umsb.fd)
+(//texmf-dist/tex/latex/amsfonts/ueuf.fd) (//texmf-dist/tex/latex/ae/t1aett.fd)
+ [1{//texmf-dist/fonts/map/pdftex/updmap/pdftex.map}]
+Overfull \hbox (4.89969pt too wide) in paragraph at lines 122--140
+[]\T1/aer/m/n/12 The hull is the common source of two phenomena. Trivial hull c
+haracterizes
+
+Overfull \hbox (10.6178pt too wide) in paragraph at lines 122--140
+\T1/aer/m/n/12 entangled $\OML/cmm/m/it/12 q$\T1/aer/m/n/12 -ary pairs; the opt
+imal number of ebits of an arbitrary entanglement-
+[2] [3] [4]
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 270.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\kappa' on input line 270.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 270.
+
+[5]
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 330.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\lambda' on input line 330.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 330.
+
+[6]
+Overfull \hbox (16.71141pt too wide) detected at line 392
+[]\OML/cmm/m/it/12 '[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x; y\OT1/cmr/m/n/12 ) =
+ \OMS/cmsy/m/n/12 h\OML/cmm/m/it/12 x[]; y[]\OMS/cmsy/m/n/12 i[]\OML/cmm/m/it/1
+2 ;  '[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x; y\OT1/cmr/m/n/12 ) = \OMS/cmsy/m/n
+/12 h\OML/cmm/m/it/12 x[]; y[]\OMS/cmsy/m/n/12 i[]\OML/cmm/m/it/12 ;  '[]\OT1/c
+mr/m/n/12 (\OML/cmm/m/it/12 x; y\OT1/cmr/m/n/12 ) = \OMS/cmsy/m/n/12 h\OML/cmm/
+m/it/12 x[]; y[]\OMS/cmsy/m/n/12 i[] \OT1/cmr/m/n/12 + \OMS/cmsy/m/n/12 h\OML/c
+mm/m/it/12 x[]; y[]\OMS/cmsy/m/n/12 i[]\OML/cmm/m/it/12 :
+[7] [8] [9] [10] [11] [12]
+Overfull \hbox (15.62082pt too wide) in paragraph at lines 741--748
+[]\T1/aer/m/n/12 (coordinate theorem) $\OML/cmm/m/it/12 C[] \OT1/cmr/m/n/12 = \
+OMS/cmsy/m/n/12 f\OML/cmm/m/it/12 y \OMS/cmsy/m/n/12 2 \OML/cmm/m/it/12 M \OT1/
+cmr/m/n/12 :  \OML/cmm/m/it/12 y[] \OT1/cmr/m/n/12 = 0[]\OML/cmm/m/it/12 a;  y[
+] \OT1/cmr/m/n/12 = 0[]\OML/cmm/m/it/12 b[]c[];  y[] \OT1/cmr/m/n/12 =
+[13] [14]
+Overfull \hbox (8.8202pt too wide) in paragraph at lines 860--863
+[]\T1/aer/bx/n/12 Proposition 3.11 \T1/aer/m/n/12 (sharpness: the boundary is r
+eal)\T1/aer/bx/n/12 . \T1/aer/m/it/12 Without the irreducibility
+
+Overfull \hbox (9.33919pt too wide) in paragraph at lines 893--895
+[]\T1/aer/bx/n/12 Proposition 3.12 \T1/aer/m/n/12 (LCD, self-orthogonality, sel
+f-duality criteria; one-generator
+[15]
+Overfull \hbox (7.3176pt too wide) in paragraph at lines 943--952
+\T1/aer/m/n/12 (c) are elementary consequences of Theorems []3.3[] and []3.5[] 
+and of nondegeneracy;
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 954.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `\lambda' on input line 954.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
+(hyperref)                removing `math shift' on input line 954.
+
+[16] [17] [18] [19]
+Overfull \hbox (6.2905pt too wide) in paragraph at lines 1157--1166
+[]\T1/aer/m/n/12 The values $\OML/cmm/m/it/12 '[]\OT1/cmr/m/n/12 (\OML/cmm/m/it
+/12 g; g\OT1/cmr/m/n/12 ) = 2$\T1/aer/m/n/12 , $\OML/cmm/m/it/12 '[]\OT1/cmr/m/
+n/12 (\OML/cmm/m/it/12 g; g\OT1/cmr/m/n/12 ) = 2$\T1/aer/m/n/12 , $\OML/cmm/m/i
+t/12 '[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 g; g\OT1/cmr/m/n/12 ) =
+[20] [21] [22]
+Underfull \hbox (badness 1590) in paragraph at lines 1296--1300
+[]\T1/aer/m/n/12 J. L. Massey, Linear codes with complementary duals, \T1/aer/m
+/it/12 Discrete
+
+Underfull \hbox (badness 10000) in paragraph at lines 1296--1300
+\T1/aer/m/it/12 Mathematics \T1/aer/m/n/12 106--107 (1992), 337--342. doi:10.10
+16/0012-
+
+Underfull \hbox (badness 1990) in paragraph at lines 1316--1320
+[]\T1/aer/m/n/12 X. Liu, Y. Fan, H. Liu, Galois LCD codes over finite fields,
+
+Underfull \hbox (badness 7944) in paragraph at lines 1316--1320
+\T1/aer/m/it/12 Finite Fields and Their Applications \T1/aer/m/n/12 49(1) (2018
+), 227--242.
+[23]
+Underfull \hbox (badness 2961) in paragraph at lines 1351--1357
+[]\T1/aer/m/n/12 A. K. Shukla, O. P. Pandey, V. Mishra, S. Pathak, A. K.
+
+Underfull \hbox (badness 6157) in paragraph at lines 1362--1366
+[]\T1/aer/m/n/12 T. A. Brun, I. Devetak, M.-H. Hsieh, Correcting quantum
+
+Underfull \hbox (badness 5878) in paragraph at lines 1362--1366
+\T1/aer/m/n/12 errors with entanglement, \T1/aer/m/it/12 Science \T1/aer/m/n/12
+ 314(5798) (2006), 436--439.
+
+Underfull \hbox (badness 1377) in paragraph at lines 1367--1371
+[]\T1/aer/m/n/12 T. A. Brun, I. Devetak, M.-H. Hsieh, Catalytic quantum error
+
+Underfull \hbox (badness 1675) in paragraph at lines 1372--1376
+[]\T1/aer/m/n/12 M. M. Wilde, T. A. Brun, Optimal entanglement formulas for
+
+Underfull \hbox (badness 2088) in paragraph at lines 1377--1381
+[]\T1/aer/m/n/12 K. Guenda, S. Jitman, T. A. Gulliver, Constructions of good
+
+Underfull \hbox (badness 5133) in paragraph at lines 1389--1394
+\T1/aer/m/n/12 error correcting codes from RS codes and BCH codes with
+[24]
+Underfull \hbox (badness 2277) in paragraph at lines 1399--1404
+[]\T1/aer/m/n/12 B. Cao, MDS codes with Galois hulls of arbitrary dimensions
+
+Underfull \hbox (badness 2846) in paragraph at lines 1399--1404
+\T1/aer/m/n/12 and the related entanglement-assisted quantum error correction,
+
+Underfull \hbox (badness 8113) in paragraph at lines 1411--1415
+\T1/aer/m/it/12 Theory \T1/aer/m/n/12 68(6) (2022), 3942--3950. doi:10.1109/TIT
+.2022.3149291;
+
+Underfull \hbox (badness 2005) in paragraph at lines 1421--1427
+[]\T1/aer/m/n/12 R. B. Christensen, C. Munuera, F. R. F. Pereira, D. Ruano,
+
+Underfull \hbox (badness 1097) in paragraph at lines 1421--1427
+\T1/aer/m/n/12 An algorithmic approach to entanglement-assisted quantum error-
+[25] (./main_research_paper.aux) )
+(see the transcript file for additional information)<//texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmbx12.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmex1
+0.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb><//texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmmi12.pfb><//texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmmi6.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><//texmf
+-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb><//texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmr10.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb
+><//texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb><//texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmr6.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmr
+8.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb><//texmf-dist/font
+s/type1/public/amsfonts/cm/cmsy10.pfb><//texmf-dist/fonts/type1/public/amsfonts
+/cm/cmsy6.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><//texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><//texmf-dist/fonts/type1/public/a
+msfonts/cm/cmti10.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb><
+//texmf-dist/fonts/type1/public/amsfonts/cm/cmti7.pfb><//texmf-dist/fonts/type1
+/public/amsfonts/cm/cmtt10.pfb><//texmf-dist/fonts/type1/public/amsfonts/cm/cmt
+t12.pfb><//texmf-dist/fonts/type1/public/amsfonts/euler/eufm10.pfb><//texmf-dis
+t/fonts/type1/public/amsfonts/symbols/msbm10.pfb><//texmf-dist/fonts/type1/publ
+ic/amsfonts/symbols/msbm7.pfb>
+Output written on main_research_paper.pdf (25 pages, 429433 bytes).
+Transcript written on main_research_paper.log.
+[harness:msg] {"command":"success"}
+[harness] saved main_research_paper.aux 8618 bytes
+[harness] saved main_research_paper.out 866 bytes
+[harness] saved main_research_paper.log 23090 bytes
+[harness] PDF written: 429433 bytes -> /home/user/Skew-Twist/build/compile/main_research_paper.pdf
