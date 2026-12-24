@@ -1,0 +1,31 @@
+(a) dimC=1 dimh=1 Tlam(h)=h: True  Tnu(h)=h: False
+(b) dimC=5 dimh=1 h=[(0, 0, 0, 0, 1, 7)]
+    Tlam(h)=h: False (docs claim False)   Tnu(h)=h: True (docs claim True)
+F9 n=2 Regime-A lambdas: [4, 5, 7, 8]
+
+==== (D) (C1b)/(C1c) adjudication: h = g.W ? W S-submodule ? dim h = dim W - dim Ann(g) ? ====
+Regime B F9 n=2 lam=3: h=g.W ok 40 / bad 0 ; W S-submodule ok 40 / bad 0 ; dim h = dimW - dimAnn(g) ok 40 / bad 0
+Regime A F9 n=2 lam=4: h=g.W ok 40 / bad 0 ; W S-submodule ok 40 / bad 0 ; dim h = dimW - dimAnn(g) ok 40 / bad 0
+
+==== (E) NEW Regime-A claim: C^{perp} coordinate structure; dichotomy; bi-invariance ====
+Regime A F9 n=2 lam=4 kappa=0: 150 codes | dual-coord ok 150 bad 0 | dichotomy ok 150 bad 0 | iff ok 150 bad 0 | bi-inv ok 150 bad 0
+   IFF FAIL C=[(0, 0, 1)] h=[(0, 0, 1)] isV=True isA0xV=False
+   IFF FAIL C=[(0, 0, 1)] h=[(0, 0, 1)] isV=True isA0xV=False
+Regime A F9 n=1 lam=4 kappa=0 (random 400): 400 codes | dual-coord ok 400 bad 0 | dichotomy ok 400 bad 0 | iff ok 398 bad 2 | bi-inv ok 400 bad 0
+   IFF FAIL C=[(0, 0, 1)] h=[(0, 0, 1)] isV=True isA0xV=False
+   IFF FAIL C=[(0, 0, 1)] h=[(0, 0, 1)] isV=True isA0xV=False
+   IFF FAIL C=[(0, 0, 1)] h=[(0, 0, 1)] isV=True isA0xV=False
+Regime A F3 n=1 lam=2 kappa=0 (EXHAUSTIVE k<=2): 379 codes | dual-coord ok 379 bad 0 | dichotomy ok 379 bad 0 | iff ok 374 bad 5 | bi-inv ok 379 bad 0
+   IFF FAIL C=[(0, 0, 1)] h=[(0, 0, 1)] isV=True isA0xV=False
+   IFF FAIL C=[(0, 0, 1)] h=[(0, 0, 1)] isV=True isA0xV=False
+   IFF FAIL C=[(0, 0, 1)] h=[(0, 0, 1)] isV=True isA0xV=False
+Regime A F4 n=1 lam=3 kappa=0 (EXHAUSTIVE k<=2): 2081 codes | dual-coord ok 2081 bad 0 | dichotomy ok 2081 bad 0 | iff ok 2072 bad 9 | bi-inv ok 2081 bad 0
+Regime A F9 n=2 lam=4 kappa=1: 100 codes | dual-coord ok 100 bad 0 | dichotomy ok 100 bad 0 | iff ok 100 bad 0 | bi-inv ok 100 bad 0
+   IFF FAIL C=[(0, 0, 1)] h=[(0, 0, 1)] isV=True isA0xV=False
+Regime A F9 n=1 lam=4 kappa=1 (random 400): 400 codes | dual-coord ok 400 bad 0 | dichotomy ok 400 bad 0 | iff ok 399 bad 1 | bi-inv ok 400 bad 0
+
+==== (F) nu = lambda case in Regime A (kappa=0, lam^2 = 1, lam != 1) ====
+F3 n=2 lam=2: nu=2 (nu==lam: True), x^2-lam irreducible: True
+   IFF FAIL C=[(0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] h=[(0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] isV=True isA0xV=False
+   IFF FAIL C=[(0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] h=[(0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] isV=True isA0xV=False
+   IFF FAIL C=[(0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] h=[(0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] isV=True isA0xV=False

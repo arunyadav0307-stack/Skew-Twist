@@ -1,0 +1,6 @@
+Highlights
+
+- A bivariate enumerator counts code and k-Galois-hull dimensions jointly.
+- Reciprocal orbits reduce counting to weighted cyclic transition statistics.
+- Transfer matrices yield exact counts, LCD totals, and conditional moments.
+- Independent finite-field computations verify the enumerator formulas.

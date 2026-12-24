@@ -1,0 +1,31 @@
+[info] idempotents of S: [(0, 0), (1, 0), (2, 4), (2, 8)]
+[info] E1 = (2, 4), E2 = (2, 8)
+[info] nu = 6 (lam^(-1)); lam^2 = 2 != 1 -> dichotomy regime
+[B] C1 = v*E1S: k=1, h(gram)=1, h(brute)=1, agree=True
+[B] h1 = ((0, 0, 0, 0, 1, 8),)
+[B] C1 T_lam-invariant: True; T_nu-invariant: False
+[B] h1 T_lam-invariant: True; T_nu-invariant: False
+PASS - B1 T2b candidate: h(C1) == C1 (1-dim) contradicts h in {0, V=2-dim} | dim h = 1, dim V = 2
+PASS - B2 T0c fails on C1: h not T_nu-invariant | 
+[C] C2: k=2, sep=False, h(gram)=1, h(brute)=1, agree=True
+[C] h2 = ((0, 0, 0, 0, 1, 4),)
+[C] h2 T_lam-invariant: True; T_nu-invariant: False
+PASS - C1 T2c candidate: C2 non-separable with h != 0 | k=2, sep=False, dim h = 1
+PASS - C2 h(C2) = v*E2S exactly | 
+[info] subspaces of F9^3: 184 (expect 184)
+[D] census: 33856 codes (expect 33856)
+[D] T2b violations (h not in {0,2}-dim): 180; examples [((), ((0, 0, 1),), 1, 1), ((), ((1, 3, 0),), 1, 1), ((), ((1, 6, 0),), 1, 1), ((), ((0, 0, 1), (1, 0, 0)), 2, 1), (((0, 0, 1),), (), 1, 1)]
+[D] T2c violations (non-sep, h != 0): 166; examples [((), ((1, 3, 0),), 1, 1), ((), ((1, 6, 0),), 1, 1), (((0, 0, 1),), ((1, 0, 1),), 2, 1), (((0, 0, 1),), ((1, 0, 2),), 2, 1), (((0, 0, 1),), ((1, 0, 3),), 2, 1)]
+[D] h not subset V: 102; examples [((), ((1, 3, 0),), 1, ((1, 4, 3, 5, 0, 0),)), ((), ((1, 6, 0),), 1, ((1, 4, 6, 7, 0, 0),)), (((0, 1, 0),), ((1, 1, 0),), 2, ((1, 4, 7, 6, 0, 0),)), (((0, 1, 0),), ((1, 2, 0),), 2, ((1, 4, 5, 3, 0, 0),)), (((1, 0, 0),), ((1, 1, 0),), 2, ((1, 5, 8, 3, 0, 0),))]
+[D] self-orthogonal codes: 10; of these NOT subset V: 6; examples [((), ((1, 3, 0),), 1), ((), ((1, 6, 0),), 1), (((1, 3, 0),), (), 1), (((1, 3, 0),), ((1, 3, 0),), 2), (((1, 6, 0),), (), 1)]
+[D] LCD codes (h = 0): 33670
+[D] gram-vs-brute mismatches (k<=4): 0
+PASS - D1 census size 184^2 = 33856 | 33856
+PASS - D2 gram == brute for all k<=4 codes | 
+PASS - D3 T2b as stated (h in {0, V}) FAILS in split-S regime | 180 violations
+PASS - D4 T2c as stated (non-sep => h = 0) FAILS in split-S regime | 166 violations
+FAIL - D5 h subset V always (support for repaired theory) | 102 counterexamples
+FAIL - D6 self-orthogonal => C subset V (support for CT2 criterion) | 6 counterexamples among 10
+
+SUMMARY: 8/10 checks PASS (expected: D3, D4 FAIL = the CT1 defects are real)
+Reproduce: python3 ct2_prerequisite_check.py > CT2_PREREQUISITE_CHECK_OUTPUT.txt

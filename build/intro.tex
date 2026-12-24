@@ -1,0 +1,159 @@
+% [2026-12-24, Phase 5 correction note (additive): contribution (2) and the
+%  hull/radical sentence below were corrected for the slot-convention repair of
+%  Theorems 3.3 and 3.5 and the corresponding definition of Rad; the manuscript
+%  text changes are itemized in PHASE_5_SUPERVISOR_REVIEW.md.]
+\section{Introduction}\label{sec:intro}
+
+The hull of a linear code $C$ is the intersection $C\cap C^{\perp}$ of the code
+with its dual. Its dimension has long served as a structural invariant: codes
+with trivial hull are the linear complementary dual (LCD) codes of
+Massey~\cite{Massey1992}, and the hull dimension governs the counting problems
+of~\cite{Sendrier1997}. For cyclic-type codes the ambient space is a
+polynomial quotient, so duals and hulls are accessible to module-theoretic
+and factorization arguments. The Galois inner products of Fan and
+Zhang~\cite{FanZhang2017} replace the Euclidean pairing by a
+Frobenius-twisted pairing in one slot, and the resulting Galois hulls of
+linear codes over finite fields are studied in~\cite{LiuPan2020}; Galois LCD
+codes over finite fields are treated in~\cite{LiuFanLiu2018}.
+
+The hull is the common source of two phenomena. Trivial hull characterizes
+LCD codes, and, on the quantum side, the entanglement-assisted quantum
+error-correcting codes (EAQECCs) of Brun, Devetak and
+Hsieh~\cite{BDH2006,BDH2014} do not require the dual-containing constraint of
+standard stabilizer codes, so that classical linear codes can be quantized
+using $c$ pre-shared maximally entangled $q$-ary pairs; the optimal number of
+ebits of an arbitrary entanglement-assisted block code is given by Wilde and
+Brun~\cite{WildeBrun}, the relation between the hull of the classical code
+and the required entanglement goes back to~\cite{GuendaJitmanGulliver}, the
+conversion extends to arbitrary finite
+fields~\cite{GalindoHernandoMatsumotoRuano}, and explicit formulas for the
+consumed entanglement are known in several families, including
+Reed--Solomon and BCH codes~\cite{GHR2021}. Since then EAQECC constructions
+have been derived from $k$-Galois dual codes~\cite{LiuYuHu2019} and from MDS
+codes with Galois hulls of prescribed dimension~\cite{Cao2021}. In both
+readings -- LCD structure and entanglement consumption -- the hull is the
+object that must be computed, and any alphabet on which hulls can be computed
+extends the reach of both applications.
+
+The present paper continues the study of the source paper of this
+project~\cite{YSGP}, which counts simple-root constacyclic codes over a fixed
+square-free affine algebra jointly by code dimension and $k$-Galois-hull
+dimension. That framework rests on a labeled factor-selection representation
+of each code, available because the component moduli are square-free; its own
+conclusion records two limitations, and we quote them here because they define
+the starting point of this work: the framework ``assumes simple-root moduli
+and compatible twists; repeated-root settings [\ldots] are not covered'',
+and ``codes are counted as labeled selections rather than as equivalence
+classes''; within
+its scope, the authors suggest that ``the analogous enumerators over broader
+classes of finite non-chain algebras, can be handled in the same way''. The
+first direction -- beyond square-free alphabets, where the factor-selection
+machinery is unavailable and the hull is not a direct sum of component hulls
+-- is the one taken up here, not by an enumerator but by the structure theory
+that any such enumerator would require.
+
+Concretely, we work over the mixed alphabet $\FA=\F\times D$,
+$D=\F[v]/\langle v^{2}\rangle$, a finite non-chain $\F$-algebra whose second
+component is the local ring of dual numbers: the alphabet is non-reduced,
+since $v^{2}=0$, and the modulus $x^{n}-\lambda$ need not be square-free.
+Codes are the $\lambda$-quasi-twisted ($\lambda$-QT) codes, that is, the
+$T_{\lambda}$-invariant $\F$-subspaces of the ambient module
+$M=\F^{n}\times D^{n}\cong S^{3}$, $S=\F[x]/\langle x^{n}-\lambda\rangle$,
+with no freeness assumed and without restricting to separable codes.
+Mixed-alphabet code theory has recently developed along several lines: Galois
+LCD codes over mixed alphabets of finite chain
+rings~\cite{Bajalan,JoseSharma}, hulls of double cyclic codes over
+$\mathbb{Z}_{2}\times\mathbb{Z}_{2}$~\cite{GaoWuFu}, hulls of non-separable
+constacyclic codes over an idempotent-generator mixed ring together with
+quantum-code constructions~\cite{ZhengKongZhang,ZhangKongZheng2026}, hulls
+of $\mathbb{Z}_{p}\mathbb{Z}_{p}[v]$-cyclic codes with EAQECC
+applications~\cite{ShuklaAMC2026}, and hulls of double cyclic codes of
+arbitrary block length~\cite{ShuklaArXiv2026}. Those alphabets are built from
+chain rings or from idempotent generators ($v^{2}=v$), where the
+Chinese-remainder structure splits; the non-reduced local component $D$
+behaves differently, and the Galois duality used there is not the
+coupling-inclusive one required here.
+
+Two features of $v^{2}=0$ organize the paper. First, the $\FA$-valued
+$\kappa$-Galois pairing of Definition~2.1 expands, in profile coordinates,
+into three scalar forms -- the two coordinate forms and a coupling form
+$\varphi_{3}=\langle x^{2},y^{3}\rangle_{\sigma}
++\langle x^{3},y^{2}\rangle_{\sigma}$ -- with the
+$\langle x^{3},y^{3}\rangle_{\sigma}$ term annihilated by $v^{2}=0$
+(Lemma~2.5); the presence of $\varphi_{3}$ and the absence of the third
+coordinate form are forced by the alphabet. Consequently the field-style
+transport of the dual to the profile image fails: Proposition~3.2 exhibits a
+$\lambda$-QT code whose profile dual $\Phi(C^{\perp_{\kappa}})$ has dimension
+$1$ while the field-style dual of $\Phi(C)$ has dimension $2$, already at
+$n=1$. The correct transport is an intertwinement of the hull with the
+radical of the three forms (Theorem~3.3), not of the dual. Second, when
+$x^{n}-\lambda$ is not square-free the ring $S$ is not a product of fields,
+the module theory of~\cite{YSGP} does not apply, and hull dimension cannot
+be read off from factor selections; the coupling term then also separates
+the classical hull from the form that governs entanglement, and the quantum
+distance of the resulting EAQECC is not the classical distance of the profile
+image (Proposition~4.6).
+
+The contributions of this paper are as follows.
+(1) The $\kappa$-Galois pairing on $M$ is well defined and nondegenerate, and
+its vanishing is equivalent to the vanishing of $\varphi_{1},\varphi_{2},
+\varphi_{3}$ (Lemma~2.2, Lemma~2.5); the naive transport of the dual is false
+(Proposition~3.2).
+(2) The hull equals the radical $\Phi^{-1}(\operatorname{Rad}\Phi C)$ of the
+three forms (the right radical; Theorem~3.3), is
+$\F$-linear and totally $\kappa$-isotropic (Theorem~3.3), the dual always has
+dimension $3n-k$ (Lemma~3.4), and $\dim_{\F}h_{\kappa}(C)=k-\rank_{\F}\widetilde{\Gamma}$
+with a coupling-inclusive Gram matrix $\widetilde{\Gamma}$, together with
+effective generators, in every regime and with no freeness or coprimality
+hypothesis; when $\sigma^{2}=\mathrm{id}$ (in particular $\kappa=0$)
+$\widetilde{\Gamma}$ may be replaced by $\Gamma$ (Theorem~3.5).
+(3) In the irreducible regime $x^{n}-\lambda$ over $\F$ the dual is a
+coordinate subspace determined by three projection bits of $C$ alone and the
+hull satisfies the dichotomy $h_{\kappa}(C)\in\{0,V\}$ with
+$h_{\kappa}(C)=V$ if and only if $C=A_{0}\times V$ -- in particular
+non-separable codes have trivial hull -- and both are invariant under
+$T_{\lambda}$ and $T_{\nu}$ with no hypothesis relating $\nu$ and $\lambda$
+(Theorem~3.9); Corollary~3.10 draws the LCD, self-orthogonality and
+self-duality consequences, and Proposition~3.11 shows by explicit codes over
+$\F_{9}$ that the irreducibility boundary is sharp; Proposition~3.12 records
+the criteria, including a one-generator closed form.
+(4) For $\kappa=0$ the form $\Omega=\varphi_{1}+\varphi_{2}+\varphi_{3}$ is
+nondegenerate symmetric (Proposition~4.1), the classical hull is contained
+in the $\Omega$-radical and the inclusion can be strict (Proposition~4.2),
+and the standard entanglement-assisted stabilizer construction applied to
+$E=\Phi(C)$ yields an EAQECC $[[3n,K,d_{Q};c]]_{q}$ with
+$c=\rank_{\F}\Gamma_{\Omega}$ and $K=N-2k_{E}+c$, every hypothesis verified
+(Theorem~4.3); this conversion, its parameter count, and the rank--nullity
+steps are standard and are not claimed as
+new~\cite{BDH2006,BDH2014,WildeBrun,GalindoHernandoMatsumotoRuano}, nor is the
+relation between hull and required entanglement~\cite{GuendaJitmanGulliver}.
+(5) Two explicit codes over $\F_{9}$ illustrate the theory: the code of
+Example~4.5 yields $[[6,5,2;1]]_{9}$, maximally entangled and saturating the
+Brun--Devetak--Hsieh bound in its established regime, an MDS-EAQECC, while
+the code of Example~4.7 yields $[[6,4,1]]_{9}$ with classical distance $2$
+and quantum distance $1$ (Proposition~4.6 proves that the whole pure-$v$
+family has quantum distance $1$). Every printed numerical value is
+regenerated by a single deterministic script (Remark~4.8).
+
+Two disclaimers fix the position of these results. The field corner of
+Remark~2.8(i) is covered by~\cite{TakiEldinSole} and is not claimed; the
+idempotent corner of Remark~2.8(ii) is treated in~\cite{ZhengKongZhang} and
+no strict generalization is claimed in either direction, and Galois LCD
+codes over mixed alphabets as such are the subject
+of~\cite{Bajalan,JoseSharma}. The novelty of the hull-structure statements
+above is claimed to the best of our literature search and only that far: the
+sources that could not be examined in full are recorded as partial in the
+reference audit behind this paper, and no unqualified priority claim is made
+here.
+
+Section~\ref{sec:setting} fixes the alphabet, the pairing, the code class and
+the three forms, records the coupling expansion and the reduction remarks that
+delimit the scope. Section~\ref{sec:duality} develops the duality and hull
+structure: the shift adjoint, the falsity of the naive transport, the hull as
+radical, the dimension formula, and the Regime-A structure theorem with its
+sharpness examples and criteria. Section~\ref{sec:eaqecc} treats the quantum
+application: the form $\Omega$, the separation between the classical hull and
+the $\Omega$-radical, the entanglement-assisted conversion with verified
+hypotheses, and the two explicit examples together with the reproducibility
+statement. Section~\ref{sec:conclusion} summarizes the results and records
+their scope and open directions.

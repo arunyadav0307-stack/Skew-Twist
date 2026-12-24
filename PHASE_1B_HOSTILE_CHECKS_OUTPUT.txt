@@ -1,0 +1,29 @@
+PASS - H1 F4 bit-trick primitive == polynomial arithmetic mod t^2+t+1 (16 products) | 
+PASS - H2 pairing nondegeneracy probes (F9, n=2) | 
+PASS - H3 F8 m=3 correct wrap lam^sig^-1 holds (n=3, lam=2) | 
+PASS - H3 F8 m=3 SWAPPED wrap lam^sigma fails somewhere (n=3, lam=2) | 
+PASS - H3 F8 m=3 correct wrap lam^sig^-1 holds (n=2, lam=3) | 
+PASS - H3 F8 m=3 SWAPPED wrap lam^sigma fails somewhere (n=2, lam=3) | 
+PASS - H3 F8 m=3 correct wrap lam^sig^-1 holds (n=4, lam=5) | 
+PASS - H3 F8 m=3 SWAPPED wrap lam^sigma fails somewhere (n=4, lam=5) | 
+PASS - H4 F8 dual closure with nu=lam^(-sig^-1) (n=3, lam=2) | 
+PASS - H4 F8 WRONG nu=lam^(-sig) refuted in non-split regime (n=3, lam=2) | 
+PASS - H4 F8 dual closure with nu=lam^(-sig^-1) (n=2, lam=3) | 
+INFO - H4 F8 n=2 lam=3 (SPLIT S): wrong nu invariant on all samples: True | wrap-blindness phenomenon, not a T1 violation (T1 claims no uniqueness)
+[info] subspaces of F9^3: 184 (expect 184)
+PASS - H8 n=1 F9 lam=1 (T3): formula==direct==FULL brute over all 184 codes | failures=0
+PASS - H8 n=1 F9 lam=4 (T2): formula==direct==FULL brute over all 184 codes | failures=0
+PASS - H8 n=1 F9 lam=4: T2 dichotomy h in {0,V} over all codes | violations=0
+[info] F81 subspaces: 1-dim 6643 (expect 6643), 2-dim 6643 (expect 6643)
+PASS - H5 T2a dichotomy h in {0,V} EXHAUSTIVE (n=2, F9, lam=1+i, all codes) | 13287 codes; h=V cases=2
+PASS - H5 formula path A == path B (exhaustive) | failures=0
+PASS - H5 T2b non-separable => h = 0 (exhaustive) | violations=0
+PASS - H5 T2b h=V cases are V with C = A0 x V | h=V=2, bad=0
+PASS - H7 T3 formula A==B (+brute small) n=2 F9 lam=1 | 33856 codes, failures=0
+PASS - H7 T3 formula A==B (+brute small) n=2 F9 lam=2 | 3000 codes, failures=0
+PASS - H6 T2a random profile codes U x F^n are bi-invariant and closed (F9, n=2) | 
+PASS - H9 non-semisimple p|n char 3 (n=3, lam=1, (x-1)^3): formula A==B (+brute) | 200 codes, failures=0
+PASS - H10 edge codes 0/full/V/A0xV hulls as predicted (dichotomy regime) | dims h: zero=0, full=0, V=2, A0xV=2
+
+SUMMARY: 23/23 hostile test groups PASS, 0 FAIL
+Reproduce: python3 phase1b_hostile_checks.py > PHASE_1B_HOSTILE_CHECKS_OUTPUT.txt  (seed 20261222)

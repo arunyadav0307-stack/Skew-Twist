@@ -1,0 +1,219 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{massey1992}
+J.~L. Massey, Linear codes with complementary duals, Discrete Mathematics
+  106--107 (1992) 337--342.
+\newblock \href {https://doi.org/10.1016/0012-365X(92)90563-U}
+  {\path{doi:10.1016/0012-365X(92)90563-U}}.
+
+\bibitem{sendrier2004}
+N.~Sendrier, Linear codes with complementary duals meet the
+  {G}ilbert--{V}arshamov bound, Discrete Mathematics 285~(1--3) (2004)
+  345--347.
+\newblock \href {https://doi.org/10.1016/j.disc.2004.05.005}
+  {\path{doi:10.1016/j.disc.2004.05.005}}.
+
+\bibitem{sendrier1997}
+N.~Sendrier, On the dimension of the hull, SIAM Journal on Discrete Mathematics
+  10~(2) (1997) 282--293.
+\newblock \href {https://doi.org/10.1137/S0895480195294027}
+  {\path{doi:10.1137/S0895480195294027}}.
+
+\bibitem{brun2006}
+T.~A. Brun, I.~Devetak, M.-H. Hsieh, Correcting quantum errors with
+  entanglement, Science 314~(5798) (2006) 436--439.
+\newblock \href {https://doi.org/10.1126/science.1131563}
+  {\path{doi:10.1126/science.1131563}}.
+
+\bibitem{guendaJitmanGulliver2018}
+K.~Guenda, S.~Jitman, T.~A. Gulliver, Constructions of good
+  entanglement-assisted quantum error correcting codes, Designs, Codes and
+  Cryptography 86~(1) (2018) 121--136.
+\newblock \href {https://doi.org/10.1007/s10623-017-0330-z}
+  {\path{doi:10.1007/s10623-017-0330-z}}.
+
+\bibitem{wildeBrun2008}
+M.~M. Wilde, T.~A. Brun, Optimal entanglement formulas for
+  entanglement-assisted quantum coding, Physical Review A 77 (2008) 064302.
+\newblock \href {https://doi.org/10.1103/PhysRevA.77.064302}
+  {\path{doi:10.1103/PhysRevA.77.064302}}.
+
+\bibitem{fanZhang2017}
+Y.~Fan, L.~Zhang, Galois self-dual constacyclic codes, Designs, Codes and
+  Cryptography 84~(3) (2017) 473--492.
+\newblock \href {https://doi.org/10.1007/s10623-016-0282-8}
+  {\path{doi:10.1007/s10623-016-0282-8}}.
+
+\bibitem{huffmanPless2003}
+W.~C. Huffman, V.~Pless, Fundamentals of Error-Correcting Codes, Cambridge
+  University Press, 2003.
+\newblock \href {https://doi.org/10.1017/CBO9780511807077}
+  {\path{doi:10.1017/CBO9780511807077}}.
+
+\bibitem{sangwisut2015}
+E.~Sangwisut, S.~Jitman, S.~Ling, P.~Udomkavanich, Hulls of cyclic and
+  negacyclic codes over finite fields, Finite Fields and Their Applications 33
+  (2015) 232--257.
+\newblock \href {https://doi.org/10.1016/j.ffa.2014.12.008}
+  {\path{doi:10.1016/j.ffa.2014.12.008}}.
+
+\bibitem{yangMassey1994}
+K.~Yang, J.~L. Massey, The condition for a cyclic code to have a complementary
+  dual, Discrete Mathematics 126 (1994) 391--393.
+\newblock \href {https://doi.org/10.1016/0012-365X(94)90283-6}
+  {\path{doi:10.1016/0012-365X(94)90283-6}}.
+
+\bibitem{debnathConstacyclic2023}
+I.~Debnath, O.~Prakash, H.~Islam, Galois hulls of constacyclic codes over
+  finite fields, Cryptography and Communications 15~(1) (2023) 111--127.
+\newblock \href {https://doi.org/10.1007/s12095-022-00591-6}
+  {\path{doi:10.1007/s12095-022-00591-6}}.
+
+\bibitem{debnathCorrection2023}
+I.~Debnath, O.~Prakash, H.~Islam, Correction to: {G}alois hulls of constacyclic
+  codes over finite fields, Cryptography and Communications 15 (2023) 129--130.
+\newblock \href {https://doi.org/10.1007/s12095-022-00602-6}
+  {\path{doi:10.1007/s12095-022-00602-6}}.
+
+\bibitem{skersys2003}
+G.~Skersys, The average dimension of the hull of cyclic codes, Discrete Applied
+  Mathematics 128~(1) (2003) 275--292.
+\newblock \href {https://doi.org/10.1016/S0166-218X(02)00451-1}
+  {\path{doi:10.1016/S0166-218X(02)00451-1}}.
+
+\bibitem{jitmanSangwisut2018}
+S.~Jitman, E.~Sangwisut, The average dimension of the {H}ermitian hull of
+  constacyclic codes over finite fields of square order, Advances in
+  Mathematics of Communications 12~(3) (2018) 451--463.
+\newblock \href {https://doi.org/10.3934/amc.2018027}
+  {\path{doi:10.3934/amc.2018027}}.
+
+\bibitem{debnathAverage2025}
+I.~Debnath, O.~Prakash, Average dimensions of {G}alois hulls of constacyclic
+  codes, Advances in Mathematics of Communications 19~(6) (2025) 1569--1604.
+\newblock \href {https://doi.org/10.3934/amc.2025010}
+  {\path{doi:10.3934/amc.2025010}}.
+
+\bibitem{debnathSmall2026}
+I.~Debnath, H.~Islam, S.~Yadav, O.~Prakash, Study of small {G}alois hull
+  dimensions of constacyclic codes, Advances in Mathematics of Communications
+  22 (2026) 1--18.
+\newblock \href {https://doi.org/10.3934/amc.2025054}
+  {\path{doi:10.3934/amc.2025054}}.
+
+\bibitem{cao2021}
+B.~Cao, {MDS} codes with {G}alois hulls of arbitrary dimensions and the related
+  entanglement-assisted quantum error correction, IEEE Transactions on
+  Information Theory 67~(12) (2021) 7964--7984.
+\newblock \href {https://doi.org/10.1109/TIT.2021.3117562}
+  {\path{doi:10.1109/TIT.2021.3117562}}.
+
+\bibitem{liuPan2020}
+H.~Liu, X.~Pan, Galois hulls of linear codes over finite fields, Designs, Codes
+  and Cryptography 88~(2) (2020) 241--255.
+\newblock \href {https://doi.org/10.1007/s10623-019-00681-2}
+  {\path{doi:10.1007/s10623-019-00681-2}}.
+
+\bibitem{fuLiu2022}
+Y.~Fu, H.~Liu, Galois self-orthogonal constacyclic codes over finite fields,
+  Designs, Codes and Cryptography 90 (2022) 2703--2733.
+\newblock \href {https://doi.org/10.1007/s10623-021-00957-6}
+  {\path{doi:10.1007/s10623-021-00957-6}}.
+
+\bibitem{eldinSole2026}
+R.~Taki~Eldin, P.~Sol{\'e}, Generator polynomial matrices of the {G}alois hulls
+  of multi-twisted codes, Finite Fields and Their Applications 109 (2026)
+  102712.
+\newblock \href {https://doi.org/10.1016/j.ffa.2025.102712}
+  {\path{doi:10.1016/j.ffa.2025.102712}}.
+
+\bibitem{eldinLeroy2026}
+R.~Taki~Eldin, A.~Leroy, Intersection of linear and multi-twisted codes with
+  applications, Journal of Algebra and Its Applications (2026) 2750160\href
+  {https://doi.org/10.1142/S021949882750160X}
+  {\path{doi:10.1142/S021949882750160X}}.
+
+\bibitem{debnathAffine2026}
+I.~Debnath, H.~Islam, E.~Mart{\'\i}nez-Moro, O.~Prakash, Galois hulls of
+  constacyclic codes over affine algebra rings, Discrete Mathematics 349~(2)
+  (2026) 114750.
+\newblock \href {https://doi.org/10.1016/j.disc.2025.114750}
+  {\path{doi:10.1016/j.disc.2025.114750}}.
+
+\bibitem{talbi2022}
+S.~Talbi, A.~Batoul, A.~Fotue~Tabue, E.~Mart{\'\i}nez-Moro, Hulls of cyclic
+  serial codes over a finite chain ring, Finite Fields and Their Applications
+  77 (2022) 101950.
+\newblock \href {https://doi.org/10.1016/j.ffa.2021.101950}
+  {\path{doi:10.1016/j.ffa.2021.101950}}.
+
+\bibitem{jitmanZ4}
+S.~Jitman, E.~Sangwisut, P.~Udomkavanich, Hulls of cyclic codes over
+  {$\mathbb{Z}_4$}, Discrete Mathematics 343 (2020) 111621.
+\newblock \href {https://doi.org/10.1016/j.disc.2019.111621}
+  {\path{doi:10.1016/j.disc.2019.111621}}.
+
+\bibitem{pathakZ4}
+S.~Pathak, A.~Sharma, On the hulls of cyclic codes of oddly even length over
+  {$\mathbb{Z}_4$}, Discrete Mathematics 347 (2024) 113796.
+\newblock \href {https://doi.org/10.1016/j.disc.2023.113796}
+  {\path{doi:10.1016/j.disc.2023.113796}}.
+
+\bibitem{gao2023}
+J.~Gao, T.~Wu, F.-W. Fu, Hulls of double cyclic codes, Finite Fields and Their
+  Applications 88 (2023) 102189.
+\newblock \href {https://doi.org/10.1016/j.ffa.2023.102189}
+  {\path{doi:10.1016/j.ffa.2023.102189}}.
+
+\bibitem{aliabadi2026}
+Z.~Aliabadi, T.~Kalayc{\i}, M.~Zadehdabbagh, Asymptotic performance of double
+  circulant and four circulant codes with small hull dimension, Cryptography
+  and Communications 18~(2) (2026) 525--546.
+\newblock \href {https://doi.org/10.1007/s12095-025-00861-z}
+  {\path{doi:10.1007/s12095-025-00861-z}}.
+
+\bibitem{zhang2026}
+E.~Zhang, i.~Kong, X.~Zheng, Quantum codes from {G}alois hulls of constacyclic
+  codes over a finite non-chain ring, Entropy 28~(4) (2026) 407.
+\newblock \href {https://doi.org/10.3390/e28040407}
+  {\path{doi:10.3390/e28040407}}.
+
+\bibitem{dinhLopezPermouth2004}
+H.~Q. Dinh, S.~R. Lopez-Permouth, Cyclic and negacyclic codes over finite chain
+  rings, IEEE Transactions on Information Theory 50~(8) (2004) 1728--1744.
+\newblock \href {https://doi.org/10.1109/TIT.2004.831789}
+  {\path{doi:10.1109/TIT.2004.831789}}.
+
+\bibitem{nortonSalagean2000}
+G.~H. Norton, A.~S{\u{a}}l{\u{a}}gean, On the {H}amming distance of linear
+  codes over a finite chain ring, IEEE Transactions on Information Theory
+  46~(3) (2000) 1060--1067.
+\newblock \href {https://doi.org/10.1109/18.841186}
+  {\path{doi:10.1109/18.841186}}.
+
+\bibitem{bouyuklieva2026}
+S.~Bouyuklieva, I.~Bouyukliev, F.~{\"O}zbudak, Sequence of numbers of linear
+  codes with increasing hull dimensions, Designs, Codes and Cryptography 94
+  (2026) 39.
+\newblock \href {https://doi.org/10.1007/s10623-025-01776-9}
+  {\path{doi:10.1007/s10623-025-01776-9}}.
+
+\bibitem{dinh2010}
+H.~Q. Dinh, Constacyclic codes of length {$p^s$} over
+  {$\mathbb{F}_{p^m}+u\mathbb{F}_{p^m}$}, Journal of Algebra 324 (2010)
+  940--950.
+\newblock \href {https://doi.org/10.1016/j.jalgebra.2010.05.027}
+  {\path{doi:10.1016/j.jalgebra.2010.05.027}}.
+
+\bibitem{vanLintWilson2001}
+J.~H. van Lint, R.~M. Wilson, A Course in Combinatorics, 2nd Edition, Cambridge
+  University Press, 2001.
+\newblock \href {https://doi.org/10.1017/CBO9780511987045}
+  {\path{doi:10.1017/CBO9780511987045}}.
+
+\end{thebibliography}
