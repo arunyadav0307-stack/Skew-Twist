@@ -6,26 +6,27 @@ This repository contains the complete research record, the manuscript (LaTeX sou
 
 ## Current status (2026-12-24)
 
-- **Branch:** `arena/acd50401-skew-twist`, HEAD = origin = `32b52df`, working tree clean.
-- **Phase 5.2 (latest, complete):** independent verification of the general hull-dimension theorem — classification **PROOF INDEPENDENTLY CONFIRMED**. See `PHASE_5_2_INDEPENDENT_PROOF_CONFIRMATION.md`.
+- **Branch:** `arena/acd50401-skew-twist`; final approved manuscript commit **`3b83f5c`** (Phase 6.2); the complete package archive `Skew-Twist-final-package.zip` is committed on top of it on this branch. Working tree clean.
+- **Phase 6.2 (latest, complete):** final author approvals applied — corresponding author Arun Kumar Yadav designated and printed on the title page (asterisk marker + footnote); generative-AI declaration inserted as a new section immediately before the reference list (official Elsevier template, accurate non-minimized disclosure, authors' responsibility statement). All submission documents finalized and consistency-checked; classification **READY AFTER MINOR ADMINISTRATIVE ACTION** (see `FINAL_SUBMISSION_CHECKLIST.md`). **Not yet submitted to any journal.**
+- **Phase 5.2 (complete):** independent verification of the general hull-dimension theorem — classification **PROOF INDEPENDENTLY CONFIRMED**. See `PHASE_5_2_INDEPENDENT_PROOF_CONFIRMATION.md`.
 - **Main theorem (Theorem 3.5, `thm:dim`):** for every 𝔽-linear code C ⊆ M of 𝔽-dimension k, every κ, in Regimes A, B and C alike,
   dim_𝔽 h_κ(C) = k − rank_𝔽(Γ̃),  Γ̃ = (Γ₁ᵀ | Γ₂ᵀ | Γ₃ᵀ),
   with generator form Φ(h_κ(C)) = { Σₐ tₐ bₐ : t ∈ 𝔽^{1×k}, t^σ·Γ̃ = 0 } (right-slot hull). When σ² = id this reads k − rank_𝔽(Γ). Independently re-derived from the definitions and verified against the manuscript in Phase 5.2.
 - **Certified EAQECC constructions:** [[6,5,2;1]]₉ (boundary case, BDH bound saturated) and [[6,4,1]]₉ over 𝔽₉.
-- **PDF:** `main_research_paper.pdf` — 26 pages, compiles with 0 LaTeX errors (local texlivejs toolchain; see below).
-- **Not yet submitted to any journal.** Author items are collected in `AUTHOR_CONFIRMATION_ITEMS.md`; readiness is tracked in `SUBMISSION_READINESS_CHECKLIST.md`.
+- **PDF:** `main_research_paper.pdf` — **27 pages** (26→27 justified by the added AI-declaration section), compiles with 0 LaTeX errors (local texlivejs toolchain; see below).
+- **Submission documents:** `FINAL_SUBMISSION_CHECKLIST.md` (final checklist, classification READY AFTER MINOR ADMINISTRATIVE ACTION), `FINAL_SUBMISSION_FILE_LIST.md`, `COVER_LETTER_DRAFT.md`, `FINAL_AUTHOR_TITLE_PAGE.md`, `AUTHOR_INFORMATION_AND_DECLARATIONS.md`, `AI_POLICY_COMPLIANCE_STATUS.md`, `JOURNAL_REQUIREMENTS_CHECKLIST.md`, `COMPETING_INTERESTS_DECLARATION.md`, `CREDIT_AUTHOR_CONTRIBUTIONS.md`, `SUBMISSION_READINESS_REPORT.md`, `AUTHOR_CONFIRMATION_ITEMS.md`, `highlights.txt`. Nothing has been submitted to any journal.
 
 ## Contents
 
 ### Manuscript and bibliography
-- `main_research_paper.tex` — the manuscript (1,489 lines, 26 \label statements, all references resolve). **Do not hand-edit**: it is regenerated wholesale by `build/assemble.py`.
-- `main_research_paper.pdf` — compiled paper (26 pp, 0 errors).
+- `main_research_paper.tex` — the manuscript (1,511 lines, 47 labels, all references resolve). **Do not hand-edit**: it is regenerated wholesale by `build/assemble.py`.
+- `main_research_paper.pdf` — compiled paper (27 pp, 0 errors).
 - `build/bib.tex` — the 26 `\bibitem` entries of the manuscript bibliography.
 - `VERIFIED_REFERENCES.bib` — verified reference database (BibTeX).
 - `build/intro.tex`, `build/conclusion.tex` — source fragments used by the build.
 
 ### Build system
-- `build/assemble.py` — single source of the assembled manuscript (preamble + edits E1–E19 with Phase 5.1 repairs). Run `python3 build/assemble.py` from the repo root to regenerate `main_research_paper.tex`; it asserts each replacement occurs exactly once and prints the label/ref/cite inventory.
+- `build/assemble.py` — single source of the assembled manuscript (preamble + edits E1–E25: Phase 5 corrections E1–E13, Phase 5.1 repairs E14a–E19, Phase 6.1 author/abstract/declaration edits E20–E23, Phase 6.2 corresponding-author and AI-declaration edits E24–E25). Run `python3 build/assemble.py` from the repo root to regenerate `main_research_paper.tex`; it asserts each replacement occurs exactly once and prints the label/ref/cite inventory.
 - Compile recipe (no TeX Live installed in the sandbox; uses the bundled JS toolchain): copy `main_research_paper.tex` and `source_paper/elsarticle.cls` into `build/compile/` (insert `\RequirePackage{ae}` before `\RequirePackage[T1]{fontenc}` in the local cls copy), copy `source_paper/elsarticle-num.bst` and `toolchain/texlivejs/t1cmr.fd`, then run `node toolchain/texlivejs/harness.js build/compile main_research_paper.tex` three times. `build/compile/` is gitignored.
 
 ### Verification programs (all self-contained, Python 3, no dependencies)
@@ -45,6 +46,18 @@ This repository contains the complete research record, the manuscript (LaTeX sou
 
 ### Original base paper
 - `source_paper/` — the source paper this work extends: `main.tex`, `references.bib`, `main.pdf`, `elsarticle.cls`, `elsarticle-num.bst`, `code/` (its verification scripts), figures and tables.
+
+### Submission documents (Phase 6–6.2, final)
+- `FINAL_SUBMISSION_CHECKLIST.md` — final checklist and classification (READY AFTER MINOR ADMINISTRATIVE ACTION).
+- `FINAL_SUBMISSION_FILE_LIST.md` — exact list of files to upload.
+- `COVER_LETTER_DRAFT.md` — cover letter draft (awaits author approval before sending).
+- `FINAL_AUTHOR_TITLE_PAGE.md` — final title page with corresponding-author footnote.
+- `AUTHOR_INFORMATION_AND_DECLARATIONS.md` — author data and declaration status.
+- `AI_POLICY_COMPLIANCE_STATUS.md` — generative-AI declaration applied in the manuscript before the reference list (RESOLVED: APPLIED).
+- `JOURNAL_REQUIREMENTS_CHECKLIST.md`, `COMPETING_INTERESTS_DECLARATION.md`, `CREDIT_AUTHOR_CONTRIBUTIONS.md` (placeholder roles for author input), `SUBMISSION_READINESS_REPORT.md`, `AUTHOR_CONFIRMATION_ITEMS.md`, `highlights.txt` (5 bullets, each ≤85 characters).
+
+### Complete package
+- `Skew-Twist-final-package.zip` — archive of every tracked file of the project at the final state (this README included; the archive itself is not contained within itself). Committed on this branch for direct download.
 
 ### Toolchain
 - `toolchain/texlivejs/harness.js`, `toolchain/texlivejs/t1cmr.fd` — the compile harness used to build the PDF in the sandbox (the full TeX tree lives in the repository but is not part of the paper package zip).
