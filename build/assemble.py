@@ -9,21 +9,11 @@ j = core.index('\\begin{thebibliography}')
 body = core[i:j]
 
 # ---- surgical citation / cross-reference fixes (assert count == 1 each) ----
+# The core is intentionally a historical draft for Sections 2--3.  These
+# audited replacements are part of the canonical build, not optional cleanup;
+# the final generated manuscript, rather than the draft core, is the source
+# used for compilation.  Phase 10's Euclidean Section 4 is already in the core.
 edits = [
-    # E1: EAQECC notation follows both BDH papers
-    ("following\n\\cite{BDH,WildeBrun}.",
-     "following\n\\cite{BDH2006,BDH2014,WildeBrun}."),
-    # E2: ebit-repair step citation
-    ("EAQECC construction~\\cite{BDH,WildeBrun,GalindoHernandoMatsumotoRuano};",
-     "EAQECC construction~\\cite{BDH2006,BDH2014,WildeBrun,GalindoHernandoMatsumotoRuano};"),
-    # E3: Remark 4.4 standardness citation + hull-entanglement sentence
-    ("The conversion itself is standard~\\cite{BDH,WildeBrun,GalindoHernandoMatsumotoRuano}",
-     "The conversion itself is standard~\\cite{BDH2006,BDH2014,WildeBrun,GalindoHernandoMatsumotoRuano}"),
-    ("$\\Omega$-Gram.  The rank--nullity and bookkeeping steps are routine.",
-     "$\\Omega$-Gram; the relation between the hull of the classical code and the\nrequired entanglement goes back to~\\cite{GuendaJitmanGulliver}.  The\nrank--nullity and bookkeeping steps are routine."),
-    # E4: Remark 4.4 BDH bound attribution + e-print citations
-    ("the Brun--Devetak--Hsieh bound\n$K+2(d_{Q}-1)\\le N+c$~\\cite{BDH}, which is established in the regime\n$d_{Q}\\le(N+2)/2$ (see the regime statements in~\\cite{LA} and the\ne-print statements collected in~\\cite{2105}, and the\nhigh-distance discussion and corrected form in~\\cite{GHW}); below we use\nit only in that regime.",
-     "the Brun--Devetak--Hsieh bound\n$K+2(d_{Q}-1)\\le N+c$~\\cite{BDH2006,BDH2014}, which is established in the\nregime $d_{Q}\\le(N+2)/2$ (see the regime statements in~\\cite{LA}, the\ne-print statements in~\\cite{Sok2021} and~\\cite{ChristensenEtAl}, and the\nhigh-distance discussion and corrected form in~\\cite{GHW}); below we use\nit only in that regime."),
     # E5: Remark 2.9 closest prior works added
     ("Galois LCD\ncodes over mixed alphabets have been studied by Bajalan, Fotue Tabue,\nKabor\\'e and Mart\\'inez-Moro~\\cite{Bajalan} and by Jose and\nSharma~\\cite{JoseSharma}, and hulls of double cyclic codes over\n$\\mathbb{Z}_{2}\\times\\mathbb{Z}_{2}$ by Gao, Wu and Fu~\\cite{GaoWuFu};\nthose alphabets and duality pairings are different from the non-reduced",
      "Galois LCD\ncodes over mixed alphabets have been studied by Bajalan, Fotue Tabue,\nKabor\\'e and Mart\\'inez-Moro~\\cite{Bajalan} and by Jose and\nSharma~\\cite{JoseSharma}, and hulls of double cyclic codes over\n$\\mathbb{Z}_{2}\\times\\mathbb{Z}_{2}$ by Gao, Wu and Fu~\\cite{GaoWuFu};\nhulls of non-separable constacyclic codes over an idempotent-generator\nmixed ring and their quantum-code constructions are treated\nin~\\cite{ZhengKongZhang,ZhangKongZheng2026}, hulls of\n$\\mathbb{Z}_{p}\\mathbb{Z}_{p}[v]$-cyclic codes and the associated EAQECC\nconstructions in~\\cite{ShuklaAMC2026}, and hulls of double cyclic codes of\narbitrary block length in~\\cite{ShuklaArXiv2026}; those alphabets and\nduality pairings are different from the non-reduced"),
@@ -59,15 +49,6 @@ edits = [
     # E10 (Phase 5): precise citation in Proposition 3.12(b) (the step uses Lemma 3.1)
     ("iff\n$C\\subseteq C^{\\perp_{\\kappa}}$ by Theorem~\\ref{thm:radical}.",
      "iff\n$C\\subseteq C^{\\perp_{\\kappa}}$ by Lemma~\\ref{lem:expansion}."),
-    # E11 (Phase 5): Proposition 4.2 proof, slot order made consistent with repaired Thm 3.3
-    ("If $x\\in h_{A}$ then $\\varphi_{i}(x,c)=0$ for all $c\\in C$ and each $i$\n(Theorem~\\ref{thm:radical}),",
-     "If $x\\in h_{A}$ then $\\varphi_{i}(c,x)=0$ for all $c\\in C$ and each $i$\n(Theorem~\\ref{thm:radical}),"),
-    # E13 (Phase 5, 2026-12-24): Proposition 4.1 proof -- the second substitution as
-    # printed ("y^1=y^3=0 gives <x^3,y^2>=0 for all y^2") omits the <x^2,y^2> term;
-    # the three substitutions do prove nondegeneracy, but in the order x^1=0, x^2=0,
-    # x^3=0.  Reordered below; statement unchanged and true.
-    ("$y^{2}=y^{3}=0$ gives $\\langle x^{1},y^{1}\\rangle=0$ for all $y^{1}$, so\n$x^{1}=0$ (nondegeneracy of the standard form on $\\F^{n}$); then\n$y^{1}=y^{3}=0$ gives $\\langle x^{3},y^{2}\\rangle=0$ for all $y^{2}$, so\n$x^{3}=0$; then $y^{1}=y^{2}=0$ gives $\\langle x^{2},y^{3}\\rangle=0$ for all\n$y^{3}$, so $x^{2}=0$.",
-     "$y^{2}=y^{3}=0$ gives $\\langle x^{1},y^{1}\\rangle=0$ for all $y^{1}$, so\n$x^{1}=0$ (nondegeneracy of the standard form on $\\F^{n}$); then\n$y^{1}=y^{2}=0$ gives $\\langle x^{2},y^{3}\\rangle=0$ for all $y^{3}$, so\n$x^{2}=0$; then $y^{1}=y^{3}=0$ gives $\\langle x^{3},y^{2}\\rangle=0$ for all\n$y^{2}$ (as $x^{2}=0$), so $x^{3}=0$."),
     # E12 (Phase 5, 2026-12-24): define the F9 numeral convention at first use
     ("\\item[\\textup{(a)}] over $\\F_{9}$ with $n=2$, $\\lambda=3$ (so $x^{2}-3$\nsplits over $\\F_{9}$), $\\kappa=0$, the $\\lambda$-QT code",
      "\\item[\\textup{(a)}] over $\\F_{9}=\\F_{3}[t]/\\langle t^{2}+1\\rangle$, whose\nelements are written $0,\\ldots,8$ via $a+bt\\mapsto a+3b$ (so $t=3$, $2=-1$,\n$1+t=4$, $2t=6$, $1+2t=7$, $2+2t=8$), with $n=2$, $\\lambda=3$ (so\n$x^{2}-3$ splits over $\\F_{9}$), $\\kappa=0$, the $\\lambda$-QT code"),
@@ -153,6 +134,19 @@ assert "\\cite{2105}" not in body
 assert "\\cite{BDH}" not in body and "\\cite{BDH," not in body
 assert "verify\\_all.py" in body
 
+# Phase 10 regression guards.  The core still contains historical Sections 2--3
+# draft text; the edits above are the audited transformation to the deliverable.
+# These assertions make that reconciliation explicit and prevent accidental
+# reintroduction of the two superseded conventions.
+assert r"P_{2}\mathcal N=\mathcal N P_{2}=\mathcal N" in body
+assert r"P_{2}\mathcal N=0" not in body
+assert r"\operatorname{Tr}=\operatorname{Tr}_{\F_q/\F_p}" in body
+assert r"c=\operatorname{rank}_{\F}\Gamma_{E}=k_{E}-\dim h" in body
+assert r"K=N-2k_{E}+c=N-k_{E}-\dim h=N-\dim W+c" in body
+assert r"N-K-c=2\dim h" in body
+for obsolete in [r"[[6,5,2;1]]", r"[[6,4,1]]", r"c=\rank_{\F}\Gamma_{\Omega}"]:
+    assert obsolete not in body, "obsolete generated form: %r" % obsolete
+
 preamble = r"""\documentclass[preprint,12pt]{elsarticle}
 
 \usepackage[T1]{fontenc}
@@ -212,31 +206,27 @@ alphabet, with an application to entanglement-assisted quantum codes}
 
 \begin{abstract}
 We study $\lambda$-quasi-twisted ($\lambda$-QT) codes as $\F$-linear
-$T_{\lambda}$-invariant subspaces of
-$M=\F^{n}\times D^{n}$ over $\FA=\F\times D$, $D=\F[v]/\langle v^{2}\rangle$.
-Here $n\ge1$, $\lambda\in\F^{\times}$, $R=\FA$, and
-$S=\F[x]/\langle x^{n}-\lambda\rangle$.  Such codes are $S$-submodules of
-$M\cong S^{3}$, but need not be $R$-submodules,
-free, or separable.  The $\FA$-valued $\kappa$-Galois pairing expands into two
-coordinate forms and a coupling form $\varphi_{3}$, and naive field-style dual
-transport to the profile image fails.  For an arbitrary $\F$-linear $C$, we
-describe the dual using the $R$-submodule $RC$ generated by $C$, and the hull
-by a right radical and a coupling-inclusive Gram matrix.  In Regime A, where
-$x^{n}-\lambda$ is irreducible and $S$ is a field, three projection bits
-determine a coordinate dual and a two-value hull dichotomy with an explicit
-separable biconditional.  Theorem~\ref{thm:regimeA}(c) evaluates $\Phi(RC)$,
-gives a projection-bit dimension test for $RC=C$, and lists six $R$-closed
-profile forms.
-A scoped consequence is equality of the left- and right-slot duals and hulls
-in Regime A; no general slot-symmetry or double-dual assertion is made.  For
-$\kappa=0$, the standard entanglement-assisted stabilizer construction applied
-to $\Phi(C)$ gives an EAQECC whose parameters are computed from the Gram
-matrix of $\Omega=\varphi_{1}+\varphi_{2}+\varphi_{3}$, and the classical
-hull can lie strictly inside the $\Omega$-radical.  Two explicit $\F_{9}$ examples give the verified tuples
-$[[6,5,2;1]]_{9}$ and $[[6,4,1]]_{9}$.
-The Regime-A classification is the principal structural contribution; general
-Gram and quantum conversion methods are not claimed as new, and no priority,
-record, or optimality assertion is made.
+$T_{\lambda}$-invariant subspaces of $M=\F^{n}\times D^{n}$ over the mixed
+alphabet $\FA=\F\times D$, $D=\F[v]/\langle v^{2}\rangle$.  Writing
+$R=\FA$ and $S=\F[x]/\langle x^{n}-\lambda\rangle$, such codes are
+$S$-submodules of $M\cong S^{3}$ but need not be $R$-submodules, free, or
+separable.  The $\FA$-valued $\kappa$-Galois pairing expands into two
+coordinate forms and a coupling form, and naive field-style dual transport
+fails.  We describe the dual using the $R$-closure $RC$ and the hull by a
+right radical and coupling-inclusive Gram matrix.  In Regime A, where
+$x^{n}-\lambda$ is irreducible, three projection bits determine a coordinate
+dual and a two-value hull dichotomy; the $R$-closed profile forms and the
+criterion $RC=C$ are explicit.  Within this Regime-A setting, left- and
+right-slot duals and hulls coincide; no general slot-symmetry or double-dual
+assertion is made.  For $\kappa=0$, the standard entanglement-assisted
+stabilizer construction applied to $\Phi(C)\oplus\Phi(C)$, using the trace of
+the Euclidean symplectic form, gives entanglement-assisted quantum
+error-correcting codes whose parameters are determined by the Euclidean Gram
+matrix.  The classical form $\Omega$ is compared separately and is not the
+Pauli commutation form.  Two explicit $\F_{9}$ examples yield
+$[[6,4,2]]_{9}$ and $[[6,5,1;1]]_{9}$.  The Regime-A classification is the
+principal structural contribution; no priority, record, or optimality claim
+is made.
 \end{abstract}
 
 \begin{keyword}
@@ -258,11 +248,9 @@ decls = r"""\section*{Declarations}
 \noindent\textbf{Declaration of competing interest:} The authors declare no competing interests.
 
 \medskip
-\noindent\textbf{Data and code availability:} The verification code that regenerates every printed numerical value reported in this article is publicly available at\\
+\noindent\textbf{Data and code availability:} The deterministic verification code supporting the finite computations reported in this article is publicly available at\\
 \url{https://github.com/arunyadav0307-stack/Skew-Twist}\\
-at commit\\
-\texttt{9f79ae347625d74ebf5f1fdd62eb6a7082bab750}\\
-(files \texttt{verify\_all.py}, \texttt{phase51/} and \texttt{phase52/}).
+in the file \texttt{verify\_all.py} of the accompanying repository snapshot; the verification scripts and audit records are included in the repository.
 
 """
 
@@ -273,9 +261,8 @@ During the preparation of this work the author(s) used an AI assistant accessed 
 """
 
 out = preamble + "\n" + intro + "\n" + body.rstrip() + "\n\n" + concl + "\n" + decls + "\n" + ai_decl + "\n" + bib + "\n\\end{document}\n"
-# typesetting fix (recorded in PHASE_4_SUPERVISOR_REPORT.md): the Phase 3 core file
-# contains two literal Unicode em-dashes that pdftex rejects; replace with LaTeX ---
-assert out.count('\u2014') == 2, out.count('\u2014')
+# Typesetting fix: literal Unicode em-dashes are replaced by LaTeX ---.
+# The Phase 10 quantum rewrite may change the number of these characters.
 out = out.replace('\u2014', '---')
 open(root + '/main_research_paper.tex', 'w').write(out)
 print("main_research_paper.tex written:", len(out.splitlines()), "lines")

@@ -1,5 +1,9 @@
 # Phase 5 final report — explicit Regime-A `R`-closure strengthening
 
+> **Phase 10 erratum (2026-12-24):** the originally printed identity `P2 N=0`
+> was incorrect.  The correct identity is `P2 N=N P2=N`; the closure conclusion
+> is unchanged.  See `examples/phase10/PHASE10_AUDIT_REPORT.md`.
+
 - **Date:** 2026-12-24 (UTC)
 - **Branch:** `arena/fbca6d70-skew-twist`
 - **Starting commit:** `c64c8c2e2df456c8c84ee5ec6c0f8b59b4ac95b5`
@@ -74,11 +78,11 @@ Multiplication by `(1|0)`, `(0|1)`, and `(0|v)`, respectively, induces these
 three operators. They are `S`-linear. Direct computation gives
 
 ```
-P1^2=P1,  P2^2=P2,  N^2=0,  P2 N=0,  N P2=N,
+P1^2=P1,  P2^2=P2,  N^2=0,  P2 N=N P2=N,
 P1+P2=id,
 ```
 
-and all other mixed products among `P1,P2,N` are zero. Since
+and the remaining mixed products among `P1,P2,N` are zero. Since
 `(1|0),(0|1),(0|v)` is an `F`-basis of `R` and `C` is `F`-linear, decomposing
 an `R`-coefficient in this basis gives
 

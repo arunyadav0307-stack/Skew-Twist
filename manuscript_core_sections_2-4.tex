@@ -4,10 +4,11 @@
 % Quantum Codes from Non-Separable Quasi-Twisted Codes over the Mixed Alphabet
 % F_q x (F_q + v F_q)
 %
-% Phase 3 deliverable.  Sections 1 (Introduction) and 5+ (Conclusion) are NOT
-% written yet, per supervisor direction; this file contains the mathematically
-% and structurally ready core: Section 2 (algebraic setting and definitions),
-% Section 3 (duality and hull structure), Section 4 (EAQECC application).
+% Historical draft core for Sections 2--4.  build/assemble.py applies the
+% audited Phase 5/9 repairs to Sections 2--3 before generating the deliverable;
+% this draft file is not the standalone final manuscript.  Phase 10 corrected
+% the quantum conversion to use the standard Euclidean check-space construction;
+% the classical Omega comparison is retained separately.
 %
 % Every statement below is proved with a complete proof, or explicitly labeled
 % as a cited classical/standard fact.  No computational observation is presented
@@ -18,9 +19,10 @@
 % the reference note at the end of this file.
 %
 % Structural sources: MAIN_THEOREMS_DRAFT.md (Phase 2E theorem package);
-% PHASE_1A_DEFINITIONS_LOCK.md; CT3_PARAMETER_CONVENTION_LOCK.md;
-% CT3_QUANTUM_DIMENSION_DERIVATION.md; CT3_SINGLETON_CHECK.md.
-% Reproducibility: verify_all.py regenerates every printed numerical value.
+% PHASE_1A_DEFINITIONS_LOCK.md; CT3_PARAMETER_CONVENTION_LOCK.md.
+% Historical CT3 quantum derivations assuming an Omega-Pauli convention are
+% superseded for the quantum conversion by the Phase 10 Euclidean repair.
+% Reproducibility: verify_all.py regenerates the finite values in its checks.
 % ============================================================================
 \documentclass[preprint,12pt]{elsarticle}
 
@@ -73,8 +75,8 @@ adapted, new, and explicitly not claimed.
 
 \section{Algebraic setting and definitions}\label{sec:setting}
 
-Throughout, $\F=\F_{q}$ with $q=p^{m}$, $m\ge 2$, is the scalar field;
-$\kappa$ is an integer with $0\le \kappa<m$ and
+Throughout, $\F=\F_{q}$ with $q=p^{m}$, $m\ge 1$, is the scalar field;
+$\kappa$ is an integer with $0\le \kappa<m$ (so $\kappa=0$ when $m=1$) and
 $\sigma=\sigma_{\kappa}\colon x\mapsto x^{p^{\kappa}}$ is the corresponding
 Frobenius automorphism of $\F$ (so $\sigma=\mathrm{id}$ exactly when
 $\kappa=0$).  All code dimensions are dimensions over $\F$.
@@ -714,9 +716,9 @@ induces $P_{1}$, $P_{2}$, and $\mathcal N$. These three operators are
 $S$-linear, and
 \[
 P_{1}^{2}=P_{1},\qquad P_{2}^{2}=P_{2},\qquad \mathcal N^{2}=0,\qquad
-P_{2}\mathcal N=0,\qquad \mathcal N P_{2}=\mathcal N.
+P_{2}\mathcal N=\mathcal N P_{2}=\mathcal N.
 \]
-The other mixed products among $P_{1},P_{2},\mathcal N$ are zero by inspection,
+The remaining mixed products among $P_{1},P_{2},\mathcal N$ are zero by inspection,
 and $P_{1}+P_{2}=\mathrm{id}$. Since $(1\mid0),(0\mid1),(0\mid v)$ form an
 $\F$-basis of $R$, and $C$ is $\F$-linear, decomposing every coefficient in
 this basis gives
@@ -1001,35 +1003,44 @@ symmetry in Regimes B or C.
 
 \section{Entanglement-assisted quantum codes from mixed-alphabet $\lambda$-QT codes}\label{sec:eaqecc}
 
-Throughout this section $\kappa=0$, so $\sigma=\mathrm{id}$ (Euclidean); this
-is a scope restriction, and the case $\kappa\ne0$ is not claimed.  Put
-$\Omega=\varphi_{1}+\varphi_{2}+\varphi_{3}$, a form on $\F^{3n}$ defined in
-its own right; for a $\lambda$-QT code $C$ put $E=\Phi(C)\subseteq\F^{N}$ with
-$N=3n$, $k_{E}=\dim E=k$, $E^{\perp_{\Omega}}
-=\{y\in\F^{N}:\Omega(y,E)=0\}$, $h_{\Omega}=E\cap E^{\perp_{\Omega}}$, and let
-$\Gamma_{\Omega}=(\Omega(b_{a},b_{b}))$ be the $\Omega$-Gram matrix on an
-$\F$-basis $\{b_{a}\}$ of $E$; $c=\rank_{\F}\Gamma_{\Omega}$.  An
-entanglement-assisted quantum error-correcting code (EAQECC) is written
-$[[N,K,d_{Q};c]]_{q}$: $N$ physical qudits of dimension $q$, $K$ logical
-qudits, $d_{Q}$ the quantum distance, $c$ the number of consumed ebits
-(pre-shared maximally entangled $q$-ary pairs), following
-\cite{BDH,WildeBrun}.
+Throughout this section $\kappa=0$, so $\sigma=\mathrm{id}$; the case
+$\kappa\ne0$ is not claimed.  Put $E=\Phi(C)\subseteq\F^{N}$, where
+$N=3n$ and $k_{E}=\dim E=k$.  Let
+$\langle x,y\rangle=\sum_{j=1}^{N}x_{j}y_{j}$ be the ordinary Euclidean
+dot product on $\F^{N}$, and write
+\[
+E^{\perp}=\{y\in\F^{N}:\langle y,e\rangle=0\text{ for all }e\in E\},
+\qquad h=E\cap E^{\perp}.
+\]
+For an $\F$-basis $\{b_{a}\}$ of $E$, put
+$\Gamma_{E}=(\langle b_{a},b_{b}\rangle)$ and
+$c=\operatorname{rank}_{\F}\Gamma_{E}$.  An entanglement-assisted quantum
+error-correcting code (EAQECC) is written $[[N,K,d_{Q};c]]_{q}$: $N$
+physical qudits of dimension $q$, $K$ logical qudits, $d_{Q}$ the quantum
+distance, and $c$ consumed ebits (pre-shared maximally entangled $q$-ary
+pairs), following \cite{BDH2006,BDH2014,WildeBrun}.
 
-\begin{proposition}[the scalar form $\Omega$]\label{prop:Omega}
+The form $\Omega=\varphi_{1}+\varphi_{2}+\varphi_{3}$ is retained below as
+a classical comparison.  It is \emph{not} the form in the standard Pauli
+commutation relation used for the quantum construction.  In particular, an
+$\Omega$-dual is not substituted for the Euclidean dual in the distance
+formula.
+
+\begin{proposition}[the classical scalar form $\Omega$]\label{prop:Omega}
 $\Omega=\varphi_{1}+\varphi_{2}+\varphi_{3}$ is a nondegenerate symmetric
 $\F$-bilinear form on $\F^{3n}$.
 \end{proposition}
 
 \begin{proof}
 For $\sigma=\mathrm{id}$ each $\varphi_{i}$ is $\F$-bilinear and symmetric.
-For nondegeneracy let $\Omega(x,y)=\langle x^{1},y^{1}\rangle
-+\langle x^{2},y^{2}\rangle+\langle x^{2},y^{3}\rangle
-+\langle x^{3},y^{2}\rangle$ vanish for all $y$.  Taking
-$y^{2}=y^{3}=0$ gives $\langle x^{1},y^{1}\rangle=0$ for all $y^{1}$, so
-$x^{1}=0$ (nondegeneracy of the standard form on $\F^{n}$); then
-$y^{1}=y^{3}=0$ gives $\langle x^{3},y^{2}\rangle=0$ for all $y^{2}$, so
-$x^{3}=0$; then $y^{1}=y^{2}=0$ gives $\langle x^{2},y^{3}\rangle=0$ for all
-$y^{3}$, so $x^{2}=0$.
+For nondegeneracy suppose that
+$\Omega(x,y)=\langle x^{1},y^{1}\rangle+\langle x^{2},y^{2}\rangle
++\langle x^{2},y^{3}\rangle+\langle x^{3},y^{2}\rangle$ vanishes for all
+$y$.  Taking $y^{2}=y^{3}=0$ gives $\langle x^{1},y^{1}\rangle=0$ for all
+$y^{1}$, so $x^{1}=0$.  Then taking $y^{1}=y^{2}=0$ gives
+$\langle x^{2},y^{3}\rangle=0$ for all $y^{3}$, so $x^{2}=0$.  Finally,
+taking $y^{1}=y^{3}=0$ gives $\langle x^{3},y^{2}\rangle=0$ for all $y^{2}$
+(as $x^{2}=0$), so $x^{3}=0$.
 \end{proof}
 
 \begin{proposition}[the classical hull inside the $\Omega$-radical; strictness]\label{prop:strict}
@@ -1045,170 +1056,143 @@ dimension $1$.
 \end{proposition}
 
 \begin{proof}
-If $x\in h_{A}$ then $\varphi_{i}(x,c)=0$ for all $c\in C$ and each $i$
-(Theorem~\ref{thm:radical}), hence $\Omega(x,c)=0$ for all $c\in C$, i.e.\
-$x\in\operatorname{rad}_{\Omega}$.  For the strictness statement let
-$\F=\F_{9}$ (characteristic $3$), $n=1$, $g=(0\mid 1+v)$, so
-$\Phi(g)=(0,1,1)$.  Directly, $\varphi_{1}(g,g)=0$,
-$\varphi_{2}(g,g)=\langle1,1\rangle=1$,
-$\varphi_{3}(g,g)=\langle1,1\rangle+\langle1,1\rangle=2$; hence the stacked
-Gram matrix of Theorem~\ref{thm:dim} is $(0\mid1\mid2)$ of rank $1$, so
-$h_{A}=0$ by Theorem~\ref{thm:dim}(a).  But
+If $x\in h_{A}$ then $\varphi_{i}(c,x)=0$ for all $c\in C$ and each $i$
+(Theorem~\ref{thm:radical}).  Since $\Omega$ is symmetric, this gives
+$\Omega(x,c)=0$ for all $c\in C$, hence $x\in\operatorname{rad}_{\Omega}$.
+For the strictness statement let $\F=\F_{9}$ (characteristic $3$), $n=1$,
+and $g=(0\mid 1+v)$, so $\Phi(g)=(0,1,1)$.  Directly,
+$\varphi_{1}(g,g)=0$, $\varphi_{2}(g,g)=1$, and
+$\varphi_{3}(g,g)=2$; hence the stacked Gram matrix of
+Theorem~\ref{thm:dim} is $(0\mid1\mid2)$ of rank $1$, so $h_{A}=0$ by
+Theorem~\ref{thm:dim}(a).  But
 $\Omega(g,g)=0+1+2=3=0$ in characteristic $3$, so
-$g\in\operatorname{rad}_{\Omega}$ and $\operatorname{rad}_{\Omega}=C$ has
-dimension $1$.
+$g\in\operatorname{rad}_{\Omega}$ and $\operatorname{rad}_{\Omega}=C$.
 \end{proof}
 
-Proposition~\ref{prop:strict} is the reason why the entanglement parameter
-below is computed from $\Gamma_{\Omega}$ and the $\Omega$-radical, and never
-from the classical hull $h_{A}$.
+Proposition~\ref{prop:strict} is a classical comparison between two forms.
+It does not determine entanglement: the EAQECC construction below uses the
+standard Euclidean Gram matrix $\Gamma_{E}$, not $\Gamma_{\Omega}$.
 
 \begin{theorem}[entanglement-assisted quantum conversion]\label{thm:conversion}
-Let $C$ be a $\lambda$-QT code over $\F=\F_{q}$ ($\kappa=0$), with
-$E=\Phi(C)\subseteq\F^{N}$, $N=3n$, $k_{E}=\dim E$, $\Omega$ as in
-Proposition~\ref{prop:Omega}, $E^{\perp_{\Omega}}$, $h_{\Omega}$ and
-$c=\rank_{\F}\Gamma_{\Omega}$ as above.  Then the standard Euclidean
-entanglement-assisted stabilizer construction applied to $E$ (operator
-subspace $W=E\oplus E$ in $\F^{N}\oplus\F^{N}$) yields an EAQECC
-$[[N,K,d_{Q};c]]_{q}$ with
+Let $C$ be a $\lambda$-QT code over $\F=\F_{q}$ ($\kappa=0$), with $E$,
+$E^{\perp}$, $h$, $\Gamma_{E}$ and $c$ as above.  Then the standard
+symplectic entanglement-assisted stabilizer construction applied to the
+operator subspace $W=E\oplus E\subseteq\F^{N}\oplus\F^{N}$ yields an
+EAQECC $[[N,K,d_{Q};c]]_{q}$ with
 \begin{enumerate}
-\item[\textup{(a)}] $c=\rank_{\F}\Gamma_{\Omega}=k_{E}-\dim h_{\Omega}$
+\item[\textup{(a)}] $c=\operatorname{rank}_{\F}\Gamma_{E}=k_{E}-\dim h$
 ebits consumed, and
-$K=N-2k_{E}+c=N-k_{E}-\dim h_{\Omega}=N-\dim W+c$;
-\item[\textup{(b)}] $K+c\le N$;
-\item[\textup{(c)}] $d_{Q}=\min\{\wt(y):y\in E^{\perp_{\Omega}}\setminus E\}
-=\min\{\wt(y):y\in E^{\perp_{\Omega}}\setminus h_{\Omega}\}$, the minimum
-being over Hamming weight in $\F^{N}$ (if $E^{\perp_{\Omega}}=E$ there is
-no nontrivial logical operator and $d_{Q}$ is undefined);
-\item[\textup{(d)}] the code is an encoding isometry
-$(\mathbb{C}^{q})^{\otimes K}\otimes(\mathbb{C}^{q})^{\otimes c}\to
-(\mathbb{C}^{q})^{\otimes N}$ correcting all errors of weight $<d_{Q}/2$.
+$K=N-2k_{E}+c=N-k_{E}-\dim h=N-\dim W+c$;
+\item[\textup{(b)}] $0\le K$ and $K+c\le N$;
+\item[\textup{(c)}] if $K>0$, equivalently $E^{\perp}\nsubseteq E$, then
+\[
+d_{Q}=\min\{\operatorname{wt}(y):y\in E^{\perp}\setminus E\}
+=\min\{\operatorname{wt}(y):y\in E^{\perp}\setminus h\},
+\]
+where $\operatorname{wt}$ is Hamming weight in $\F^{N}$.  If $K=0$,
+equivalently $E^{\perp}\subseteq E$, there are no nontrivial logical
+operators and $d_{Q}$ is not defined;
+\item[\textup{(d)}] when $K>0$, the standard EAQECC encoding uses
+$N-K-c$ ancillas and $c$ pre-shared $q$-ary ebits to map $K$ logical qudits
+into $N$ channel qudits and corrects all errors of weight $<d_{Q}/2$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Every hypothesis of the standard construction is verified for this input.
+Let $D=E^{\perp}$ and let
+$\omega((x,z),(x',z'))=\langle x,z'\rangle-\langle x',z\rangle$ be the
+$\F_q$-valued standard symplectic form.  Write $q=p^{m}$ and
+$\operatorname{Tr}=\operatorname{Tr}_{\F_q/\F_p}$.  Use the generalized-Pauli
+convention $X(a)|x\rangle=|x+a\rangle$ and
+$Z(b)|x\rangle=\chi(\operatorname{Tr}(bx))|x\rangle$, with $\chi$ a nontrivial
+additive character of $\F_p$; commutation is governed by
+$\operatorname{Tr}\circ\omega$.  For $\F_q$-linear $W$, scalar multiples and
+nondegeneracy of the trace pairing show that the trace-symplectic dual of $W$
+is exactly $W^{\perp_{\omega}}$; this is the arbitrary-finite-field stabilizer convention of~\cite{GalindoHernandoMatsumotoRuano}.
+Directly,
+\[
+W^{\perp_{\omega}}=D\oplus D,\qquad
+\operatorname{Rad}_{\omega}(W)=W\cap W^{\perp_{\omega}}=h\oplus h.
+\]
+Thus $\dim_{\F_q}W=2k_{E}$,
+$\dim_{\F_q}\operatorname{Rad}_{\omega}(W)=2\dim h$, and
+$\operatorname{rank}_{\F_q}(\omega|_{W})=2k_{E}-2\dim h$.  In the basis
+$(b_{a},0),(0,b_{a})$, the commutator matrix is
+$\begin{smallmatrix}0&\Gamma_{E}\\-\Gamma_{E}^{\mathsf T}&0\end{smallmatrix}$,
+whose rank over $\F_q$ is $2\operatorname{rank}_{\F_q}\Gamma_{E}$.
+Rank--nullity for $x\mapsto\langle x,\cdot\rangle|_{E}$ gives
+$\dim h=k_{E}-\operatorname{rank}_{\F_q}\Gamma_{E}$.  The
+arbitrary-finite-field EA formula~\cite{GalindoHernandoMatsumotoRuano}
+therefore gives
+\[
+2c=\dim_{\F_q}W-\dim_{\F_q}(W\cap W^{\perp_{\omega}})
+=2k_{E}-2\dim h,
+\]
+so $c=\operatorname{rank}_{\F_q}\Gamma_{E}=k_{E}-\dim h$.  Here $c$ counts
+$q$-ary ebits (the expanded $\F_p$-trace rank is $2mc$).
 
-\emph{Commutator data.}  For generalized Pauli operators $X^{a},Z^{b}$
-($a,b\in\F^{N}$) and a nontrivial additive character $\chi$ of $\F_{q}$ one
-has $X^{a}Z^{b}=\chi(\Omega(a,b))Z^{b}X^{a}$ (nondegenerate symmetric
-bilinear form, Proposition~\ref{prop:Omega}).  In the basis
-$(b_{a},0),(0,b_{a})$ of $W=E\oplus E$ the symplectic form
-$\omega((x,z),(x',z'))=\Omega(x,z')-\Omega(x',z)$ has matrix
-$\bigl[\begin{smallmatrix}0&\Gamma_{\Omega}\\-\Gamma_{\Omega}^{\mathsf T}&0\end{smallmatrix}\bigr]$
-of rank $2c$ (twice the block rank).
+The standard EAQECC construction~\cite{BDH2006,BDH2014,WildeBrun,
+GalindoHernandoMatsumotoRuano} repairs $c$ hyperbolic pairs with $c$ $q$-ary
+ebits.  The extended $\F_q$-linear stabilizer on $N+c$ qudits has
+$\F_q$-dimension $\dim W$ (equivalently, $\F_p$-dimension $m\dim W$), so its
+fixed-space dimension is $q^{N+c-\dim W}$ and
+$K=N+c-\dim W=N-2k_{E}+c$, also when $\dim W>N$.
+The alternative expression $N-k_{E}-\dim h$ follows from
+$\dim h=k_{E}-c$.  Moreover $K+c=N-2(k_{E}-c)=N-2\dim h\le N$, and
+$K\ge0$ because $\dim h\le\dim D=N-k_{E}$.  In particular, the
+ancilla count in part (d) is $N-K-c=2\dim h$.
 
-\emph{Symplectic data.}  Directly, $W^{\perp_{\omega}}
-=E^{\perp_{\Omega}}\oplus E^{\perp_{\Omega}}$ and
-$\operatorname{Rad}_{\omega}(W)=W\cap W^{\perp_{\omega}}
-=h_{\Omega}\oplus h_{\Omega}$; hence $\dim W=2k_{E}$,
-$\dim\operatorname{Rad}_{\omega}(W)=2\dim h_{\Omega}$ and
-$\rank(\omega|_{W})=2k_{E}-2\dim h_{\Omega}=2c$.  Also
-$c=\rank_{\F}\Gamma_{\Omega}=k_{E}-\dim h_{\Omega}$ by rank--nullity for
-the $\F$-linear map $x\mapsto\Omega(x,\cdot)|_{E}$, whose kernel is
-$E\cap E^{\perp_{\Omega}}=h_{\Omega}$; $\Gamma_{\Omega}$ changes by
-congruence under a change of basis, so $c$ is basis-free.
-
-\emph{Dimension count (the one imported ingredient).}  The restriction
-$\omega|_{W}$ is alternating of rank $2c$, so by standard alternating-form
-theory (valid in every characteristic)
-$W=\operatorname{Rad}_{\omega}(W)\perp H$ with $\omega|_{H}$ nondegenerate
-of dimension $2c$ and hyperbolic basis $(u_{i},v_{i})$,
-$\omega(u_{i},v_{j})=\delta_{ij}$.  The commuting part
-$\operatorname{Rad}_{\omega}(W)=h_{\Omega}\oplus h_{\Omega}$ generates an
-abelian group of order $q^{2\dim h_{\Omega}}$ of stabilizer generators, and
-each hyperbolic pair is repaired by consuming one ebit, after which the
-repaired operators commute and contribute one independent stabilizer
-generator each.  This entanglement-repair step is the standard one of the
-EAQECC construction~\cite{BDH,WildeBrun,GalindoHernandoMatsumotoRuano};
-its hypotheses (alternating form of rank $2c$ with hyperbolic decomposition)
-are exactly those verified above.  On the joint system of $N$ code qudits
-plus $2c$ ebit qudits the extended stabilizer has
-$s_{\mathrm{ext}}=2c+2\dim h_{\Omega}+c=2\dim h_{\Omega}+3c$, and the joint
-$+1$ code space has dimension $q^{N+2c-s_{\mathrm{ext}}}$, the single ebit
-state contributing dimension $1$.  Hence
-$K=N+2c-s_{\mathrm{ext}}=N-2k_{E}+c$; substituting
-$\dim h_{\Omega}=k_{E}-c$ gives $K=N-k_{E}-\dim h_{\Omega}=N-\dim W+c$,
-which is the parameter count of~\cite{WildeBrun} with input parameter
-$k_{\mathrm{WB}}=N-\dim W$.
-
-\emph{Encoder bound.}  $K+c=N-2(k_{E}-c)=N-2\dim h_{\Omega}\le N$.
-
-\emph{Distance.}  The stabilizer group generated by $W$ has, on the code
-qudits, $X$-part $\{X^{e}:e\in E\}$ and $Z$-part $\{Z^{f}:f\in E\}$ (the
-repair changes the generators by ebit factors only).  A code-qudit Pauli
-$X^{y}Z^{b}\otimes\mathrm{id}$ commutes with the $Z$-part iff
-$\Omega(y,f)=0$ for all $f\in E$, i.e.\ iff $y\in E^{\perp_{\Omega}}$, and
-lies in the stabilizer iff $y,b\in E$ (up to phases).  If $y\in
-E^{\perp_{\Omega}}\setminus E$ then $X^{y}\otimes\mathrm{id}$ is a logical
-operator of weight $\wt(y)$.  Conversely a logical $X^{y}Z^{b}\otimes\mathrm{id}$
-has $y,b\in E^{\perp_{\Omega}}$ and $(y,b)\notin E\oplus E$, so
-$y\notin E$ or $b\notin E$; since
-$\wt(X^{y}Z^{b})=|\{i:(y_{i},b_{i})\ne(0,0)\}|\ge\wt(y)$ and likewise
-$\ge\wt(b)$, its weight is at least
-$\min\{\wt(y):y\in E^{\perp_{\Omega}}\setminus E\}$ in either case.
-Hence
-$d_{Q}=\min\{\wt(y):y\in E^{\perp_{\Omega}}\setminus E\}$, measured on the
-code qudits (the ebits are noiseless pre-shared states).  The elementary
-set identity $E^{\perp_{\Omega}}\setminus(E\cap E^{\perp_{\Omega}})
-=E^{\perp_{\Omega}}\setminus E$ gives the second form.  The encoder form (d)
-is the definition of the EAQECC in~\cite{WildeBrun}.
+For the distance, the code-qudit centralizer has exponent pairs in
+$D\oplus D$, while the trivial logical part is $h\oplus h$; ebit repair
+changes only the ebit factors.  A nontrivial logical pair $(y,b)$ thus lies
+in $(D\oplus D)\setminus(h\oplus h)$, so at least one of $y,b$ belongs to
+$D\setminus h$.  Its symplectic weight is at least $\operatorname{wt}(y)$ or
+$\operatorname{wt}(b)$, respectively.  A pure $X^{y}$ operator with $y$
+realizing the minimum attains that bound.  Since $D\cap E=h$, we have
+$D\setminus h=D\setminus E$, proving the displayed formula when this set is
+nonempty.  Since $h\subseteq D$ and $\dim D=N-k_{E}$, the formula
+$K=N-k_{E}-\dim h$ gives $K=\dim D-\dim h$.  Thus $K=0$ exactly when
+$h=D$, equivalently $D\subseteq E$; in that case there is no nontrivial
+logical operator.  Otherwise $D\setminus E$ is nonempty and $K>0$.  The
+ancilla and ebit counts in (d) are nonnegative by (b), and the stated
+error-correction assertion is the standard EAQECC definition.
 \end{proof}
 
 \begin{remark}[status of Theorem~\ref{thm:conversion}; Singleton bounds]\label{rem:standard}
-The conversion itself is standard~\cite{BDH,WildeBrun,GalindoHernandoMatsumotoRuano}
-and is \emph{not} claimed as a new construction theorem; what is proved here
-is that every one of its hypotheses holds for mixed-alphabet $\lambda$-QT
-input, and that its parameters are computed from the coupling-inclusive
-$\Omega$-Gram.  The rank--nullity and bookkeeping steps are routine.  For
-completeness we record the standard bounds used below: the encoder bound of
-Theorem~\ref{thm:conversion}(b); and the Brun--Devetak--Hsieh bound
-$K+2(d_{Q}-1)\le N+c$~\cite{BDH}, which is established in the regime
-$d_{Q}\le(N+2)/2$ (see the regime statements in~\cite{LA} and the
-e-print statements collected in~\cite{2105}, and the
-high-distance discussion and corrected form in~\cite{GHW}); below we use
+The conversion and its parameter bookkeeping are standard~\cite{BDH2006,
+BDH2014,WildeBrun,GalindoHernandoMatsumotoRuano} and are not claimed as a
+new construction theorem.  The general hull--entanglement relation is also
+discussed in~\cite{GuendaJitmanGulliver}; it does not make the classical
+$\Omega$-radical a substitute for the Euclidean radical of $E$.  For
+completeness, the Brun--Devetak--Hsieh bound
+$K+2(d_{Q}-1)\le N+c$~\cite{BDH2006,BDH2014} is established in the regime
+$d_{Q}\le(N+2)/2$ (see~\cite{LA,Sok2021,ChristensenEtAl}), and the
+high-distance discussion and corrected form are in~\cite{GHW}.  Below we use
 it only in that regime.
 \end{remark}
 
-\begin{example}[Candidate A: an MDS-EAQECC over $\F_{9}$]\label{ex:A}
-Let $\F=\F_{9}=\F_{3}[t]/\langle t^{2}+1\rangle$ (characteristic $3$, so
-$-1=2$), $n=2$, $\lambda=1$, $\kappa=0$, and
-$C=g\cdot S$ with $g=(1,1\mid 1,1\mid 1,1)$, so
-$E=\operatorname{span}\{(1,1,1,1,1,1)\}$, $k_{E}=1$, $N=6$.  Then
-$\varphi_{1}(g,g)=2$, $\varphi_{2}(g,g)=2$, $\varphi_{3}(g,g)=1$ and
-$\Omega(g,g)=2=-1\ne0$; hence $\Gamma_{\Omega}=(2)$ has rank $1$,
-$h_{\Omega}=0$, $h_{A}=0$, $c=1$, and $K=5$ by each of the three forms of
-Theorem~\ref{thm:conversion}(a):
-$K=N-2k_{E}+c=6-2+1=5$,
-$K=N-k_{E}-\dim h_{\Omega}=6-1-0=5$, and
-$K=N+2c-s_{\mathrm{ext}}=6+2-3=5$ with
-$s_{\mathrm{ext}}=2c+2\dim h_{\Omega}+c=3$.  The
-$\Omega$-dual $E^{\perp_{\Omega}}=\{y:\Omega(y,g)=0\}$ has dimension
-$N-k_{E}=5$ ($\Omega$ being nondegenerate by Proposition~\ref{prop:Omega},
-so $\dim E^{\perp_{\Omega}}=N-\dim E$ by standard linear algebra);
-for the coordinate vectors $e_{i}$ one computes
-$\Omega(e_{i},g)=(1,1,2,2,1,1)$ over the $u$-, $d^{0}$- and $d^{1}$-blocks,
-all nonzero, so $E^{\perp_{\Omega}}$ contains no vector of weight $1$, while
-$(2,0,0,0,0,1)$ realizes weight $2$; a complete enumeration of the
-$9^{5}=59\,049$ vectors of $E^{\perp_{\Omega}}$ confirms
-$d_{Q}=\min\wt(E^{\perp_{\Omega}}\setminus E)=2$.  The resulting parameters
-are $[[6,5,2;1]]_{9}$: maximally entangled ($K+c=N$), strictly
-entanglement-assisted ($K+2(d_{Q}-1)=7>6$ violates the unassisted quantum
-Singleton bound), and saturating the Brun--Devetak--Hsieh bound
-$K+2(d_{Q}-1)=N+c$ in the regime $d_{Q}=2\le(N+2)/2$ of
-Remark~\ref{rem:standard} — an MDS-EAQECC.
+\begin{example}[Candidate A: a quantum MDS code over $\F_{9}$]\label{ex:A}
+Let $\F=\F_{9}=\F_{3}[t]/\langle t^{2}+1\rangle$ (characteristic $3$), $n=2$,
+$\lambda=1$, $\kappa=0$, and $C=g\cdot S$ with
+$g=(1,1\mid 1,1\mid 1,1)$.  Then $E=\operatorname{span}\{(1,1,1,1,1,1)\}$,
+$k_{E}=1$, and $N=6$.  For the ordinary Euclidean dot product,
+$\langle g,g\rangle=6=0$.  Hence $\Gamma_{E}=(0)$, $c=0$, $h=E$, and
+$K=6-2=4$.  The Euclidean dual $D=E^{\perp}$ is
+$\{y:\sum_{j=1}^{6}y_{j}=0\}$ and has dimension $5$.  Every coordinate
+vector $e_{i}$ satisfies $\langle e_{i},g\rangle=1$, so $D$ contains no
+vector of weight $1$.  The vector $(2,0,0,0,0,1)$ lies in $D\setminus E$ and
+has weight $2$.  Consequently $d_{Q}=2$, and the construction yields
+$[[6,4,2]]_{9}$.  It is a quantum MDS code, since
+$K+2(d_{Q}-1)=4+2=6=N+c$ in the regime $d_{Q}=2\le(N+2)/2$.  It is not
+maximally entangled and is not strictly entanglement-assisted.
 \end{example}
 
 \begin{proof}[Verification for Example~\ref{ex:A}]
-The values $\varphi_{1}(g,g)=2$, $\varphi_{2}(g,g)=2$, $\varphi_{3}(g,g)=1$,
-$\Omega(g,g)=2$, the rank of $\Gamma_{\Omega}$, the three evaluations of
-$K$, the exclusion of weight $1$, the realizing vector and the enumeration
-of $E^{\perp_{\Omega}}$ are exact finite computations over $\F_{9}$; they are
-regenerated, together with the $T_{\lambda}$-invariance of $C$, by the
-accompanying script \texttt{verify\_all.py}, section B (checks B1--B7).  The
-statements about $K$, $c$ and $d_{Q}$ then follow from
-Theorem~\ref{thm:conversion}, and the Singleton statements from
-Remark~\ref{rem:standard}.
+The Euclidean Gram value, rank, hull dimension, $K$, dual dimension,
+weight-one exclusion, realizing vector, and exact dual enumeration are
+regenerated by \texttt{verify\_all.py}, section B (checks B1--B7).  The
+parameters and Singleton statements then follow from
+Theorem~\ref{thm:conversion} and Remark~\ref{rem:standard}.
 \end{proof}
 
 \begin{proposition}[the pure-$v$ family has quantum distance $1$]\label{prop:purev}
@@ -1218,46 +1202,51 @@ distance of $E=\Phi(C)$ can exceed $1$.
 \end{proposition}
 
 \begin{proof}
-Every $g\in E=\Phi(C)$ has the form $\Phi(0\mid v\beta)=(0,0,\beta)$, so
-$\Omega(e_{i},g)=0$ for every coordinate vector $e_{i}$ in the $u$-block and
-every $g\in E$; hence $e_{i}\in E^{\perp_{\Omega}}$.  Also $e_{i}\notin E$,
-since $E$ has zero $u$-block and $C\ne0$.  Thus
-$d_{Q}=\min\wt(E^{\perp_{\Omega}}\setminus E)\le\wt(e_{i})=1$, and
-$d_{Q}=1$ (the difference set contains no zero vector).  The classical
-distance statement is Example~\ref{ex:B} below.
+Here $k_{E}\le n$, so $K=N-2k_{E}+c\ge N-2n=n>0$ and the distance
+formula applies.  Every $g\in E=\Phi(C)$ has the form
+$\Phi(0\mid v\beta)=(0,0,\beta)$.  For every coordinate vector $e_{i}$ in
+the $u$-block, $\langle e_{i},g\rangle=0$, so $e_{i}\in E^{\perp}$.  Also
+$e_{i}\notin E$, since $E$ has zero $u$-block and $C\ne0$.  Thus
+$d_{Q}\le\operatorname{wt}(e_{i})=1$.  The difference set contains no zero
+vector, so $d_{Q}=1$.  The classical distance statement is Example~\ref{ex:B}
+below.
 \end{proof}
 
 \begin{example}[Candidate B: the distance trap]\label{ex:B}
 Over $\F_{9}$, $n=2$, $\lambda=3$ (Regime B), $\kappa=0$, let
-$C=v\,e_{1}S$ with $e_{1}=2+4x$.  Then $k_{E}=1$, $\Gamma_{\Omega}=(0)$,
-$c=0$, $K=4$ and $d_{Q}=1$ exactly, so the construction yields
-$[[6,4,1]]_{9}$, an EAQECC correcting no nontrivial error.  The classical
-Gray distance of $E$ is $2$; thus the quantum distance is not the classical
-distance, and no distance may be inferred through the profile map
-$\Phi$, which is not duality-preserving (Proposition~\ref{prop:naive}).
+$C=v\,e_{1}S$ with $e_{1}=2+4x$.  Then $k_{E}=1$ and the profile generator is
+$g=(0,0,0,0,2,4)$.  The ordinary Euclidean Gram value is
+$\langle g,g\rangle=7\ne0$, so $\Gamma_{E}=(7)$, $c=1$, $h=0$, and
+$K=6-2+1=5$.  Every coordinate vector in the first four profile blocks lies
+in $E^{\perp}$; in particular, a $u$-block coordinate vector lies in
+$E^{\perp}\setminus E$.  Hence $d_{Q}=1$ exactly, and the construction yields
+$[[6,5,1;1]]_{9}$.  The classical Gray distance of $E$ is $2$; thus the
+quantum distance is not the classical distance, and no distance may be inferred
+through the profile map $\Phi$, which is not duality-preserving
+(Proposition~\ref{prop:naive}).
 \end{example}
 
 \begin{proof}[Verification for Example~\ref{ex:B}]
-The Gram rank, $c=0$, $K=4$, the exact $d_{Q}=1$ and the classical Gray
-distance $2$ are regenerated in \texttt{verify\_all.py}, section C (checks
-C1--C3); $d_{Q}=1$ also follows from Proposition~\ref{prop:purev}.
+The Euclidean Gram rank, $c=1$, $K=5$, the exact $d_{Q}=1$, and the classical
+Gray distance $2$ are regenerated in \texttt{verify\_all.py}, section C
+(checks C1--C3); $d_{Q}=1$ also follows from Proposition~\ref{prop:purev}.
 \end{proof}
 
 \begin{remark}[reproducibility and computation versus proof]\label{rem:repro}
-Every numerical value printed in Sections~\ref{sec:setting}--\ref{sec:eaqecc}
-is regenerated by the single deterministic script \texttt{verify\_all.py}
-(standard library only), which also re-verifies the Gram ranks, hull
-dimensions, EAQECC parameters and exact quantum distances of
-Examples~\ref{ex:A}--\ref{ex:B}, the strictness values of
+The deterministic script \texttt{verify\_all.py} (standard library only)
+regenerates the finite values in its checks A--I, including the Euclidean
+Gram ranks, dual dimensions, exact quantum distances and parameter tuples of
+Examples~\ref{ex:A}--\ref{ex:B}, the classical $\Omega$-strictness values of
 Proposition~\ref{prop:strict}, the reduction computations of
-Remark~\ref{rem:reduction}, and spot-checks of
-Theorem~\ref{thm:regimeA} and Proposition~\ref{prop:criteria}(d) on fixed
-inputs.  The script's checks are exact finite computations; they certify
-printed numbers and verify properties of explicit objects, and they are
-clearly distinguished from the proofs given above: no universal statement in
-this paper rests on computation.  Larger censuses and sanity runs from the
-project's audit history are recorded in the repository and are cited nowhere
-as proof.
+Remark~\ref{rem:reduction}, fixed-input checks of Theorem~\ref{thm:regimeA}
+and Proposition~\ref{prop:criteria}(d), the Regime-C self-dual witness, and the explicit boundary, Pauli-weight, and
+trace-dual regression cases.  It does not
+regenerate theorem numbers or historical audit values merely by running;
+those are not computational claims.  The script's checks are exact finite
+computations: they certify printed numbers and verify properties of explicit
+objects, while universal statements rely on the proofs given above.  Larger
+censuses and sanity runs from the project's audit history are recorded in the
+repository and are cited nowhere as proof.
 \end{remark}
 
 \begin{thebibliography}{99}

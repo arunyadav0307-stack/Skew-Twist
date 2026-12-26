@@ -1,5 +1,9 @@
 # Phase 6 referee audit — Theorem 3.9(c)
 
+> **Phase 10 erratum (2026-12-24):** the originally printed `P2 N=0` step was
+> incorrect.  The corrected evaluation is `P2(N(z))=N(z)`; the theorem conclusion
+> is unchanged.  See `examples/phase10/PHASE10_AUDIT_REPORT.md`.
+
 - **Date:** 2026-12-24 (UTC)
 - **Branch:** `arena/fbca6d70-skew-twist`
 - **Pre-audit HEAD:** `0b3e63a7777f47f4d1d7f2ab3214cb77735fd600`
@@ -12,8 +16,9 @@
 
 The statement and proof are correct under the manuscript's exact Regime-A
 hypotheses. I found no counterexample, circular argument, hidden freeness or
-separability assumption, or unsupported implication. No manuscript correction
-is required. The finite computation below is supporting evidence only; the
+separability assumption, or unsupported implication. Apart from the Phase 10
+operator-identity erratum noted above, no manuscript correction is required.
+The finite computation below is supporting evidence only; the
 universal conclusion rests on the independent proof audit in item 3.
 
 ## 2. Exact theorem statement audited
@@ -133,7 +138,7 @@ The two “no” entries are not counterexamples. If `b=1` and `RC=C`, then
 
   ```
   P1^2=P1,  P2^2=P2,  N^2=0,
-  P2 N=0,  N P2=N,  P1+P2=id,
+  P2 N=N P2=N,  P1+P2=id,
   ```
 
   and the remaining mixed products among `P1,P2,N` are zero.
@@ -141,7 +146,7 @@ The two “no” entries are not counterexamples. If `b=1` and `RC=C`, then
   gives the identities. In particular, with composition read right-to-left,
 
   ```
-  P2(N(z))=P2(0,0,z2)=0,
+  P2(N(z))=P2(0,0,z2)=(0,0,z2)=N(z),
   N(P2(z))=N(0,z2,z3)=(0,0,z2)=N(z).
   ```
 

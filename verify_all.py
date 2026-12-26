@@ -1,38 +1,31 @@
 #!/usr/bin/env python3
-# verify_all.py — Phase 3 consolidated reproducibility script for the manuscript core
-# (Sections 2-4) of "kappa-Galois Hulls and Entanglement-Assisted Quantum Codes from
-# Non-Separable Quasi-Twisted Codes over the Mixed Alphabet F_q x (F_q + vF_q)".
+# verify_all.py — Phase 10 consolidated reproducibility script for Sections 2-4
+# of the mixed-alphabet lambda-QT manuscript.
 #
 # Purpose
 # -------
-# Regenerates every numerical value printed in the manuscript core, verifies the
-# Gram ranks / hull dimensions / EAQECC parameters / quantum distances of the two
-# worked examples, and runs the small reduction sanity checks established in the
-# project.  It is deterministic, uses only the Python standard library, and finishes
-# in seconds; a referee can run it as:
+# Deterministically regenerate the finite values in the documented checks:
+# classical pairing/hull computations, standard Euclidean EAQECC check-space
+# parameters and exact distances, and the Phase 10 regression cases.  The
+# script uses only the Python standard library:
 #
-#     python3 verify_all.py
+#     python3 -B verify_all.py
 #
 # IMPORTANT — computation versus proof
 # ------------------------------------
-# This script performs COMPUTATIONAL CHECKS (exact finite computations).  A
-# computational check can certify a printed number, or verify a property of one
-# explicit object (which proves the corresponding existential statement, as for a
-# counterexample), but it NEVER proves a universal statement.  Every universal
-# statement of the manuscript is proved there by a mathematical proof; the
-# corresponding proof locations are named next to each check below.  No random
-# search is performed and no large sweep is run: every enumeration here is exact
-# and is over a space of at most 9^5 = 59049 vectors (the Omega-dual of a length-6
-# code), which is needed for the exact quantum distance of the worked examples.
+# These are COMPUTATIONAL CHECKS (exact finite computations).  A check can
+# certify a printed number or verify an explicit object, but it NEVER proves a
+# universal statement.  Universal statements rely on the proofs in the
+# manuscript.  No random search is performed.  The exact dual enumerations are
+# over at most 9^5 = 59049 vectors (a Euclidean dual of a length-6 code).
 #
-# Provenance of the core routines
-# -------------------------------
-# The finite-field arithmetic (F3, F4, F9) and the linear-algebra helpers
-# (rref, rank, kernel, Model, Code, omega_dual, hull_A, gram_omega, canon,
-# rad_omega_rows, in_span, dQ_exact) are reused verbatim from the audited
-# Phase 2C script CT3_PHASE2C_REAUDIT.py (Phase 2C gate: PASS), which itself was
-# re-verified in Phase 2D by the independent implementation PHASE_2D_TARGETED_CHECK.py.
-# Nothing here is a rewrite of those routines.  Date 2026-12-22.  Branch arena/acd50401-skew-twist.
+# Provenance
+# ----------
+# The finite-field arithmetic and classical linear-algebra routines are retained
+# from the earlier audited Phase 2C implementation.  Phase 10 adds separate
+# Euclidean dual, Gram, hull, and distance routines; omega_dual/dQ_exact remain
+# only for classical Omega comparisons and the explicit old-rule regression.
+# This script is not a substitute for the mathematical proofs.
 #
 # Exit code 0 iff every check passes.
 
@@ -40,7 +33,7 @@ import itertools
 import sys
 
 # ----------------------------------------------------------------------------
-# Core routines (verbatim reuse from CT3_PHASE2C_REAUDIT.py, Phase 2C audited)
+# Classical finite-field and linear-algebra routines (see provenance header)
 # ----------------------------------------------------------------------------
 def f4mul(a, b):
     r = 0
@@ -243,10 +236,117 @@ def dQ_exact(M, C, exclude):
     return (best if best < 99 else None), dim_d
 
 def rad_omega_rows(M, C):
-    """Omega-radical = E cap E^{perp_Omega}, as ambient rows."""
+    """Classical Omega-radical = E cap E^{perp_Omega}, as ambient rows."""
     F, N = C.F, 3 * M.n
     ms = C.members()
     return canon(F, [x for x in ms if all(M.Omega(M.unvec(x), M.unvec(y)) == 0 for y in ms)], N)
+
+# ----------------------------------------------------------------------------
+# Phase 10 standard Euclidean quantum routines.  These are deliberately
+# separate from omega_dual/dQ_exact: the latter retain the classical Omega
+# formalism and are used only for classical comparisons and the regression
+# counterexample below.
+# ----------------------------------------------------------------------------
+def dot(F, x, y):
+    """Ordinary coordinate dot product (not the manuscript's Omega form)."""
+    out = 0
+    for a, b in zip(x, y):
+        out = F.add(out, F.mul(a, b))
+    return out
+
+def trace9(x):
+    """Tr_{F9/F3}(a+bt) = 2a in the a+3b numeral encoding."""
+    return (2 * (x % 3)) % 3
+
+def trace4(x):
+    """Tr_{F4/F2}(x) = x+x^2, represented by an integer in {0,1}."""
+    return x ^ f4mul(x, x)
+
+def raw_omega(F, x, z, xp, zp):
+    """The F_q-valued symplectic product <x,z'>-<x',z>."""
+    return F.sub(dot(F, x, zp), dot(F, xp, z))
+
+def trace_dual_matches_raw(F, tr, rows, N):
+    """Exhaustively compare trace and raw symplectic duals for small W.
+
+    rows is an F_q-basis of E and W=E⊕E.  Testing all scalar multiples of
+    each basis vector suffices by additivity; this is important for nonprime
+    q, where an individual additive character can have a nontrivial kernel.
+    """
+    zero = (0,) * N
+    W = [(tuple(row), zero) for row in rows] + [(zero, tuple(row)) for row in rows]
+    scaled_W = [(tuple(F.mul(a, x) for x in wx),
+                 tuple(F.mul(a, z) for z in wz))
+                for wx, wz in W for a in range(F.q)]
+    raw_dual = set()
+    trace_dual = set()
+    for v in itertools.product(range(F.q), repeat=2 * N):
+        x, z = v[:N], v[N:]
+        raw_ok = all(raw_omega(F, x, z, wx, wz) == 0 for wx, wz in W)
+        trace_ok = all(tr(raw_omega(F, x, z, wx, wz)) == 0
+                       for wx, wz in scaled_W)
+        if raw_ok:
+            raw_dual.add(v)
+        if trace_ok:
+            trace_dual.add(v)
+    return raw_dual == trace_dual, len(raw_dual), len(trace_dual)
+
+def euclidean_dual(F, rows, N):
+    """Euclidean dual basis, computed directly from the generator rows."""
+    return ke(F, [tuple(row) for row in rows], N)
+
+def gram_euclidean(F, rows):
+    return [[dot(F, x, y) for y in rows] for x in rows]
+
+def hull_euclidean(F, rows):
+    """Coefficient basis of E cap E^perp from the Euclidean Gram matrix."""
+    return ke(F, gram_euclidean(F, rows), len(rows))
+
+def standard_distance(F, rows, exclude, N):
+    """Exact min weight in E^perp \\ span(exclude), by full enumeration."""
+    db = euclidean_dual(F, rows, N)
+    dim_d = len(db)
+    if dim_d > 5:
+        return None, dim_d
+    ex_base = canon(F, exclude, N)
+    best = None
+    for coeff in itertools.product(range(F.q), repeat=dim_d):
+        if not any(coeff):
+            continue
+        v = [0] * N
+        for a, row in zip(coeff, db):
+            if a:
+                for j in range(N):
+                    v[j] = F.add(v[j], F.mul(a, row[j]))
+        tv = tuple(v)
+        if in_span(F, ex_base, tv, N):
+            continue
+        weight = sum(x != 0 for x in tv)
+        if weight and (best is None or weight < best):
+            best = weight
+    return best, dim_d
+
+def omega_image(F, M, x):
+    """B*x for Omega(x,y)=<B*x,y> in profile coordinates.
+
+    For n blocks, B has block rows (I,0,0), (0,I,I), (0,I,0).
+    This is used only to demonstrate why the old exponent-weight assertion
+    was invalid; it is not part of the repaired quantum construction.
+    """
+    n = M.n
+    return (x[:n]
+            + tuple(F.add(x[n + j], x[2 * n + j]) for j in range(n))
+            + x[n:2 * n])
+
+def pair3_sigma(F, x, y, n, sigma):
+    """Three scalar pairing components with an explicit right-slot sigma."""
+    p1 = p2 = p3 = 0
+    for k in range(n):
+        p1 = F.add(p1, F.mul(x[k], sigma(y[k])))
+        p2 = F.add(p2, F.mul(x[n + k], sigma(y[n + k])))
+        p3 = F.add(p3, F.add(F.mul(x[n + k], sigma(y[2 * n + k])),
+                             F.mul(x[2 * n + k], sigma(y[n + k]))))
+    return p1, p2, p3
 
 CHECKS = []
 def check(name, ok, detail=""):
@@ -254,8 +354,8 @@ def check(name, ok, detail=""):
     print("  [%s] %s%s" % ("PASS" if ok else "FAIL", name, ("  -- " + detail) if detail else ""))
 
 print("=" * 74)
-print("verify_all.py — consolidated reproducibility script (Phase 3)")
-print("Regenerates every numerical value printed in the manuscript core (Sections 2-4).")
+print("verify_all.py — consolidated reproducibility script (Phase 10)")
+print("Regenerates the finite values in its documented checks (Sections 2-4).")
 print("All checks are deterministic exact computations; see the header on checks vs proofs.")
 print("=" * 74)
 
@@ -270,9 +370,8 @@ check("F9: 2+2 = 1 (characteristic 3), 3^{-1} = 6", f9f.add(2, 2) == 1 and f9f.i
 
 # ----------------------------------------------------------------------------
 print()
-print("B. Manuscript Example 4.5 (Candidate A): F9, n = 2, lam = 1, kappa = 0,")
-print("   C = g*S with g = (1,1 | 1,1 | 1,1)   [COMPUTATIONAL CHECK of printed values;")
-print("   the conversion itself is proved in the manuscript, Theorem 4.3]")
+print("B. Manuscript Example 4.5 (Candidate A): standard Euclidean check space")
+print("   F9, n = 2, lam = 1, kappa = 0; C = g*S with g = (1,1 | 1,1 | 1,1)")
 # ----------------------------------------------------------------------------
 M = Model(f9f, 2, 1, 0)
 g = ((1, 1), (1, 1), (1, 1))
@@ -280,68 +379,69 @@ C = Code(M, [g])
 gv = M.vec(g)
 p = M.pair3(g, g)
 Om = M.Omega(g, g)
-print("   phi1(g,g) = %d, phi2(g,g) = %d, phi3(g,g) = %d, Omega(g,g) = %d  (-1 in F9: %d)"
-      % (p[0], p[1], p[2], Om, f9f.neg(1)))
-check("B1 printed values phi1=2, phi2=2, phi3=1, Omega=2=-1 (correction S6 values)",
+N, kE = 6, C.k
+GE = gram_euclidean(f9f, C.rows)
+cE = rank(f9f, GE, C.k)
+hE = hull_euclidean(f9f, C.rows)
+K1 = N - 2 * kE + cE
+K2 = N - kE - len(hE)
+print("   classical pair3=%s, Omega=%d; Euclidean Gram=%s" % (p, Om, GE))
+check("B1 classical comparison values phi1=2, phi2=2, phi3=1, Omega=2=-1",
       (p[0], p[1], p[2], Om) == (2, 2, 1, 2))
 check("B2 C is T_lambda-invariant (lambda-QT) and k_E = 1",
       canon(f9f, [M.vec(M.rho(M.unvec(r))) for r in C.rows], 6) == canon(f9f, C.rows, 6) and C.k == 1)
-G = gram_omega(M, C)
-c = rank(f9f, G, C.k)
-check("B3 Gamma_Omega = [[2]] has rank 1 -> c = 1; A-hull dim 0; rad_Omega dim 0",
-      G == [[2]] and c == 1 and len(hull_A(M, C)) == 0 and len(rad_omega_rows(M, C)) == 0)
-N, kE = 6, 1
-rad_dim = 0
-K1 = N - 2 * kE + c
-K2 = N - kE - rad_dim
-K3 = N + 2 * c - (2 * c + 2 * rad_dim + c)
-check("B4 K = 5 by all three printed routes (N-2kE+c, N-kE-dim h, N+2c-s_ext)",
-      K1 == K2 == K3 == 5)
-ei_vals = []
-for i in range(N):
-    e = tuple(1 if j == i else 0 for j in range(N))
-    ei_vals.append(M.Omega(M.unvec(e), M.unvec(gv)))
-check("B5 weight-1 exclusion: Omega(e_i, g) = (1,1,2,2,1,1), all nonzero",
-      ei_vals == [1, 1, 2, 2, 1, 1], "values %s" % (ei_vals,))
-dQ, dimd = dQ_exact(M, C, C.rows)
+check("B3 Euclidean Gamma_E=[[0]], c=0, h=E (dim 1); classical Omega Gram=[[2]] (comparison only)",
+      GE == [[0]] and cE == 0 and len(hE) == 1 and gram_omega(M, C) == [[2]])
+check("B4 K=4 by K=N-2k_E+c and K=N-k_E-dim h (the check-space dimension count)",
+      K1 == K2 == 4)
+ei_dot = [dot(f9f, tuple(1 if j == i else 0 for j in range(N)), gv) for i in range(N)]
+check("B5 Euclidean weight-1 exclusion: <e_i,g>=1 for every i", ei_dot == [1] * N,
+      "values %s" % (ei_dot,))
+dQ, dimd = standard_distance(f9f, C.rows, C.rows, N)
 realizer = (2, 0, 0, 0, 0, 1)
-realizer_ok = (M.Omega(M.unvec(realizer), M.unvec(gv)) == 0
-               and not in_span(f9f, C.rows, realizer, 6) and sum(1 for x in realizer if x) == 2)
-check("B6 exact d_Q = 2: full dual enumerated (dim 5, 59049 vectors); weight 2 realized by (2,0,0,0,0,1)",
+realizer_ok = (dot(f9f, realizer, gv) == 0
+               and not in_span(f9f, C.rows, realizer, N)
+               and sum(1 for x in realizer if x) == 2)
+check("B6 exact Euclidean d_Q=2: full dual enumerated (dim 5, 59049 vectors); weight 2 realized by (2,0,0,0,0,1)",
       dQ == 2 and dimd == 5 and realizer_ok)
-check("B7 parameters [[6,5,2;1]]_9: maximally entangled K+c = N = 6; BDH K+2(d_Q-1) = 7 = N+c saturated in the established regime d_Q <= (N+2)/2 (manuscript Remark 4.4); unassisted bound violated (7 > 6)",
-      K1 + c == N and K1 + 2 * (dQ - 1) == N + c and K1 + 2 * (dQ - 1) > N and dQ <= (N + 2) / 2)
+check("B7 parameters [[6,4,2]]_9: c=0, K=4, d_Q=2; quantum Singleton equality K+2(d_Q-1)=N+c in the stated regime; not maximally entangled",
+      (K1, cE, dQ) == (4, 0, 2) and K1 + cE <= N
+      and K1 + 2 * (dQ - 1) == N + cE and K1 + cE < N
+      and dQ <= (N + 2) / 2)
 
 # ----------------------------------------------------------------------------
 print()
 print("C. Manuscript Example 4.7 (Candidate B) and Proposition 4.6 (pure-v family)")
-print("   [COMPUTATIONAL CHECK of printed values; the family statement d_Q = 1 is proved")
-print("   in the manuscript, Proposition 4.6]")
+print("   Standard Euclidean quantum checks; classical Omega values are comparisons only")
 # ----------------------------------------------------------------------------
 M = Model(f9f, 2, 3, 0)     # x^2 - 3 splits over F9 (Regime B)
 gB = ((0, 0), (0, 0), (2, 4))   # C = v*e1*S, e1 = 2 + 4x
 CB = Code(M, [gB])
-GB = gram_omega(M, CB)
+GB = gram_euclidean(f9f, CB.rows)
 cB = rank(f9f, GB, CB.k)
-NB, kEB = 6, 1
+hB = hull_euclidean(f9f, CB.rows)
+NB, kEB = 6, CB.k
 KB = NB - 2 * kEB + cB
-dQB, dimdB = dQ_exact(M, CB, CB.rows)
-check("C1 Candidate B: k_E = 1, Gamma_Omega = [[0]], c = 0, K = 4, d_Q = 1 (exact) -> [[6,4,1]]_9",
-      CB.k == 1 and GB == [[0]] and cB == 0 and KB == 4 and dQB == 1)
-# classical Gray distance of E for B: d_Gray = 2, distinct from d_Q = 1 (the trap)
+dQB, dimdB = standard_distance(f9f, CB.rows, CB.rows, NB)
+# The printed code is v*e1*S, not merely an arbitrary F-span.  Invariance of
+# its one-dimensional F-span under the generating shift proves S-closure.
+gB_shift_in_span = in_span(f9f, CB.rows, M.vec(M.rho(gB)), NB)
+check("C1 Candidate B: S-closed line, Euclidean Gamma_E=[[7]], c=1, h=0, K=5, exact d_Q=1 -> [[6,5,1;1]]_9",
+      CB.k == 1 and gB_shift_in_span and GB == [[7]] and cB == 1 and len(hB) == 0
+      and KB == 5 and dQB == 1 and dimdB == 5)
+# The classical Gray distance and classical Omega Gram are separate comparisons.
 dGrayB = min(sum(1 for x in v if x) for v in CB.members() if any(v))
-check("C2 distance trap printed value: classical Gray distance of E is 2, quantum distance is 1",
-      dGrayB == 2 and dQB == 1)
-# pure-v family statement, three instances (proved in the manuscript; checked here on instances):
-#   (i) Candidate B itself; (ii) V itself over F9 n=2 lam=1; (iii) span{(0|v)} over F4 n=1.
+check("C2 distance trap: classical Gray distance of E is 2, Euclidean quantum distance is 1; classical Omega Gram=[[0]]",
+      dGrayB == 2 and dQB == 1 and gram_omega(M, CB) == [[0]])
+# Pure-v family instances: Candidate B itself, V over F9, and span{(0|v)} over F4.
 M2 = Model(f9f, 2, 1, 0)
-CV = Code(M2, [((0, 0), (0, 0), (1, 0)), ((0, 0), (0, 0), (0, 1))])   # V = {(0|v beta)}
-dQV, dimdV = dQ_exact(M2, CV, CV.rows)
+CV = Code(M2, [((0, 0), (0, 0), (1, 0)), ((0, 0), (0, 0), (0, 1))])
+dQV, dimdV = standard_distance(f9f, CV.rows, CV.rows, 6)
 M3 = Model(f4f, 1, 1, 0)
-Cv = Code(M3, [((0,), (0,), (1,))])   # span{(0|v)} over F4, n = 1
-dQv, dimdv = dQ_exact(M3, Cv, Cv.rows)
-check("C3 pure-v family: d_Q = 1 for C = V (F9, n=2, lam=1; exact) and for span{(0|v)} (F4, n=1; exact)",
-      dQV == 1 and dQv == 1)
+Cv = Code(M3, [((0,), (0,), (1,))])
+dQv, dimdv = standard_distance(f4f, Cv.rows, Cv.rows, 3)
+check("C3 pure-v family: Euclidean d_Q=1 for C=V (F9, n=2) and span{(0|v)} (F4, n=1)",
+      dQV == 1 and dQv == 1 and dimdV == 4 and dimdv == 2)
 
 # ----------------------------------------------------------------------------
 print()
@@ -357,13 +457,14 @@ Oms = M.Omega(gs, gs)
 dhA = len(hull_A(M, Cs))
 drad = len(rad_omega_rows(M, Cs))
 cs_true = rank(f9f, gram_omega(M, Cs), Cs.k)
-c_wrong = Cs.k - dhA
+GE_strict = gram_euclidean(f9f, Cs.rows)
+cE_strict = rank(f9f, GE_strict, Cs.k)
 print("   g = (0 | 1+v): pair3(g,g) = %s, Omega(g,g) = %d; dim h_A = %d, dim rad_Omega = %d"
       % (ps, Oms, dhA, drad))
-check("D1 printed values: pair3(g,g) = (0,1,2), Omega(g,g) = 0, h_A = 0, rad_Omega = C (dim 1)",
+check("D1 printed classical values: pair3(g,g) = (0,1,2), Omega(g,g) = 0, h_A = 0, rad_Omega = C (dim 1)",
       ps == (0, 1, 2) and Oms == 0 and dhA == 0 and drad == 1)
-check("D2 entanglement trap: true c = 0, wrong c from A-hull = 1 (parameters differ)",
-      cs_true == 0 and c_wrong == 1)
+check("D2 classical forms are not interchangeable: rank(Gamma_Omega)=0 but Euclidean rank(Gamma_E)=1",
+      cs_true == 0 and GE_strict == [[2]] and cE_strict == 1)
 # Corrected family count (precision correction S9, Phase 3): over F9, n = 1, among the 91
 # one-dimensional codes, exactly 9 satisfy h_A = 0 strictly inside rad_Omega = C, and their
 # nonzero generator vectors number 72.  The historical phrase "72 such codes exist" counted
@@ -717,7 +818,98 @@ check("G2 Ann(g) subset W and dim h = dim W - dim Ann(g) (%d = %d - %d); Ann(g) 
 
 # ----------------------------------------------------------------------------
 print()
-print("H. Summary")
+print("H. Phase 10 regression checks (counterexample, boundary, Regime-C witness)")
+# ----------------------------------------------------------------------------
+# The old proof identified the Pauli exponent with its untransformed weight.
+# This explicit F9 object shows why that identification was invalid.  It is a
+# regression test of the old argument, not a parameter check for Theorem 4.3.
+Mold = Model(f9f, 1, 1, 0)
+gOld = ((3,), (1,), (0,))       # profile (t,1,0), t=3 in the F9 encoding
+COld = Code(Mold, [gOld])
+gOldVec = Mold.vec(gOld)
+bOld = (0, 1, 2)               # (0,1,-1)
+oldDistance, oldDim = dQ_exact(Mold, COld, COld.rows)
+transformedOld = omega_image(f9f, Mold, bOld)
+omega_identity = all(
+    dot(f9f, omega_image(f9f, Mold, x), y)
+    == Mold.Omega(Mold.unvec(x), Mold.unvec(y))
+    for x, y in [(gOldVec, gOldVec), (bOld, gOldVec), (gOldVec, bOld)]
+)
+check("H1 old-rule regression: Omega(g,g)=0, old Omega-dual distance=2, but b=(0,1,-1) is in that dual\\E and B*b=(0,0,1) has weight 1",
+      Mold.Omega(Mold.unvec(gOldVec), Mold.unvec(gOldVec)) == 0
+      and oldDistance == 2 and oldDim == 2 and omega_identity
+      and Mold.Omega(Mold.unvec(bOld), Mold.unvec(gOldVec)) == 0
+      and not in_span(f9f, COld.rows, bOld, 3)
+      and transformedOld == (0, 0, 1)
+      and sum(x != 0 for x in transformedOld) == 1,
+      "old distance=%s, transformed=%s" % (oldDistance, transformedOld))
+
+# A proper-boundary example: N=3, dim E=2, dim E^perp=1, and E^perp is a
+# proper subspace of E.  Thus K=0 without E^perp=E.
+Mb = Model(f9f, 1, 1, 0)
+Cb = Code(Mb, [((1,), (0,), (0,)), ((0,), (1,), (3,))])
+Gb = gram_euclidean(f9f, Cb.rows)
+cb = rank(f9f, Gb, Cb.k)
+hb = hull_euclidean(f9f, Cb.rows)
+db = euclidean_dual(f9f, Cb.rows, 3)
+Kb = 3 - 2 * Cb.k + cb
+dQb, dimdb = standard_distance(f9f, Cb.rows, Cb.rows, 3)
+boundary_subset = all(in_span(f9f, Cb.rows, v, 3) for v in db)
+check("H2 K=0 boundary: N=3, k_E=2, c=1, dim h=1, dim E^perp=1, E^perp proper subset E, and no nontrivial logical operator",
+      Cb.k == 2 and Gb == [[1, 0], [0, 0]] and cb == 1 and len(hb) == 1
+      and Kb == 0 and len(db) == 1 and dimdb == 1 and dQb is None
+      and boundary_subset and len(canon(f9f, Cb.rows, 3)) == 2)
+
+# The full-space corner also has dual zero and K=0.
+full_rows = [tuple(1 if j == i else 0 for j in range(3)) for i in range(3)]
+full_dual = euclidean_dual(f9f, full_rows, 3)
+full_c = rank(f9f, gram_euclidean(f9f, full_rows), 3)
+full_K = 3 - 2 * 3 + full_c
+check("H3 full-space boundary: Euclidean dual is zero, c=3, and K=0",
+      full_dual == [] and full_c == 3 and full_K == 0)
+
+# Remark 3.13's Regime-C self-dual witness was omitted from the old script.
+# Check all pairing components, not only the diagonal, for both kappa values.
+witness = [(1, 1, 0, 0, 0, 0), (0, 0, 1, 1, 0, 0), (0, 0, 0, 0, 1, 1)]
+def sigma4(x):
+    return f4mul(x, x)
+def shift4(u):
+    return (u[1], u[0])
+witness_fixed = all(
+    tuple(x for block in (row[:2], row[2:4], row[4:]) for x in shift4(block)) == row
+    for row in witness
+)
+witness_ok = {}
+for kappa in (0, 1):
+    sigma = (lambda x: x) if kappa == 0 else sigma4
+    witness_ok[kappa] = all(
+        pair3_sigma(f4f, witness[i], witness[j], 2, sigma) == (0, 0, 0)
+        for i in range(3) for j in range(3)
+    )
+check("H4 Regime-C witness: rank=3=3n/2, shift fixes all generators, and all three pairing components vanish for kappa=0,1",
+      witness_fixed and rank(f4f, witness, 6) == 3
+      and witness_ok[0] and witness_ok[1])
+
+# Nonprime-field convention regression.  These are exhaustive small-space
+# checks of the trace-dual identity used in Theorem 4.3, not a proof of the
+# universal construction.  The F9 line (1,1) has nonzero Euclidean Gram value
+# 2, so it also exercises a non-isotropic check space.
+trace_f9_full = trace_dual_matches_raw(f9f, trace9, [(1,)], 1)
+trace_f9_line = trace_dual_matches_raw(f9f, trace9, [(1, 1)], 2)
+trace_f4_full = trace_dual_matches_raw(f4f, trace4, [(1,)], 1)
+check("H5 trace-symplectic dual equals the raw F_q-dual for exhaustive F9 full-line and non-isotropic-line check spaces",
+      trace_f9_full == (True, 1, 1) and trace_f9_line == (True, 81, 81),
+      "full=%s, line=%s" % (trace_f9_full, trace_f9_line))
+check("H6 trace conventions and F4 full-line dual: Tr(F9/F3)(t)=0, Tr(F9/F3)(1)=2, and the F4 full-line dual is trivial",
+      trace_f4_full == (True, 1, 1) and trace9(3) == 0 and trace9(1) == 2
+      and trace4(1) == 0 and trace4(2) == 1 and trace4(3) == 1,
+      "F4 full=%s" % (trace_f4_full,))
+
+# ----------------------------------------------------------------------------
+print()
+print("I. Summary")
+# ----------------------------------------------------------------------------
+
 # ----------------------------------------------------------------------------
 n_pass = sum(1 for _, ok in CHECKS if ok)
 for name, ok in CHECKS:
@@ -725,10 +917,11 @@ for name, ok in CHECKS:
         print("  FAILED:", name)
 print("  %d/%d checks PASS" % (n_pass, len(CHECKS)))
 print()
-print("  Scope statement: every item above is a deterministic exact computation.  Printed")
-print("  numerical values of the manuscript core are certified by B, C, D, E.  Universal")
-print("  statements (Theorems 3.3, 3.5, 3.9; Lemmas 3.1, 3.4; Propositions 3.2, 3.11, 3.12, 4.1, 4.2, 4.6) are")
-print("  PROVED in the manuscript; sections F and G only spot-check proved statements on fixed inputs and")
-print("  verify the properties of explicit counterexamples.  Nothing in this script is a")
-print("  proof of a universal statement.")
+print("  Scope statement: every item above is a deterministic exact computation.  B and C")
+print("  certify the Euclidean quantum parameters/distances; D retains classical Omega")
+print("  comparisons; H checks the old-rule regression, boundary cases, Regime-C witness,")
+print("  and exhaustive small-space trace-symplectic dual identities.")
+print("  Universal statements (including Theorem 4.3) are PROVED in the manuscript; F and G")
+print("  only spot-check proved statements on fixed inputs and verify explicit counterexamples.")
+print("  Nothing in this script is a proof of a universal statement.")
 sys.exit(0 if n_pass == len(CHECKS) else 1)
