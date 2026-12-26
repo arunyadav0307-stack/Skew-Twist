@@ -109,8 +109,6 @@ assert body.count(phase9_start) == 1
 phase9_i = body.index(phase9_start)
 phase9_j = body.index(phase9_end, phase9_i) + len(phase9_end)
 phase9_remark = r"""\begin{remark}[provenance and scope]\label{rem:provenance}
-The constacyclic and quasi-twisted module framework and the research direction
-are inherited from prior work on square-free affine algebras~\cite{YSGP}.
 Galois duality over fields is adapted from the multi-twisted code literature
 \cite{TakiEldinSole,TakiEldinTwoSided}.  Mixed-alphabet LCD and double-cyclic
 hull results provide comparisons~\cite{Bajalan,JoseSharma,GaoWuFu}; constacyclic
@@ -194,8 +192,10 @@ preamble = r"""\documentclass[preprint,12pt]{elsarticle}
 alphabet, with an application to entanglement-assisted quantum codes}
 
 \author[inst1]{Arun Kumar Yadav\corref{cor1}}
+\ead{arunyadav0307@gmail.com}
+\cortext[cor1]{Corresponding author: Arun Kumar Yadav}
 \author[inst2]{Vipin Gupta}
-\cortext[cor1]{Corresponding author: Arun Kumar Yadav (arunyadav0307@gmail.com); co-author email: Vipin Gupta (vipin@gurugramuniversity.com)}
+\ead{vipin@gurugramuniversity.com}
 
 \affiliation[inst1]{organization={School of Basic and Applied Sciences, K.R. Mangalam University},
             city={Gurugram},
@@ -261,6 +261,10 @@ During the preparation of this work the author(s) used an AI assistant accessed 
 """
 
 out = preamble + "\n" + intro + "\n" + body.rstrip() + "\n\n" + concl + "\n" + decls + "\n" + ai_decl + "\n" + bib + "\n\\end{document}\n"
+# Phase 12 submission guards: keep the confirmed author emails in future
+# generated versions.  Citation/reference consistency is checked below.
+assert r"\ead{arunyadav0307@gmail.com}" in out
+assert r"\ead{vipin@gurugramuniversity.com}" in out
 # Typesetting fix: literal Unicode em-dashes are replaced by LaTeX ---.
 # The Phase 10 quantum rewrite may change the number of these characters.
 out = out.replace('\u2014', '---')

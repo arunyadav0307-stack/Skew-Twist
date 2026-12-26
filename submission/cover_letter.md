@@ -1,6 +1,6 @@
-# Draft cover letter — author review required
+# Cover letter — author review required
 
-**Status:** READY FOR AUTHOR REVIEW; **not sent**.  The corresponding author must confirm every author, affiliation, declaration, and upload detail before using this letter.
+**Status: draft; not sent.**  The supplied author details are applied below.  The corresponding author must complete the remaining factual and coauthor confirmations before using this letter.
 
 **Date:** [corresponding author to insert]
 
@@ -14,7 +14,9 @@ Elsevier
 
 Dear Editors,
 
-We would like to consider the manuscript *Galois duality and hull structure for λ-quasi-twisted codes over a mixed alphabet, with an application to entanglement-assisted quantum codes* for publication as a research article in *Finite Fields and Their Applications*.  The current manuscript lists Arun Kumar Yadav and Vipin Gupta; the author names, order, affiliations, and corresponding-author details must be confirmed before submission.
+We would like to consider the manuscript *Galois duality and hull structure for λ-quasi-twisted codes over a mixed alphabet, with an application to entanglement-assisted quantum codes* for publication as a research article in *Finite Fields and Their Applications*.
+
+The authors are **Arun Kumar Yadav**, School of Basic and Applied Sciences, K.R. Mangalam University, Gurugram (`arunyadav0307@gmail.com`), and **Vipin Gupta**, Department of Mathematics, Gurugram University, Gurugram (`vipin@gurugramuniversity.com`).  The existing manuscript designates Arun Kumar Yadav as corresponding author; that designation and all contact details must be confirmed before sending.
 
 The paper studies λ-quasi-twisted codes as 𝔽-linear invariant subspaces over the non-reduced mixed alphabet 𝔄 = 𝔽 × 𝔽[v]/⟨v²⟩.  It describes duals and hulls using the R-closure of a code, a right radical, and coupling-inclusive Gram data.  The principal structural contribution is the Regime-A classification: when xⁿ − λ is irreducible, three projection bits determine a coordinate dual and a two-value hull dichotomy, with explicit R-closed profile forms and a closure criterion.  The paper also records only the scoped Regime-A equality of left- and right-slot duals and hulls.
 
@@ -26,14 +28,11 @@ Thank you for considering the manuscript.
 
 Yours sincerely,
 
-[Corresponding author — name, affiliation, postal address, and email to be confirmed]
+**Arun Kumar Yadav**
+[Corresponding author — confirm designation, affiliation, postal address, and email before sending]
 
 ---
 
-## Author confirmations required before sending
+## Before sending
 
-- Confirm the definitive author list, order, affiliations, full postal addresses, and corresponding-author contact details.
-- Confirm originality, absence of concurrent submission, approval by all authors and responsible authorities, and the submission declaration.
-- Confirm funding and competing-interest statements and complete the journal’s declarations tool.
-- Review the generative-AI declaration and the data/code availability statement.
-- Confirm CRediT contributions, acknowledgements, supplementary-material choices, and the open-access/subscription decision.
+The user confirmed YES to the final author-approval and declarations decision.  The corresponding author must still confirm item-specific factual declarations, coauthor consent/signatures, the declarations-tool document, the final data/code link, and submission metadata.  No coauthor consent, signature, funding source, conflict detail, ethics approval, or author-contribution statement is asserted by this draft.
