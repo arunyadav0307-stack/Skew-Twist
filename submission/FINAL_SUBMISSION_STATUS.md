@@ -8,13 +8,15 @@
 - PR #1: https://github.com/arunyadav0307-stack/Skew-Twist/pull/1 — open, mergeable, and not merged.
 - The PR inventory contained **207 unique files** at the start of Phase 13.  There were no deleted files; `README.md` was the only file modified relative to the base, with the remaining files added by the preserved project history.  The Phase 12 commit added the expected 13 manuscript/submission files.
 - All Phase 0–12 audit evidence, historical source papers, and historical submission records were preserved.  The current submission package is under `submission/`; older root-level checklists and archives are historical records, not the current upload set.
-- Phase 13 changes are limited to the stale current-status README, the submission review documents, and the new unresolved-author-confirmation register.  No unrelated files were reset or discarded.
+- A per-file content/integrity pass covered all **208 PR paths**: 202 UTF-8 text files, 32 Python sources compiled successfully, four JSON files parsed, two ZIPs passed CRC and unsafe-path checks, three PDFs had valid header/EOF structure, and one PNG had a valid signature.  A targeted credential-pattern scan found no hits.  Historical placeholders and sandbox paths remain only in preserved provenance records or the original `source_paper/` file; the current upload ZIP does not contain them.
+- The pass found one current build-portability defect: `build/assemble.py` hardcoded `/home/user/Skew-Twist`.  It now resolves paths relative to the script.  Running from another working directory and from a relocated copy both reproduce the original manuscript byte-for-byte; this is not a mathematical edit.
+- Phase 13 changes are limited to the stale current-status README, the canonical assembler's path handling, the submission review documents, and the new unresolved-author-confirmation register.  No unrelated files were reset or discarded.
 
 ## Final mathematical integrity verdict
 
 **PASS for the Phase 13 integrity review; no mathematical issue was found and no speculative repair was made.**
 
-- The generated manuscript is byte-identical to the reviewed Phase 12 source after rerunning `build/assemble.py`.
+- The generated manuscript is byte-identical to the reviewed Phase 12 source after rerunning `build/assemble.py` from the repository and from a relocated copy.
 - A fresh three-pass local rebuild produced 30 pages with extracted text identical to the separately tested PDF; the supplied tested PDF remains the package artifact.
 - Relative to the Phase 11 source, all theorem (4), lemma (6), proposition (8), corollary (1), definition (4), example (2), and proof (21) blocks are byte-identical.  No theorem statement, proof, definition, notation, or mathematical scope was rewritten in Phase 13.
 - The manuscript contains 48 unique labels, 28 unique bibliography entries, and 28 unique cited keys.  There are no missing citation keys, uncited bibliography entries, or undefined label references.
@@ -111,4 +113,4 @@ Finite computations certify explicit examples only.  They do not establish unive
 
 ## Git and PR record
 
-The review began at commit `790ed2d2d2a96d66d786822d19abc696e95d9e03`.  The Phase 13 commit hash, push result, remote verification, and updated PR #1 record are reported in the final response after the required commit/push operations.  PR #1 must remain unmerged unless separately authorized.  No journal submission is claimed.
+The review began at commit `790ed2d2d2a96d66d786822d19abc696e95d9e03`.  Phase 13 commit/push identifiers and remote verification are recorded in PR #1 and the final response.  PR #1 must remain unmerged unless separately authorized.  No journal submission is claimed.

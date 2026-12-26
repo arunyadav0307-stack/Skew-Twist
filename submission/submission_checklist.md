@@ -47,6 +47,8 @@
 | `phase52/verify52.py` | Exit **0**; known non-QT `NONE` diagnostic retained. |
 | Abstract/keywords/highlights | **PASS:** 215-word abstract, six keywords, five highlights within the limit. |
 | PDF content/rendering | **PASS:** both author emails and expected theorem statements are present; no `??`, removed reference/title, obsolete tuples, or internal phase markers.  Pages 1, 2, and 28–30 were rendered and inspected. |
+| Per-file PR content/integrity review | **PASS:** all 208 paths inspected for structure; 32 Python files compile, four JSON files parse, both ZIP CRCs and unsafe-path checks pass, all three PDF structures and the PNG signature pass, and the targeted credential-pattern scan found no hits.  Historical placeholders/local paths are preserved only in provenance/original source records. |
+| Assembler portability and reproduction | **PASS:** path handling is checkout-relative; another working directory and a relocated copy both reproduce byte-identical source with 48 unique labels and no citation issues. |
 | Assembler reproduction | **PASS:** byte-identical source on rerun. |
 | Fresh local rebuild comparison | **PASS:** three passes produced 30 pages with extracted text identical to the separately tested PDF. |
 | `git diff --check` | **PASS** before staging; staged check is repeated before commit. |

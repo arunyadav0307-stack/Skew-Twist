@@ -1,6 +1,8 @@
 import re, sys
+from pathlib import Path
 
-root = '/home/user/Skew-Twist'
+# Resolve inputs and output relative to this script, not the sandbox checkout path.
+root = str(Path(__file__).resolve().parent.parent)
 core = open(root + '/manuscript_core_sections_2-4.tex').read()
 
 # extract the core body: from the first \section{Algebraic setting...} up to (excluding) \begin{thebibliography}
