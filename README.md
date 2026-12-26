@@ -4,24 +4,25 @@
 
 This repository contains the complete research record, the manuscript (LaTeX source + compiled PDF), the bibliography, the build script, and all verification programs and audit documents for the project on κ-Galois hulls of λ-quasi-twisted (λ-QT) codes over the mixed alphabet 𝔄 = 𝔽 × D, D = 𝔽[v]/⟨v²⟩, with applications to entanglement-assisted quantum error-correcting codes (EAQECCs).
 
-## Current status (2026-12-24)
+## Current status (Phase 13 final review)
 
-- **Branch:** `arena/fbca6d70-skew-twist`; Phase 10 mathematical and reproducibility audit is recorded in `examples/phase10/PHASE10_AUDIT_REPORT.md`. Phase 11 submission documents are in `submission/`; the package is **READY FOR AUTHOR REVIEW**, not ready for submission or journal upload.
+- **Branch:** `arena/fbca6d70-skew-twist`; the Phase 13 repository/submission review is recorded in `submission/FINAL_SUBMISSION_STATUS.md`. The current package is in `submission/` with verdict **READY AFTER AUTHOR REVIEW**. No journal submission has been made.
+- **Phase 12 author/reference update:** the supplied author details are applied, and the unpublished `YSGP` bibliography entry and citation were removed without substitution. The current generated TeX has **1,673 lines**, **48 labels**, and **28 bibliography entries**.
 - **Phase 10 (audited mathematics):** the Euclidean EAQECC conversion uses the ordinary Euclidean Gram matrix and the trace-symplectic generalized-Pauli convention, with `c=rank(Γ_E)=k_E−dim h`, `K=N−2k_E+c`, and `N−K−c=2 dim h` ancillas. The verified examples are `[[6,4,2]]₉` and `[[6,5,1;1]]₉`; no record, optimality, novelty, general double-dual, or general slot-symmetry claim is made.
 - **Phase 5.2 (complete):** independent verification of the general hull-dimension theorem — classification **PROOF INDEPENDENTLY CONFIRMED**. See `PHASE_5_2_INDEPENDENT_PROOF_CONFIRMATION.md`.
 - **Main theorem (Theorem 3.5, `thm:dim`):** for every 𝔽-linear code C ⊆ M of 𝔽-dimension k, every κ, in Regimes A, B and C alike,
   dim_𝔽 h_κ(C) = k − rank_𝔽(Γ̃),  Γ̃ = (Γ₁ᵀ | Γ₂ᵀ | Γ₃ᵀ),
   with generator form Φ(h_κ(C)) = { Σₐ tₐ bₐ : t ∈ 𝔽^{1×k}, t^σ·Γ̃ = 0 } (right-slot hull). When σ² = id this reads k − rank_𝔽(Γ). Independently re-derived from the definitions and verified against the manuscript in Phase 5.2.
 - **Verification:** `python3 -B verify_all.py` reports **36/36 PASS**; the Phase 5/6/7 targeted checkers also pass. Finite checks are evidence, not proofs of universal statements.
-- **PDF:** `main_research_paper.pdf` — **30 pages**, compiled with the documented JS TeX harness; the Phase 11 generated TeX has **1,678 lines**, **48 labels**, and **29 bibliography entries**.  The abstract is **215 PDF-text words**.
-- **Historical submission documents:** the Phase 6–6.2 checklists and approval records are retained for provenance only; they are not current approval for the Phase 10 manuscript. Nothing has been submitted to a journal as part of this audit.
+- **PDF:** `main_research_paper.pdf` and the separately tested `submission/main_research_paper.pdf` are **30 pages**, compiled with the documented JS TeX harness. The abstract is **215 PDF-text words**. Clean compilation of the flat source ZIP with full standard TeX Live remains unverified because the sandbox lacks the required EC font metrics.
+- **Historical submission documents:** the Phase 6–6.2 checklists and approval records are retained for provenance only; they are not current approval for the current manuscript. Nothing has been submitted to a journal as part of this audit.
 
 ## Contents
 
 ### Manuscript and bibliography
-- `main_research_paper.tex` — the manuscript (1,678 lines, 48 labels, all references resolve). **Do not hand-edit**: it is regenerated wholesale by `build/assemble.py`.
-- `main_research_paper.pdf` — compiled paper (30 pp, 0 LaTeX errors).
-- `build/bib.tex` — the 29 `\bibitem` entries of the manuscript bibliography.
+- `main_research_paper.tex` — the manuscript (1,673 lines, 48 labels, all references resolve). **Do not hand-edit**: it is regenerated wholesale by `build/assemble.py`.
+- `main_research_paper.pdf` — compiled paper (30 pp, 0 LaTeX errors in the documented local harness).
+- `build/bib.tex` — the 28 `\bibitem` entries of the manuscript bibliography.
 - `VERIFIED_REFERENCES.bib` — verified reference database (BibTeX).
 - `build/intro.tex`, `build/conclusion.tex` — source fragments used by the build.
 
@@ -60,6 +61,9 @@ This repository contains the complete research record, the manuscript (LaTeX sou
 - `JOURNAL_REQUIREMENTS_CHECKLIST.md`, `COMPETING_INTERESTS_DECLARATION.md`, `CREDIT_AUTHOR_CONTRIBUTIONS.md` (placeholder roles for author input), `SUBMISSION_READINESS_REPORT.md`, `AUTHOR_CONFIRMATION_ITEMS.md`, `highlights.txt` (5 bullets, each ≤85 characters).
 
 ### Complete package
+- `submission/latex_source_flat.zip` — current flat editable LaTeX source archive (manuscript, Elsevier class, and bibliography style at one folder level).
+- `submission/main_research_paper.pdf` — separately tested 30-page PDF for upload; the clean ZIP compilation limitation is documented in `submission/FINAL_SUBMISSION_STATUS.md`.
+- `submission/author_confirmation_register.md` — only the author/declaration facts and decisions still requiring actual confirmation.
 - `Skew-Twist-final-package.zip` — historical archive retained for provenance; it has not been regenerated for the Phase 10 manuscript and is not a current submission package.
 
 ### Toolchain
