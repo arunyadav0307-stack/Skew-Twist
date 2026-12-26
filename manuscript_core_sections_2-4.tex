@@ -874,6 +874,66 @@ nonexistence outside Regime A is thus false.  Regime B is not assessed, and no
 classification of self-dual codes in Regime C is claimed.
 \end{remark}
 
+\begin{proposition}[Regime-A left/right slot symmetry]\label{prop:slot-symmetry}
+Assume the hypotheses of Theorem~\ref{thm:regimeA}, and define the left-slot
+dual by
+\[
+C^{\perp_{\kappa},L}:=\{y\in M:\ \langle y,c\rangle_{\kappa}=0
+\text{ for all }c\in C\}.
+\]
+With $a,b,c_{0}$ as in \eqref{eq:bits}, then
+\[
+C^{\perp_{\kappa},L}=C^{\perp_{\kappa}}
+=\{y\in M:\ y^{1}=0\text{ if }a,\ y^{2}=0\text{ if }b\vee c_{0},\
+y^{3}=0\text{ if }b\}.
+\]
+Consequently
+\[
+C\cap C^{\perp_{\kappa},L}=C\cap C^{\perp_{\kappa}}=h_{\kappa}(C),
+\]
+so the left- and right-slot hulls coincide.  Both duals are therefore
+coordinate subspaces determined by the same projection bits, and the
+hull dichotomy and invariance under $T_{\lambda}$ and $T_{\nu}$ in
+Theorem~\ref{thm:regimeA} hold for either slot convention.  No condition on
+$\sigma^{2}$, and no relation between $\nu$ and $\lambda$, is required.
+\end{proposition}
+
+\begin{proof}
+Identify $\Phi(C)$ with an $S$-subspace of $S^{3}$ by
+Proposition~\ref{prop:module}.  For $j=1,2,3$, put
+$C_{j}=\{c^{j}:c\in C\}$.  Each $C_{j}$ is an $S$-submodule of $S$; since
+$S$ is a field, $C_{j}=0$ or $C_{j}=S$, and $C_{j}\ne0$ exactly when the
+corresponding projection bit is $1$.
+
+By Lemma~\ref{lem:expansion}, $y\in C^{\perp_{\kappa},L}$ if and only if,
+for every $c\in C$,
+\begin{equation}\label{eq:left-slot-conditions}
+\langle y^{1},c^{1}\rangle_{\sigma}=0,\qquad
+\langle y^{2},c^{2}\rangle_{\sigma}=0,\qquad
+\langle y^{2},c^{3}\rangle_{\sigma}
++\langle y^{3},c^{2}\rangle_{\sigma}=0.
+\end{equation}
+The standard form is nondegenerate in its second argument: if
+$\langle u,w\rangle_{\sigma}=0$ for every $w\in S$, testing the standard
+basis vectors $w=e_{j}$ gives $u_{j}=0$ for every $j$.  Here $S$ is
+identified with $\F^{n}$ through its power basis.
+
+If $a=1$, then $C_{1}=S$, and the first equation in
+\eqref{eq:left-slot-conditions}, for all $c\in C$, gives $y^{1}=0$; if
+$a=0$, then $C_{1}=0$ and there is no condition on $y^{1}$.  If $b=1$, the
+second equation gives $y^{2}=0$, because $C_{2}=S$.  The third equation then
+reduces to $\langle y^{3},c^{2}\rangle_{\sigma}=0$ for all $c\in C$, and
+$C_{2}=S$ gives $y^{3}=0$.  If $b=0$, then $C_{2}=0$, the second equation
+is vacuous, and the third reduces to
+$\langle y^{2},c^{3}\rangle_{\sigma}=0$ for all $c\in C$.  This forces
+$y^{2}=0$ exactly when $c_{0}=1$, since then $C_{3}=S$; if $c_{0}=0$, it
+imposes no condition.  Thus the left-slot conditions are precisely $y^{1}=0$
+if $a$, $y^{2}=0$ if $b\vee c_{0}$, and $y^{3}=0$ if $b$.  This is the
+coordinate set displayed in Theorem~\ref{thm:regimeA}(a), proving equality
+of the two duals.  Intersecting with $C$ proves equality of the two hulls;
+the dichotomy and bi-invariance then follow from Theorem~\ref{thm:regimeA}(b).
+\end{proof}
+
 \section{Entanglement-assisted quantum codes from mixed-alphabet $\lambda$-QT codes}\label{sec:eaqecc}
 
 Throughout this section $\kappa=0$, so $\sigma=\mathrm{id}$ (Euclidean); this
