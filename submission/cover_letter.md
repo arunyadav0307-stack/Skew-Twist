@@ -1,8 +1,8 @@
-# Cover letter — author review required
+# Cover letter — Phase 14 author review required
 
-**Status: draft; not sent.**  The supplied author details are applied below.  The corresponding author must complete the remaining factual and coauthor confirmations before using this letter.
+**Status: draft; not sent.**  The supplied author details are applied below.  Every unresolved factual field is marked **AUTHOR INPUT REQUIRED**; the corresponding author must complete the remaining confirmations before using this letter.
 
-**Date:** [corresponding author to insert]
+**Date:** [AUTHOR INPUT REQUIRED: insertion date]
 
 To the Editors,
 
@@ -29,10 +29,10 @@ Thank you for considering the manuscript.
 Yours sincerely,
 
 **Arun Kumar Yadav**
-[Corresponding author — confirm designation, affiliation, postal address, and email before sending]
+[AUTHOR INPUT REQUIRED: confirm designation, affiliation, full postal address, and email before sending]
 
 ---
 
 ## Before sending
 
-The user confirmed YES to the final author-approval and declarations decision.  The corresponding author must still confirm item-specific factual declarations, coauthor consent/signatures, the declarations-tool document, the final data/code link, and submission metadata.  No coauthor consent, signature, funding source, conflict detail, ethics approval, or author-contribution statement is asserted by this draft.
+**AUTHOR INPUT REQUIRED:** The corresponding author must confirm the designation, date, full postal address, coauthor approval, item-specific declarations, declarations-tool Word document, final data/code link, and submission metadata before sending.  No coauthor consent, signature, funding source, conflict detail, ethics approval, or author-contribution statement is asserted by this draft.

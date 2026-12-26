@@ -4,17 +4,17 @@
 
 This repository contains the complete research record, the manuscript (LaTeX source + compiled PDF), the bibliography, the build script, and all verification programs and audit documents for the project on κ-Galois hulls of λ-quasi-twisted (λ-QT) codes over the mixed alphabet 𝔄 = 𝔽 × D, D = 𝔽[v]/⟨v²⟩, with applications to entanglement-assisted quantum error-correcting codes (EAQECCs).
 
-## Current status (Phase 13 final review)
+## Current status (Phase 14 final author/technical review)
 
-- **Branch:** `arena/fbca6d70-skew-twist`; the Phase 13 repository/submission review is recorded in `submission/FINAL_SUBMISSION_STATUS.md`. The current package is in `submission/` with verdict **READY AFTER AUTHOR REVIEW**. No journal submission has been made.
-- **Phase 12 author/reference update:** the supplied author details are applied, and the unpublished `YSGP` bibliography entry and citation were removed without substitution. The current generated TeX has **1,673 lines**, **48 labels**, and **28 bibliography entries**.
+- **Branch:** `arena/fbca6d70-skew-twist`; the Phase 14 author/technical review is recorded in `submission/FINAL_SUBMISSION_STATUS.md`. The current package is in `submission/` with verdict **READY AFTER AUTHOR REVIEW**. No journal submission has been made.
+- **Phase 14 author/declaration update:** the supplied author details are applied. The declaration draft and author register mark every unresolved fact **AUTHOR INPUT REQUIRED**; the official declarations-tool Word document remains pending. The standalone title page now has a tested one-page layout, while full postal addresses and corresponding-author confirmation remain open. The current generated TeX has **1,673 lines**, **48 labels**, and **28 bibliography entries**.
 - **Phase 10 (audited mathematics):** the Euclidean EAQECC conversion uses the ordinary Euclidean Gram matrix and the trace-symplectic generalized-Pauli convention, with `c=rank(Γ_E)=k_E−dim h`, `K=N−2k_E+c`, and `N−K−c=2 dim h` ancillas. The verified examples are `[[6,4,2]]₉` and `[[6,5,1;1]]₉`; no record, optimality, novelty, general double-dual, or general slot-symmetry claim is made.
 - **Phase 5.2 (complete):** independent verification of the general hull-dimension theorem — classification **PROOF INDEPENDENTLY CONFIRMED**. See `PHASE_5_2_INDEPENDENT_PROOF_CONFIRMATION.md`.
 - **Main theorem (Theorem 3.5, `thm:dim`):** for every 𝔽-linear code C ⊆ M of 𝔽-dimension k, every κ, in Regimes A, B and C alike,
   dim_𝔽 h_κ(C) = k − rank_𝔽(Γ̃),  Γ̃ = (Γ₁ᵀ | Γ₂ᵀ | Γ₃ᵀ),
   with generator form Φ(h_κ(C)) = { Σₐ tₐ bₐ : t ∈ 𝔽^{1×k}, t^σ·Γ̃ = 0 } (right-slot hull). When σ² = id this reads k − rank_𝔽(Γ). Independently re-derived from the definitions and verified against the manuscript in Phase 5.2.
 - **Verification:** `python3 -B verify_all.py` reports **36/36 PASS**; the Phase 5/6/7 targeted checkers also pass. Finite checks are evidence, not proofs of universal statements.
-- **PDF:** `main_research_paper.pdf` and the separately tested `submission/main_research_paper.pdf` are **30 pages**, compiled with the documented JS TeX harness. The abstract is **215 PDF-text words**. Clean compilation of the flat source ZIP with full standard TeX Live remains unverified because the sandbox lacks the required EC font metrics.
+- **PDF:** `main_research_paper.pdf` and the separately tested `submission/main_research_paper.pdf` are **30 pages**, compiled with the documented JS TeX harness. The abstract is **215 PDF-text words**. A clean extraction test of the flat source ZIP produced an invalid 13-page PDF with 64 error lines; full standard TeX Live compilation remains unverified because the sandbox lacks 15 EC font metrics and has no native TeX Live installation. The known-good 30-page PDF is preserved.
 - **Historical submission documents:** the Phase 6–6.2 checklists and approval records are retained for provenance only; they are not current approval for the current manuscript. Nothing has been submitted to a journal as part of this audit.
 
 ## Contents
@@ -63,7 +63,9 @@ This repository contains the complete research record, the manuscript (LaTeX sou
 ### Complete package
 - `submission/latex_source_flat.zip` — current flat editable LaTeX source archive (manuscript, Elsevier class, and bibliography style at one folder level).
 - `submission/main_research_paper.pdf` — separately tested 30-page PDF for upload; the clean ZIP compilation limitation is documented in `submission/FINAL_SUBMISSION_STATUS.md`.
-- `submission/author_confirmation_register.md` — only the author/declaration facts and decisions still requiring actual confirmation.
+- `submission/author_confirmation_register.md` — every unresolved author/declaration fact or decision marked **AUTHOR INPUT REQUIRED**.
+- `submission/declarations.md` — formal declaration draft; the official declarations-tool Word document remains an author action.
+- `submission/title_page.tex` — revised standalone one-page title-page source; full postal addresses and corresponding-author confirmation remain open.
 - `Skew-Twist-final-package.zip` — historical archive retained for provenance; it has not been regenerated for the Phase 10 manuscript and is not a current submission package.
 
 ### Toolchain

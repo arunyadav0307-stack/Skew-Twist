@@ -1,6 +1,6 @@
-# Abstract and keywords — Phase 12
+# Abstract and keywords — Phase 14
 
-Source: `main_research_paper.tex` (Phase 12 submission version).  The abstract below is extracted from the generated manuscript; the compiled PDF text contains **215 whitespace-delimited words**, below the journal’s 250-word limit.
+Source: `main_research_paper.tex` (current submission version).  The abstract below is extracted from the generated manuscript; the compiled PDF text contains **215 whitespace-delimited words**, below the journal’s 250-word limit.
 
 ## Abstract
 
