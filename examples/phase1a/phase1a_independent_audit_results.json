@@ -1,0 +1,6591 @@
+{
+  "audit_phase": "Phase 1A \u2014 Hostile Mathematical Audit of Phase 1",
+  "python_version": "3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]",
+  "timestamp_utc_start": "2026-12-25T08:49:36Z",
+  "baseline_hashes": {
+    "main_research_paper.tex": {
+      "size": 81211,
+      "sha256": "547e8a456939b351476b207f1868274480d1eeb365f217a5cb6fddf99c4fb4fe"
+    },
+    "verify_all.py": {
+      "size": 34723,
+      "sha256": "78d21b53b3897823a10b743662a1f89770c3103be1c4b84ec17f1cb64994863e"
+    },
+    "examples/phase1/PHASE1_FINAL_REPORT.md": {
+      "size": 45307,
+      "sha256": "90a77aaf8c1a68db18ea3f781f8a361be318e17355ada2da2c2887c1ba37e80d"
+    },
+    "examples/phase1/PHASE1_EXAMPLES_REGISTER.md": {
+      "size": 144329,
+      "sha256": "2e361cd38856fc58cf1e1515084bce4f7eaf78f73bf0bec765ef1cdd3235dfbf"
+    },
+    "examples/phase1/phase1_examples_data.json": {
+      "size": 234279,
+      "sha256": "47fc0833848a31eb2c021be19a5eb45cdd1a3546d5a9e8e0aba770093e6cb505"
+    },
+    "examples/phase1/engine_a.py": {
+      "size": 71502,
+      "sha256": "604d758a6a58c0b54de661b6cfe15f857e1f2e3fe850209470bed324f4f3e3cf"
+    },
+    "examples/phase1/engine_b.py": {
+      "size": 44206,
+      "sha256": "67f6281512d9bcfb72d0a8428314986cddb10738110b0174f0555563f6d525f8"
+    },
+    "examples/phase1/explore_and_build_examples.py": {
+      "size": 24636,
+      "sha256": "8b8f17091355ccab62735782eaef1b7faec0e5f77adc47a9e4a2872af5242823"
+    },
+    "examples/phase1/verify_phase1_suite.py": {
+      "size": 41377,
+      "sha256": "5acd7967883c31b521d3bab9636298b9b09d6c7def1c5d6909664e63d25efc59"
+    },
+    "examples/phase1/generate_phase1_reports.py": {
+      "size": 74305,
+      "sha256": "4416002761b4e53e2135cec301f05da6af1d8e688a55559ea0dda5dc7b86ccb5"
+    }
+  },
+  "standard_fields": {
+    "F4": {
+      "label": "F4_std: t^2+t+1",
+      "p": 2,
+      "m": 2,
+      "q": 4,
+      "irred_poly": [
+        1,
+        1,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 64,
+      "frob_orders_verified": [
+        1,
+        2
+      ]
+    },
+    "F8": {
+      "label": "F8_std: t^3+t+1",
+      "p": 2,
+      "m": 3,
+      "q": 8,
+      "irred_poly": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 512,
+      "frob_orders_verified": [
+        1,
+        3,
+        3
+      ]
+    },
+    "F9": {
+      "label": "F9_std: t^2+1",
+      "p": 3,
+      "m": 2,
+      "q": 9,
+      "irred_poly": [
+        1,
+        0,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 729,
+      "frob_orders_verified": [
+        1,
+        2
+      ]
+    },
+    "F16": {
+      "label": "F16_std: t^4+t+1",
+      "p": 2,
+      "m": 4,
+      "q": 16,
+      "irred_poly": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 4096,
+      "frob_orders_verified": [
+        1,
+        4,
+        2,
+        4
+      ]
+    },
+    "F25": {
+      "label": "F25_std: t^2+t+2",
+      "p": 5,
+      "m": 2,
+      "q": 25,
+      "irred_poly": [
+        2,
+        1,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 600,
+      "frob_orders_verified": [
+        1,
+        2
+      ]
+    },
+    "F27": {
+      "label": "F27_std: t^3-t+1",
+      "p": 3,
+      "m": 3,
+      "q": 27,
+      "irred_poly": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 600,
+      "frob_orders_verified": [
+        1,
+        3,
+        3
+      ]
+    }
+  },
+  "alternate_fields": {
+    "F4": {
+      "label": "F4_alt: t^2+t+1 (Galois perm alpha->alpha^2)",
+      "p": 2,
+      "m": 2,
+      "q": 4,
+      "irred_poly": [
+        1,
+        1,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 64,
+      "frob_orders_verified": [
+        1,
+        2
+      ]
+    },
+    "F8": {
+      "label": "F8_alt: t^3+t^2+1",
+      "p": 2,
+      "m": 3,
+      "q": 8,
+      "irred_poly": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 512,
+      "frob_orders_verified": [
+        1,
+        3,
+        3
+      ]
+    },
+    "F9": {
+      "label": "F9_alt: t^2+1 (Galois perm alpha->alpha^3)",
+      "p": 3,
+      "m": 2,
+      "q": 9,
+      "irred_poly": [
+        1,
+        0,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 729,
+      "frob_orders_verified": [
+        1,
+        2
+      ]
+    },
+    "F16": {
+      "label": "F16_alt: t^4+t^3+1",
+      "p": 2,
+      "m": 4,
+      "q": 16,
+      "irred_poly": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 4096,
+      "frob_orders_verified": [
+        1,
+        4,
+        2,
+        4
+      ]
+    },
+    "F25": {
+      "label": "F25_alt: t^2-2 (t^2+3)",
+      "p": 5,
+      "m": 2,
+      "q": 25,
+      "irred_poly": [
+        3,
+        0,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 600,
+      "frob_orders_verified": [
+        1,
+        2
+      ]
+    },
+    "F27": {
+      "label": "F27_alt: t^3+2t+2",
+      "p": 3,
+      "m": 3,
+      "q": 27,
+      "irred_poly": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "irreducible_verified": true,
+      "add_group_exhaustive": true,
+      "mul_group_exhaustive": true,
+      "dist_checked": 600,
+      "frob_orders_verified": [
+        1,
+        3,
+        3
+      ]
+    }
+  },
+  "field_isomorphisms_verified": {
+    "F4": true,
+    "F8": true,
+    "F9": true,
+    "F16": true,
+    "F25": true,
+    "F27": true
+  },
+  "ex01_ex15_certificates": {
+    "EX-01": {
+      "id": "EX-01",
+      "field_key": "F8",
+      "field_label": "F8_std: t^3+t+1",
+      "q": 8,
+      "p": 2,
+      "m": 3,
+      "n": 2,
+      "N_profile": 6,
+      "lambda": 3,
+      "kappa": 1,
+      "sigma_order": 3,
+      "sigma_is_id": false,
+      "sigma2_is_id": false,
+      "nu": 4,
+      "lambda_eq_nu": false,
+      "regime_audit": {
+        "claimed_regime": "C",
+        "claimed_proof": "x^2 - (3 (\u03b1 + 1)) factors into linear factor(s) (roots ['7 (\u03b1^2 + \u03b1 + 1)']) times nonconstant remainder of degree 1: [\u03b1^2 + \u03b1 + 1 + (1)*x^1] -> Regime C (splits partially).",
+        "true_regime_def27": "C",
+        "true_factorization": "(x - 7)^2 (repeated root!)",
+        "p_divides_n": true,
+        "is_squarefree": false,
+        "roots_in_Fq": [
+          7
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            0,
+            0,
+            1,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "k": 3,
+        "num_codewords": 512,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": false,
+        "dim_right_hull": 1,
+        "right_hull_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            5
+          ]
+        ],
+        "dim_left_L": 1,
+        "left_L_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            3
+          ]
+        ],
+        "right_hull_equals_left_L": false,
+        "dim_dual_direct_A": 3,
+        "dual_direct_A_basis": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            5
+          ]
+        ],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": false,
+          "hull_T_lambda_invariant_basis": false,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_2": [
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 0,
+        "rank_Gamma_2": 1,
+        "rank_Gamma_3": 2,
+        "rank_Gamma": 2,
+        "rank_Gamma_tilde": 2,
+        "dim_h_formula": 1,
+        "hull_thm35b_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            5
+          ]
+        ],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 1,
+          "omit_phi3_dim_h": 2,
+          "omit_phi2_dim_h": 1,
+          "omit_phi1_dim_h": 1,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 3,
+        "dim_C_dual": 3,
+        "false_lemma34_3n_minus_k": 3,
+        "lemma34_holds_here": true,
+        "rank_U": 0,
+        "rank_D0": 1,
+        "rank_MC": 3,
+        "pred_dim_dual_3n_minus_rank_MC": 3,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": -3,
+        "sharp_upper_bound_3n_minus_k": 3,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 1,
+        "d_A_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "1": 14,
+          "2": 497
+        },
+        "d_Gray": 1,
+        "d_Gray_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "1": 14,
+          "2": 56,
+          "3": 98,
+          "4": 343
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "eligible_kappa0": false
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 3 (\u03b1 + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-02": {
+      "id": "EX-02",
+      "field_key": "F8",
+      "field_label": "F8_std: t^3+t+1",
+      "q": 8,
+      "p": 2,
+      "m": 3,
+      "n": 2,
+      "N_profile": 6,
+      "lambda": 3,
+      "kappa": 1,
+      "sigma_order": 3,
+      "sigma_is_id": false,
+      "sigma2_is_id": false,
+      "nu": 4,
+      "lambda_eq_nu": false,
+      "regime_audit": {
+        "claimed_regime": "C",
+        "claimed_proof": "x^2 - (3 (\u03b1 + 1)) factors into linear factor(s) (roots ['7 (\u03b1^2 + \u03b1 + 1)']) times nonconstant remainder of degree 1: [\u03b1^2 + \u03b1 + 1 + (1)*x^1] -> Regime C (splits partially).",
+        "true_regime_def27": "C",
+        "true_factorization": "(x - 7)^2 (repeated root!)",
+        "p_divides_n": true,
+        "is_squarefree": false,
+        "roots_in_Fq": [
+          7
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            4
+          ]
+        ],
+        "k": 3,
+        "num_codewords": 512,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": false,
+        "dim_right_hull": 1,
+        "right_hull_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            4
+          ]
+        ],
+        "dim_left_L": 1,
+        "left_L_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            4
+          ]
+        ],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 2,
+        "dual_direct_A_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": false
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_2": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 2,
+        "rank_Gamma_2": 0,
+        "rank_Gamma_3": 0,
+        "rank_Gamma": 2,
+        "rank_Gamma_tilde": 2,
+        "dim_h_formula": 1,
+        "hull_thm35b_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            4
+          ]
+        ],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 1,
+          "omit_phi3_dim_h": 1,
+          "omit_phi2_dim_h": 1,
+          "omit_phi1_dim_h": 3,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 3,
+        "dim_C_dual": 2,
+        "false_lemma34_3n_minus_k": 3,
+        "lemma34_holds_here": false,
+        "rank_U": 2,
+        "rank_D0": 0,
+        "rank_MC": 4,
+        "pred_dim_dual_3n_minus_rank_MC": 2,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": -3,
+        "sharp_upper_bound_3n_minus_k": 3,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 2,
+        "d_A_witness": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "2": 42,
+          "3": 168,
+          "4": 301
+        },
+        "d_Gray": 2,
+        "d_Gray_witness": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "2": 42,
+          "3": 168,
+          "4": 301
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "eligible_kappa0": false
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 3 (\u03b1 + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-03": {
+      "id": "EX-03",
+      "field_key": "F4",
+      "field_label": "F4_std: t^2+t+1",
+      "q": 4,
+      "p": 2,
+      "m": 2,
+      "n": 2,
+      "N_profile": 6,
+      "lambda": 2,
+      "kappa": 1,
+      "sigma_order": 2,
+      "sigma_is_id": false,
+      "sigma2_is_id": true,
+      "nu": 2,
+      "lambda_eq_nu": true,
+      "regime_audit": {
+        "claimed_regime": "C",
+        "claimed_proof": "x^2 - (2 (\u03b1)) factors into linear factor(s) (roots ['3 (\u03b1 + 1)']) times nonconstant remainder of degree 1: [\u03b1 + 1 + (1)*x^1] -> Regime C (splits partially).",
+        "true_regime_def27": "C",
+        "true_factorization": "(x - 3)^2 (repeated root!)",
+        "p_divides_n": true,
+        "is_squarefree": false,
+        "roots_in_Fq": [
+          3
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "k": 4,
+        "num_codewords": 256,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": true,
+        "dim_right_hull": 2,
+        "right_hull_basis": [
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "dim_left_L": 2,
+        "left_L_basis": [
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 2,
+        "dual_direct_A_basis": [
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "dual_exhaustive_bf_checked": true,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_2": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 2,
+        "rank_Gamma_2": 0,
+        "rank_Gamma_3": 0,
+        "rank_Gamma": 2,
+        "rank_Gamma_tilde": 2,
+        "dim_h_formula": 2,
+        "hull_thm35b_basis": [
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ]
+        ],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 2,
+          "omit_phi3_dim_h": 2,
+          "omit_phi2_dim_h": 2,
+          "omit_phi1_dim_h": 4,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 4,
+        "dim_C_dual": 2,
+        "false_lemma34_3n_minus_k": 2,
+        "lemma34_holds_here": true,
+        "rank_U": 2,
+        "rank_D0": 1,
+        "rank_MC": 4,
+        "pred_dim_dual_3n_minus_rank_MC": 2,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": -6,
+        "sharp_upper_bound_3n_minus_k": 2,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 1,
+        "d_A_witness": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "1": 6,
+          "2": 24,
+          "3": 90,
+          "4": 135
+        },
+        "d_Gray": 1,
+        "d_Gray_witness": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "1": 6,
+          "2": 12,
+          "3": 24,
+          "4": 69,
+          "5": 90,
+          "6": 54
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "eligible_kappa0": false
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 2 (\u03b1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-04": {
+      "id": "EX-04",
+      "field_key": "F9",
+      "field_label": "F9_std: t^2+1",
+      "q": 9,
+      "p": 3,
+      "m": 2,
+      "n": 2,
+      "N_profile": 6,
+      "lambda": 3,
+      "kappa": 1,
+      "sigma_order": 2,
+      "sigma_is_id": false,
+      "sigma2_is_id": true,
+      "nu": 3,
+      "lambda_eq_nu": true,
+      "regime_audit": {
+        "claimed_regime": "B",
+        "claimed_proof": "x^2 - (3 (\u03b1)) splits completely into 2 linear factors over F_9 (distinct roots: ['5 (\u03b1 + 2)', '7 (2\u03b1 + 1)'], mult 1).",
+        "true_regime_def27": "B",
+        "true_factorization": "(x - 5) * (x - 7)",
+        "p_divides_n": false,
+        "is_squarefree": true,
+        "roots_in_Fq": [
+          5,
+          7
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "k": 4,
+        "num_codewords": 6561,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": true,
+        "dim_right_hull": 2,
+        "right_hull_basis": [
+          [
+            1,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            8
+          ]
+        ],
+        "dim_left_L": 2,
+        "left_L_basis": [
+          [
+            1,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            8
+          ]
+        ],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 2,
+        "dual_direct_A_basis": [
+          [
+            1,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            8
+          ]
+        ],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_2": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            8
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 0,
+        "rank_Gamma_2": 0,
+        "rank_Gamma_3": 2,
+        "rank_Gamma": 2,
+        "rank_Gamma_tilde": 2,
+        "dim_h_formula": 2,
+        "hull_thm35b_basis": [
+          [
+            1,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            8
+          ]
+        ],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 2,
+          "omit_phi3_dim_h": 4,
+          "omit_phi2_dim_h": 2,
+          "omit_phi1_dim_h": 2,
+          "idempotent_phase1_dim_h": 2,
+          "idempotent_true_D_idem_dim_h": 1,
+          "erroneous_v2eqlam_ring_dim_h": 1
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 4,
+        "dim_C_dual": 2,
+        "false_lemma34_3n_minus_k": 2,
+        "lemma34_holds_here": true,
+        "rank_U": 1,
+        "rank_D0": 1,
+        "rank_MC": 4,
+        "pred_dim_dual_3n_minus_rank_MC": 2,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": -6,
+        "sharp_upper_bound_3n_minus_k": 2,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 1,
+        "d_A_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "1": 16,
+          "2": 720,
+          "3": 128,
+          "4": 5696
+        },
+        "d_Gray": 1,
+        "d_Gray_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "1": 16,
+          "2": 80,
+          "3": 256,
+          "4": 1088,
+          "5": 1024,
+          "6": 4096
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "eligible_kappa0": false
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 3 (\u03b1) in D = F_9 + v F_9' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-05": {
+      "id": "EX-05",
+      "field_key": "F27",
+      "field_label": "F27_std: t^3-t+1",
+      "q": 27,
+      "p": 3,
+      "m": 3,
+      "n": 3,
+      "N_profile": 9,
+      "lambda": 2,
+      "kappa": 1,
+      "sigma_order": 3,
+      "sigma_is_id": false,
+      "sigma2_is_id": false,
+      "nu": 2,
+      "lambda_eq_nu": true,
+      "regime_audit": {
+        "claimed_regime": "C",
+        "claimed_proof": "x^3 - (2 (2)) factors into linear factor(s) (roots ['2 (2)']) times nonconstant remainder of degree 2: [1 + (2)*x^1 + (1)*x^2] -> Regime C (splits partially).",
+        "true_regime_def27": "C",
+        "true_factorization": "(x - 2) * (x^2 + 2*x + 1)[irred=False]",
+        "p_divides_n": true,
+        "is_squarefree": false,
+        "roots_in_Fq": [
+          2
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            2,
+            6,
+            0,
+            3,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            6,
+            6,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "k": 3,
+        "num_codewords": 19683,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": true,
+        "dim_right_hull": 1,
+        "right_hull_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "dim_left_L": 1,
+        "left_L_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 3,
+        "dual_direct_A_basis": [
+          [
+            1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            0,
+            21,
+            21
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_2": [
+          [
+            21,
+            21,
+            0
+          ],
+          [
+            21,
+            21,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_3": [
+          [
+            8,
+            6,
+            0
+          ],
+          [
+            7,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            2,
+            2,
+            0,
+            21,
+            21,
+            0,
+            8,
+            6,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            21,
+            21,
+            0,
+            7,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            2,
+            2,
+            0,
+            21,
+            21,
+            0,
+            8,
+            7,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            21,
+            21,
+            0,
+            6,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 1,
+        "rank_Gamma_2": 1,
+        "rank_Gamma_3": 2,
+        "rank_Gamma": 2,
+        "rank_Gamma_tilde": 2,
+        "dim_h_formula": 1,
+        "hull_thm35b_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 1,
+          "omit_phi3_dim_h": 2,
+          "omit_phi2_dim_h": 1,
+          "omit_phi1_dim_h": 1,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 3,
+        "dim_C_dual": 3,
+        "false_lemma34_3n_minus_k": 6,
+        "lemma34_holds_here": false,
+        "rank_U": 2,
+        "rank_D0": 2,
+        "rank_MC": 6,
+        "pred_dim_dual_3n_minus_rank_MC": 3,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": 0,
+        "sharp_upper_bound_3n_minus_k": 6,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 3,
+        "d_A_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "3": 26,
+          "4": 78,
+          "5": 2028,
+          "6": 17550
+        },
+        "d_Gray": 3,
+        "d_Gray_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "3": 26,
+          "5": 78,
+          "6": 78,
+          "7": 1950,
+          "8": 1950,
+          "9": 15600
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "eligible_kappa0": false
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 2 (2) in D = F_27 + v F_27' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-06": {
+      "id": "EX-06",
+      "field_key": "F16",
+      "field_label": "F16_std: t^4+t+1",
+      "q": 16,
+      "p": 2,
+      "m": 4,
+      "n": 2,
+      "N_profile": 6,
+      "lambda": 1,
+      "kappa": 1,
+      "sigma_order": 4,
+      "sigma_is_id": false,
+      "sigma2_is_id": false,
+      "nu": 1,
+      "lambda_eq_nu": true,
+      "regime_audit": {
+        "claimed_regime": "C",
+        "claimed_proof": "x^2 - (1 (1)) factors into linear factor(s) (roots ['1 (1)']) times nonconstant remainder of degree 1: [1 + (1)*x^1] -> Regime C (splits partially).",
+        "true_regime_def27": "C",
+        "true_factorization": "(x - 1)^2 (repeated root!)",
+        "p_divides_n": true,
+        "is_squarefree": false,
+        "roots_in_Fq": [
+          1
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "k": 3,
+        "num_codewords": 4096,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": true,
+        "dim_right_hull": 1,
+        "right_hull_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "dim_left_L": 1,
+        "left_L_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 3,
+        "dual_direct_A_basis": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_2": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 0,
+        "rank_Gamma_2": 0,
+        "rank_Gamma_3": 2,
+        "rank_Gamma": 2,
+        "rank_Gamma_tilde": 2,
+        "dim_h_formula": 1,
+        "hull_thm35b_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 1,
+          "omit_phi3_dim_h": 3,
+          "omit_phi2_dim_h": 1,
+          "omit_phi1_dim_h": 1,
+          "idempotent_phase1_dim_h": 1,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 3,
+        "dim_C_dual": 3,
+        "false_lemma34_3n_minus_k": 3,
+        "lemma34_holds_here": true,
+        "rank_U": 0,
+        "rank_D0": 1,
+        "rank_MC": 3,
+        "pred_dim_dual_3n_minus_rank_MC": 3,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": -3,
+        "sharp_upper_bound_3n_minus_k": 3,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 1,
+        "d_A_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "1": 30,
+          "2": 4065
+        },
+        "d_Gray": 1,
+        "d_Gray_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "1": 30,
+          "2": 240,
+          "3": 450,
+          "4": 3375
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "eligible_kappa0": false
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_16 + v F_16' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-07": {
+      "id": "EX-07",
+      "field_key": "F4",
+      "field_label": "F4_std: t^2+t+1",
+      "q": 4,
+      "p": 2,
+      "m": 2,
+      "n": 4,
+      "N_profile": 12,
+      "lambda": 1,
+      "kappa": 0,
+      "sigma_order": 1,
+      "sigma_is_id": true,
+      "sigma2_is_id": true,
+      "nu": 1,
+      "lambda_eq_nu": true,
+      "regime_audit": {
+        "claimed_regime": "C",
+        "claimed_proof": "x^4 - (1 (1)) factors into linear factor(s) (roots ['1 (1)']) times nonconstant remainder of degree 3: [1 + (1)*x^1 + (1)*x^2 + (1)*x^3] -> Regime C (splits partially).",
+        "true_regime_def27": "C",
+        "true_factorization": "(x - 1)^4",
+        "p_divides_n": true,
+        "is_squarefree": false,
+        "roots_in_Fq": [
+          1
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            3,
+            3,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            3,
+            0,
+            3,
+            2,
+            3,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            3,
+            3,
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "k": 3,
+        "num_codewords": 64,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": true,
+        "dim_right_hull": 1,
+        "right_hull_basis": [
+          [
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            3,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "dim_left_L": 1,
+        "left_L_basis": [
+          [
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            3,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 3,
+        "dual_direct_A_basis": [
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "Gamma_2": [
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            2,
+            0
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            0,
+            1,
+            1,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            0,
+            1,
+            1,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 2,
+        "rank_Gamma_2": 2,
+        "rank_Gamma_3": 0,
+        "rank_Gamma": 2,
+        "rank_Gamma_tilde": 2,
+        "dim_h_formula": 1,
+        "hull_thm35b_basis": [
+          [
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3,
+            3,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 1,
+          "omit_phi3_dim_h": 1,
+          "omit_phi2_dim_h": 1,
+          "omit_phi1_dim_h": 1,
+          "idempotent_phase1_dim_h": 1,
+          "idempotent_true_D_idem_dim_h": 1,
+          "erroneous_v2eqlam_ring_dim_h": 1
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 3,
+        "dim_C_dual": 3,
+        "false_lemma34_3n_minus_k": 9,
+        "lemma34_holds_here": false,
+        "rank_U": 3,
+        "rank_D0": 3,
+        "rank_MC": 9,
+        "pred_dim_dual_3n_minus_rank_MC": 3,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": 3,
+        "sharp_upper_bound_3n_minus_k": 9,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 5,
+        "d_A_witness": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          3,
+          3,
+          0,
+          2,
+          1,
+          3
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "5": 12,
+          "6": 6,
+          "7": 24,
+          "8": 21
+        },
+        "d_Gray": 7,
+        "d_Gray_witness": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          3,
+          3,
+          0,
+          2,
+          1,
+          3
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "7": 12,
+          "8": 18,
+          "10": 18,
+          "11": 12,
+          "12": 3
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "kappa": 0,
+        "Omega_nondegenerate": true,
+        "dim_E": 3,
+        "dim_W": 6,
+        "rank_omega_W": 4,
+        "c_rank_Gamma_Omega": 2,
+        "c_from_symp_W": 2,
+        "c_wrong_if_using_hA": 2,
+        "dim_h_A": 1,
+        "dim_rad_Omega": 1,
+        "h_A_subseteq_rad_Omega": true,
+        "h_A_strict_subset_rad_Omega": false,
+        "K": 8,
+        "K_from_WB_rank_W": 8,
+        "K_all_4_routes_agree": true,
+        "encoder_bound_K_plus_c_le_N": true,
+        "dim_E_dual_Omega": 9,
+        "total_dual_vectors_enumerated": 262144,
+        "d_Q_exhaustive_exact": 2,
+        "d_Q_via_rad_Omega": 2,
+        "d_Q_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "d_Q_min_dual_nonzero": 2,
+        "d_Q_min_dual_nonzero_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "is_pure_quantum": true,
+        "dual_Omega_weight_dist": {
+          "0": 1,
+          "2": 36,
+          "3": 24,
+          "4": 729,
+          "5": 2592,
+          "6": 11232,
+          "7": 27216,
+          "8": 49491,
+          "9": 68256,
+          "10": 61596,
+          "11": 32472,
+          "12": 8499
+        },
+        "is_omega_self_dual": false,
+        "notation": "[[12,8,2;2]]_4",
+        "bdh_regime_2dQ_le_Nplus2": true,
+        "bdh_lhs": 10,
+        "bdh_rhs_N_plus_c": 14,
+        "bdh_lhs_le_rhs_numeric": true,
+        "bdh_saturated_in_established_regime": false,
+        "unassisted_singleton_lhs_gt_N": false,
+        "unassisted_K_plus_dQ_le_N": true,
+        "is_maximally_entangled": false,
+        "is_zero_entanglement_stabilizer": false,
+        "strictly_entanglement_assisted_in_regime": false,
+        "strictly_entanglement_assisted_numeric": false,
+        "is_mds_in_established_regime": false,
+        "reported_witness_verified": true,
+        "independent_mitm_dQ": 2,
+        "independent_mitm_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "independent_mitm_stats": {
+          "syndrome_collisions_in_hash": 6,
+          "matches_checked": 1,
+          "left_vecs_hashed": 20,
+          "right_vecs_scanned": 58
+        },
+        "alt_field_eaqecc_invariance_verified": true
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "EAQECC dual_Omega_weight_dist mismatch",
+        "DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-08": {
+      "id": "EX-08",
+      "field_key": "F4",
+      "field_label": "F4_std: t^2+t+1",
+      "q": 4,
+      "p": 2,
+      "m": 2,
+      "n": 3,
+      "N_profile": 9,
+      "lambda": 2,
+      "kappa": 0,
+      "sigma_order": 1,
+      "sigma_is_id": true,
+      "sigma2_is_id": true,
+      "nu": 3,
+      "lambda_eq_nu": false,
+      "regime_audit": {
+        "claimed_regime": "A",
+        "claimed_proof": "x^3 - (2 (\u03b1)) has 0 roots in F_4 -> irreducible over F_4 (S = F_(q^3) is a field).",
+        "true_regime_def27": "A",
+        "true_factorization": "x^3 - 2 (irreducible)",
+        "p_divides_n": false,
+        "is_squarefree": true,
+        "roots_in_Fq": [],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            0,
+            1,
+            2,
+            1,
+            3,
+            3,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            3,
+            2,
+            1,
+            1,
+            2,
+            3
+          ]
+        ],
+        "k": 3,
+        "num_codewords": 64,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": false,
+        "dim_right_hull": 0,
+        "right_hull_basis": [],
+        "dim_left_L": 0,
+        "left_L_basis": [],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 0,
+        "dual_direct_A_basis": [],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "Gamma_2": [
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            3,
+            2,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            1,
+            0,
+            0,
+            3,
+            2,
+            1,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            1,
+            0,
+            0,
+            3,
+            2,
+            1,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            3,
+            2,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 3,
+        "rank_Gamma_2": 3,
+        "rank_Gamma_3": 2,
+        "rank_Gamma": 3,
+        "rank_Gamma_tilde": 3,
+        "dim_h_formula": 0,
+        "hull_thm35b_basis": [],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 0,
+          "omit_phi3_dim_h": 0,
+          "omit_phi2_dim_h": 0,
+          "omit_phi1_dim_h": 0,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 3,
+        "dim_C_dual": 0,
+        "false_lemma34_3n_minus_k": 6,
+        "lemma34_holds_here": false,
+        "rank_U": 3,
+        "rank_D0": 3,
+        "rank_MC": 9,
+        "pred_dim_dual_3n_minus_rank_MC": 0,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": 0,
+        "sharp_upper_bound_3n_minus_k": 6,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 4,
+        "d_A_witness": [
+          0,
+          0,
+          1,
+          3,
+          2,
+          1,
+          1,
+          2,
+          3
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "4": 9,
+          "5": 36,
+          "6": 18
+        },
+        "d_Gray": 5,
+        "d_Gray_witness": [
+          0,
+          1,
+          2,
+          3,
+          2,
+          0,
+          0,
+          0,
+          2
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "5": 9,
+          "6": 9,
+          "7": 27,
+          "8": 18
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "kappa": 0,
+        "Omega_nondegenerate": true,
+        "dim_E": 3,
+        "dim_W": 6,
+        "rank_omega_W": 4,
+        "c_rank_Gamma_Omega": 2,
+        "c_from_symp_W": 2,
+        "c_wrong_if_using_hA": 3,
+        "dim_h_A": 0,
+        "dim_rad_Omega": 1,
+        "h_A_subseteq_rad_Omega": true,
+        "h_A_strict_subset_rad_Omega": true,
+        "K": 5,
+        "K_from_WB_rank_W": 5,
+        "K_all_4_routes_agree": true,
+        "encoder_bound_K_plus_c_le_N": true,
+        "dim_E_dual_Omega": 6,
+        "total_dual_vectors_enumerated": 4096,
+        "d_Q_exhaustive_exact": 3,
+        "d_Q_via_rad_Omega": 3,
+        "d_Q_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          3,
+          0
+        ],
+        "d_Q_min_dual_nonzero": 3,
+        "d_Q_min_dual_nonzero_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          3,
+          0
+        ],
+        "is_pure_quantum": true,
+        "dual_Omega_weight_dist": {
+          "0": 1,
+          "3": 45,
+          "4": 144,
+          "5": 495,
+          "6": 972,
+          "7": 1179,
+          "8": 963,
+          "9": 297
+        },
+        "is_omega_self_dual": false,
+        "notation": "[[9,5,3;2]]_4",
+        "bdh_regime_2dQ_le_Nplus2": true,
+        "bdh_lhs": 9,
+        "bdh_rhs_N_plus_c": 11,
+        "bdh_lhs_le_rhs_numeric": true,
+        "bdh_saturated_in_established_regime": false,
+        "unassisted_singleton_lhs_gt_N": false,
+        "unassisted_K_plus_dQ_le_N": true,
+        "is_maximally_entangled": false,
+        "is_zero_entanglement_stabilizer": false,
+        "strictly_entanglement_assisted_in_regime": false,
+        "strictly_entanglement_assisted_numeric": false,
+        "is_mds_in_established_regime": false,
+        "reported_witness_verified": true,
+        "independent_mitm_dQ": 3,
+        "independent_mitm_witness": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          3,
+          0,
+          2
+        ],
+        "independent_mitm_stats": {
+          "syndrome_collisions_in_hash": 12,
+          "matches_checked": 1,
+          "left_vecs_hashed": 81,
+          "right_vecs_scanned": 238
+        },
+        "alt_field_eaqecc_invariance_verified": true
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 2 (\u03b1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-09": {
+      "id": "EX-09",
+      "field_key": "F4",
+      "field_label": "F4_std: t^2+t+1",
+      "q": 4,
+      "p": 2,
+      "m": 2,
+      "n": 3,
+      "N_profile": 9,
+      "lambda": 1,
+      "kappa": 0,
+      "sigma_order": 1,
+      "sigma_is_id": true,
+      "sigma2_is_id": true,
+      "nu": 1,
+      "lambda_eq_nu": true,
+      "regime_audit": {
+        "claimed_regime": "B",
+        "claimed_proof": "x^3 - (1 (1)) splits completely into 3 linear factors over F_4 (distinct roots: ['1 (1)', '2 (\u03b1)', '3 (\u03b1 + 1)'], mult 1).",
+        "true_regime_def27": "B",
+        "true_factorization": "(x - 1) * (x - 2) * (x - 3)",
+        "p_divides_n": false,
+        "is_squarefree": true,
+        "roots_in_Fq": [
+          1,
+          2,
+          3
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            0,
+            1,
+            2,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            1,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            2,
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        "k": 3,
+        "num_codewords": 64,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": true,
+        "dim_right_hull": 0,
+        "right_hull_basis": [],
+        "dim_left_L": 0,
+        "left_L_basis": [],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 0,
+        "dual_direct_A_basis": [],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "Gamma_2": [
+          [
+            1,
+            3,
+            3
+          ],
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            3,
+            3,
+            1
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            3,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            1,
+            0,
+            0,
+            1,
+            3,
+            3,
+            0,
+            3,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            1,
+            3,
+            3,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            3,
+            3,
+            1,
+            3,
+            3,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            1,
+            0,
+            0,
+            1,
+            3,
+            3,
+            0,
+            3,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            1,
+            3,
+            3,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            3,
+            3,
+            1,
+            3,
+            3,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 3,
+        "rank_Gamma_2": 3,
+        "rank_Gamma_3": 2,
+        "rank_Gamma": 3,
+        "rank_Gamma_tilde": 3,
+        "dim_h_formula": 0,
+        "hull_thm35b_basis": [],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 0,
+          "omit_phi3_dim_h": 0,
+          "omit_phi2_dim_h": 0,
+          "omit_phi1_dim_h": 0,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 3,
+        "dim_C_dual": 0,
+        "false_lemma34_3n_minus_k": 6,
+        "lemma34_holds_here": false,
+        "rank_U": 3,
+        "rank_D0": 3,
+        "rank_MC": 9,
+        "pred_dim_dual_3n_minus_rank_MC": 0,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": 0,
+        "sharp_upper_bound_3n_minus_k": 6,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 4,
+        "d_A_witness": [
+          0,
+          0,
+          1,
+          2,
+          2,
+          1,
+          0,
+          1,
+          0
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "4": 18,
+          "5": 18,
+          "6": 27
+        },
+        "d_Gray": 5,
+        "d_Gray_witness": [
+          0,
+          0,
+          1,
+          2,
+          2,
+          1,
+          0,
+          1,
+          0
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "5": 9,
+          "6": 27,
+          "7": 9,
+          "9": 18
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "kappa": 0,
+        "Omega_nondegenerate": true,
+        "dim_E": 3,
+        "dim_W": 6,
+        "rank_omega_W": 0,
+        "c_rank_Gamma_Omega": 0,
+        "c_from_symp_W": 0,
+        "c_wrong_if_using_hA": 3,
+        "dim_h_A": 0,
+        "dim_rad_Omega": 3,
+        "h_A_subseteq_rad_Omega": true,
+        "h_A_strict_subset_rad_Omega": true,
+        "K": 3,
+        "K_from_WB_rank_W": 3,
+        "K_all_4_routes_agree": true,
+        "encoder_bound_K_plus_c_le_N": true,
+        "dim_E_dual_Omega": 6,
+        "total_dual_vectors_enumerated": 4096,
+        "d_Q_exhaustive_exact": 2,
+        "d_Q_via_rad_Omega": 2,
+        "d_Q_witness": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "d_Q_min_dual_nonzero": 2,
+        "d_Q_min_dual_nonzero_witness": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "is_pure_quantum": true,
+        "dual_Omega_weight_dist": {
+          "0": 1,
+          "2": 9,
+          "3": 33,
+          "4": 171,
+          "5": 369,
+          "6": 1131,
+          "7": 1179,
+          "8": 864,
+          "9": 339
+        },
+        "is_omega_self_dual": false,
+        "notation": "[[9,3,2;0]]_4",
+        "bdh_regime_2dQ_le_Nplus2": true,
+        "bdh_lhs": 5,
+        "bdh_rhs_N_plus_c": 9,
+        "bdh_lhs_le_rhs_numeric": true,
+        "bdh_saturated_in_established_regime": false,
+        "unassisted_singleton_lhs_gt_N": false,
+        "unassisted_K_plus_dQ_le_N": true,
+        "is_maximally_entangled": false,
+        "is_zero_entanglement_stabilizer": true,
+        "strictly_entanglement_assisted_in_regime": false,
+        "strictly_entanglement_assisted_numeric": false,
+        "is_mds_in_established_regime": false,
+        "reported_witness_verified": true,
+        "independent_mitm_dQ": 2,
+        "independent_mitm_witness": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        "independent_mitm_stats": {
+          "syndrome_collisions_in_hash": 0,
+          "matches_checked": 1,
+          "left_vecs_hashed": 14,
+          "right_vecs_scanned": 19
+        },
+        "alt_field_eaqecc_invariance_verified": true
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-10": {
+      "id": "EX-10",
+      "field_key": "F8",
+      "field_label": "F8_std: t^3+t+1",
+      "q": 8,
+      "p": 2,
+      "m": 3,
+      "n": 2,
+      "N_profile": 6,
+      "lambda": 3,
+      "kappa": 0,
+      "sigma_order": 1,
+      "sigma_is_id": true,
+      "sigma2_is_id": true,
+      "nu": 6,
+      "lambda_eq_nu": false,
+      "regime_audit": {
+        "claimed_regime": "C",
+        "claimed_proof": "x^2 - (3 (\u03b1 + 1)) factors into linear factor(s) (roots ['7 (\u03b1^2 + \u03b1 + 1)']) times nonconstant remainder of degree 1: [\u03b1^2 + \u03b1 + 1 + (1)*x^1] -> Regime C (splits partially).",
+        "true_regime_def27": "C",
+        "true_factorization": "(x - 7)^2 (repeated root!)",
+        "p_divides_n": true,
+        "is_squarefree": false,
+        "roots_in_Fq": [
+          7
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            5,
+            5,
+            3,
+            6
+          ],
+          [
+            0,
+            1,
+            4,
+            5,
+            1,
+            3
+          ]
+        ],
+        "k": 2,
+        "num_codewords": 64,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": false,
+        "dim_right_hull": 0,
+        "right_hull_basis": [],
+        "dim_left_L": 0,
+        "left_L_basis": [],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 0,
+        "dual_direct_A_basis": [],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "Gamma_2": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            1,
+            0,
+            0,
+            5,
+            0,
+            5
+          ],
+          [
+            0,
+            1,
+            5,
+            1,
+            5,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            1,
+            0,
+            0,
+            5,
+            0,
+            5
+          ],
+          [
+            0,
+            1,
+            5,
+            1,
+            5,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 2,
+        "rank_Gamma_2": 2,
+        "rank_Gamma_3": 2,
+        "rank_Gamma": 2,
+        "rank_Gamma_tilde": 2,
+        "dim_h_formula": 0,
+        "hull_thm35b_basis": [],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 0,
+          "omit_phi3_dim_h": 0,
+          "omit_phi2_dim_h": 0,
+          "omit_phi1_dim_h": 0,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 2,
+        "dim_C_dual": 0,
+        "false_lemma34_3n_minus_k": 4,
+        "lemma34_holds_here": false,
+        "rank_U": 2,
+        "rank_D0": 2,
+        "rank_MC": 6,
+        "pred_dim_dual_3n_minus_rank_MC": 0,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": 0,
+        "sharp_upper_bound_3n_minus_k": 4,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 3,
+        "d_A_witness": [
+          0,
+          1,
+          4,
+          5,
+          1,
+          3
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "3": 14,
+          "4": 49
+        },
+        "d_Gray": 5,
+        "d_Gray_witness": [
+          0,
+          1,
+          4,
+          5,
+          1,
+          3
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "5": 42,
+          "6": 21
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "kappa": 0,
+        "Omega_nondegenerate": true,
+        "dim_E": 2,
+        "dim_W": 4,
+        "rank_omega_W": 2,
+        "c_rank_Gamma_Omega": 1,
+        "c_from_symp_W": 1,
+        "c_wrong_if_using_hA": 2,
+        "dim_h_A": 0,
+        "dim_rad_Omega": 1,
+        "h_A_subseteq_rad_Omega": true,
+        "h_A_strict_subset_rad_Omega": true,
+        "K": 3,
+        "K_from_WB_rank_W": 3,
+        "K_all_4_routes_agree": true,
+        "encoder_bound_K_plus_c_le_N": true,
+        "dim_E_dual_Omega": 4,
+        "total_dual_vectors_enumerated": 4096,
+        "d_Q_exhaustive_exact": 3,
+        "d_Q_via_rad_Omega": 3,
+        "d_Q_witness": [
+          0,
+          0,
+          0,
+          1,
+          5,
+          3
+        ],
+        "d_Q_min_dual_nonzero": 3,
+        "d_Q_min_dual_nonzero_witness": [
+          0,
+          0,
+          0,
+          1,
+          5,
+          3
+        ],
+        "is_pure_quantum": true,
+        "dual_Omega_weight_dist": {
+          "0": 1,
+          "3": 140,
+          "4": 525,
+          "5": 1596,
+          "6": 1834
+        },
+        "is_omega_self_dual": false,
+        "notation": "[[6,3,3;1]]_8",
+        "bdh_regime_2dQ_le_Nplus2": true,
+        "bdh_lhs": 7,
+        "bdh_rhs_N_plus_c": 7,
+        "bdh_lhs_le_rhs_numeric": true,
+        "bdh_saturated_in_established_regime": true,
+        "unassisted_singleton_lhs_gt_N": true,
+        "unassisted_K_plus_dQ_le_N": true,
+        "is_maximally_entangled": false,
+        "is_zero_entanglement_stabilizer": false,
+        "strictly_entanglement_assisted_in_regime": true,
+        "strictly_entanglement_assisted_numeric": true,
+        "is_mds_in_established_regime": true,
+        "reported_witness_verified": true,
+        "independent_mitm_dQ": 3,
+        "independent_mitm_witness": [
+          0,
+          0,
+          0,
+          1,
+          5,
+          3
+        ],
+        "independent_mitm_stats": {
+          "syndrome_collisions_in_hash": 84,
+          "matches_checked": 1,
+          "left_vecs_hashed": 192,
+          "right_vecs_scanned": 222
+        },
+        "alt_field_eaqecc_invariance_verified": true
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 3 (\u03b1 + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-11": {
+      "id": "EX-11",
+      "field_key": "F8",
+      "field_label": "F8_std: t^3+t+1",
+      "q": 8,
+      "p": 2,
+      "m": 3,
+      "n": 2,
+      "N_profile": 6,
+      "lambda": 3,
+      "kappa": 0,
+      "sigma_order": 1,
+      "sigma_is_id": true,
+      "sigma2_is_id": true,
+      "nu": 6,
+      "lambda_eq_nu": false,
+      "regime_audit": {
+        "claimed_regime": "C",
+        "claimed_proof": "x^2 - (3 (\u03b1 + 1)) factors into linear factor(s) (roots ['7 (\u03b1^2 + \u03b1 + 1)']) times nonconstant remainder of degree 1: [\u03b1^2 + \u03b1 + 1 + (1)*x^1] -> Regime C (splits partially).",
+        "true_regime_def27": "C",
+        "true_factorization": "(x - 7)^2 (repeated root!)",
+        "p_divides_n": true,
+        "is_squarefree": false,
+        "roots_in_Fq": [
+          7
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            0,
+            0,
+            6,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            5,
+            6
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            5,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            7,
+            5
+          ]
+        ],
+        "k": 4,
+        "num_codewords": 4096,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": false,
+        "dim_right_hull": 0,
+        "right_hull_basis": [],
+        "dim_left_L": 0,
+        "left_L_basis": [],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 0,
+        "dual_direct_A_basis": [],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_2": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            0,
+            6,
+            3
+          ],
+          [
+            0,
+            0,
+            5,
+            6
+          ],
+          [
+            6,
+            5,
+            0,
+            3
+          ],
+          [
+            3,
+            6,
+            3,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            6,
+            5,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            6,
+            3,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            6,
+            5,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            6,
+            3,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 2,
+        "rank_Gamma_2": 2,
+        "rank_Gamma_3": 4,
+        "rank_Gamma": 4,
+        "rank_Gamma_tilde": 4,
+        "dim_h_formula": 0,
+        "hull_thm35b_basis": [],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 0,
+          "omit_phi3_dim_h": 0,
+          "omit_phi2_dim_h": 0,
+          "omit_phi1_dim_h": 0,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 4,
+        "dim_C_dual": 0,
+        "false_lemma34_3n_minus_k": 2,
+        "lemma34_holds_here": false,
+        "rank_U": 2,
+        "rank_D0": 2,
+        "rank_MC": 6,
+        "pred_dim_dual_3n_minus_rank_MC": 0,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": -6,
+        "sharp_upper_bound_3n_minus_k": 2,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 2,
+        "d_A_witness": [
+          0,
+          0,
+          0,
+          1,
+          7,
+          5
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "2": 91,
+          "3": 966,
+          "4": 3038
+        },
+        "d_Gray": 3,
+        "d_Gray_witness": [
+          0,
+          0,
+          0,
+          1,
+          7,
+          5
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "3": 140,
+          "4": 525,
+          "5": 1596,
+          "6": 1834
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "kappa": 0,
+        "Omega_nondegenerate": true,
+        "dim_E": 4,
+        "dim_W": 8,
+        "rank_omega_W": 8,
+        "c_rank_Gamma_Omega": 4,
+        "c_from_symp_W": 4,
+        "c_wrong_if_using_hA": 4,
+        "dim_h_A": 0,
+        "dim_rad_Omega": 0,
+        "h_A_subseteq_rad_Omega": true,
+        "h_A_strict_subset_rad_Omega": false,
+        "K": 2,
+        "K_from_WB_rank_W": 2,
+        "K_all_4_routes_agree": true,
+        "encoder_bound_K_plus_c_le_N": true,
+        "dim_E_dual_Omega": 2,
+        "total_dual_vectors_enumerated": 64,
+        "d_Q_exhaustive_exact": 5,
+        "d_Q_via_rad_Omega": 5,
+        "d_Q_witness": [
+          0,
+          1,
+          5,
+          1,
+          6,
+          2
+        ],
+        "d_Q_min_dual_nonzero": 5,
+        "d_Q_min_dual_nonzero_witness": [
+          0,
+          1,
+          5,
+          1,
+          6,
+          2
+        ],
+        "is_pure_quantum": true,
+        "dual_Omega_weight_dist": {
+          "0": 1,
+          "5": 42,
+          "6": 21
+        },
+        "is_omega_self_dual": false,
+        "notation": "[[6,2,5;4]]_8",
+        "bdh_regime_2dQ_le_Nplus2": false,
+        "bdh_lhs": 10,
+        "bdh_rhs_N_plus_c": 10,
+        "bdh_lhs_le_rhs_numeric": true,
+        "bdh_saturated_in_established_regime": false,
+        "unassisted_singleton_lhs_gt_N": true,
+        "unassisted_K_plus_dQ_le_N": false,
+        "is_maximally_entangled": true,
+        "is_zero_entanglement_stabilizer": false,
+        "strictly_entanglement_assisted_in_regime": false,
+        "strictly_entanglement_assisted_numeric": true,
+        "is_mds_in_established_regime": false,
+        "reported_witness_verified": true,
+        "independent_mitm_dQ": 5,
+        "independent_mitm_witness": [
+          3,
+          6,
+          0,
+          1,
+          4,
+          4
+        ],
+        "independent_mitm_stats": {
+          "syndrome_collisions_in_hash": 0,
+          "matches_checked": 1,
+          "left_vecs_hashed": 1361,
+          "right_vecs_scanned": 1239
+        },
+        "alt_field_eaqecc_invariance_verified": true
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 3 (\u03b1 + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-12": {
+      "id": "EX-12",
+      "field_key": "F27",
+      "field_label": "F27_std: t^3-t+1",
+      "q": 27,
+      "p": 3,
+      "m": 3,
+      "n": 2,
+      "N_profile": 6,
+      "lambda": 2,
+      "kappa": 0,
+      "sigma_order": 1,
+      "sigma_is_id": true,
+      "sigma2_is_id": true,
+      "nu": 2,
+      "lambda_eq_nu": true,
+      "regime_audit": {
+        "claimed_regime": "A",
+        "claimed_proof": "x^2 - (2 (2)) has 0 roots in F_27 -> irreducible over F_27 (S = F_(q^2) is a field).",
+        "true_regime_def27": "A",
+        "true_factorization": "x^2 - 2 (irreducible)",
+        "p_divides_n": false,
+        "is_squarefree": true,
+        "roots_in_Fq": [],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            17,
+            2,
+            9,
+            18
+          ],
+          [
+            0,
+            1,
+            1,
+            17,
+            9,
+            9
+          ]
+        ],
+        "k": 2,
+        "num_codewords": 729,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": true,
+        "dim_right_hull": 0,
+        "right_hull_basis": [],
+        "dim_left_L": 0,
+        "left_L_basis": [],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 0,
+        "dual_direct_A_basis": [],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "Gamma_2": [
+          [
+            7,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        "Gamma_3": [
+          [
+            26,
+            0
+          ],
+          [
+            0,
+            26
+          ]
+        ],
+        "Gamma": [
+          [
+            1,
+            0,
+            7,
+            0,
+            26,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            7,
+            0,
+            26
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            1,
+            0,
+            7,
+            0,
+            26,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            7,
+            0,
+            26
+          ]
+        ],
+        "rank_Gamma_1": 2,
+        "rank_Gamma_2": 2,
+        "rank_Gamma_3": 2,
+        "rank_Gamma": 2,
+        "rank_Gamma_tilde": 2,
+        "dim_h_formula": 0,
+        "hull_thm35b_basis": [],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 0,
+          "omit_phi3_dim_h": 0,
+          "omit_phi2_dim_h": 0,
+          "omit_phi1_dim_h": 0,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 2,
+        "dim_C_dual": 0,
+        "false_lemma34_3n_minus_k": 4,
+        "lemma34_holds_here": false,
+        "rank_U": 2,
+        "rank_D0": 2,
+        "rank_MC": 6,
+        "pred_dim_dual_3n_minus_rank_MC": 0,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": 0,
+        "sharp_upper_bound_3n_minus_k": 4,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 3,
+        "d_A_witness": [
+          0,
+          1,
+          1,
+          17,
+          9,
+          9
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "3": 52,
+          "4": 676
+        },
+        "d_Gray": 5,
+        "d_Gray_witness": [
+          0,
+          1,
+          1,
+          17,
+          9,
+          9
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "5": 156,
+          "6": 572
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "kappa": 0,
+        "Omega_nondegenerate": true,
+        "dim_E": 2,
+        "dim_W": 4,
+        "rank_omega_W": 4,
+        "c_rank_Gamma_Omega": 2,
+        "c_from_symp_W": 2,
+        "c_wrong_if_using_hA": 2,
+        "dim_h_A": 0,
+        "dim_rad_Omega": 0,
+        "h_A_subseteq_rad_Omega": true,
+        "h_A_strict_subset_rad_Omega": false,
+        "K": 4,
+        "K_from_WB_rank_W": 4,
+        "K_all_4_routes_agree": true,
+        "encoder_bound_K_plus_c_le_N": true,
+        "dim_E_dual_Omega": 4,
+        "total_dual_vectors_enumerated": 531441,
+        "d_Q_exhaustive_exact": 3,
+        "d_Q_via_rad_Omega": 3,
+        "d_Q_witness": [
+          0,
+          0,
+          0,
+          1,
+          15,
+          4
+        ],
+        "d_Q_min_dual_nonzero": 3,
+        "d_Q_min_dual_nonzero_witness": [
+          0,
+          0,
+          0,
+          1,
+          15,
+          4
+        ],
+        "is_pure_quantum": true,
+        "dual_Omega_weight_dist": {
+          "0": 1,
+          "3": 520,
+          "4": 9360,
+          "5": 97812,
+          "6": 423748
+        },
+        "is_omega_self_dual": false,
+        "notation": "[[6,4,3;2]]_27",
+        "bdh_regime_2dQ_le_Nplus2": true,
+        "bdh_lhs": 8,
+        "bdh_rhs_N_plus_c": 8,
+        "bdh_lhs_le_rhs_numeric": true,
+        "bdh_saturated_in_established_regime": true,
+        "unassisted_singleton_lhs_gt_N": true,
+        "unassisted_K_plus_dQ_le_N": false,
+        "is_maximally_entangled": true,
+        "is_zero_entanglement_stabilizer": false,
+        "strictly_entanglement_assisted_in_regime": true,
+        "strictly_entanglement_assisted_numeric": true,
+        "is_mds_in_established_regime": true,
+        "reported_witness_verified": true,
+        "independent_mitm_dQ": 3,
+        "independent_mitm_witness": [
+          0,
+          0,
+          0,
+          1,
+          15,
+          4
+        ],
+        "independent_mitm_stats": {
+          "syndrome_collisions_in_hash": 1300,
+          "matches_checked": 1,
+          "left_vecs_hashed": 2187,
+          "right_vecs_scanned": 2554
+        },
+        "alt_field_eaqecc_invariance_verified": true
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "EAQECC dual_Omega_weight_dist mismatch",
+        "DOC ERROR: item_4 claims 'v^2 = 2 (2) in D = F_27 + v F_27' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-13": {
+      "id": "EX-13",
+      "field_key": "F16",
+      "field_label": "F16_std: t^4+t+1",
+      "q": 16,
+      "p": 2,
+      "m": 4,
+      "n": 2,
+      "N_profile": 6,
+      "lambda": 1,
+      "kappa": 0,
+      "sigma_order": 1,
+      "sigma_is_id": true,
+      "sigma2_is_id": true,
+      "nu": 1,
+      "lambda_eq_nu": true,
+      "regime_audit": {
+        "claimed_regime": "C",
+        "claimed_proof": "x^2 - (1 (1)) factors into linear factor(s) (roots ['1 (1)']) times nonconstant remainder of degree 1: [1 + (1)*x^1] -> Regime C (splits partially).",
+        "true_regime_def27": "C",
+        "true_factorization": "(x - 1)^2 (repeated root!)",
+        "p_divides_n": true,
+        "is_squarefree": false,
+        "roots_in_Fq": [
+          1
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            0,
+            3,
+            4,
+            8
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            7,
+            11
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            5,
+            5
+          ]
+        ],
+        "k": 3,
+        "num_codewords": 4096,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": true,
+        "dim_right_hull": 0,
+        "right_hull_basis": [],
+        "dim_left_L": 0,
+        "left_L_basis": [],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 0,
+        "dual_direct_A_basis": [],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_2": [
+          [
+            5,
+            5,
+            3
+          ],
+          [
+            5,
+            5,
+            3
+          ],
+          [
+            3,
+            3,
+            0
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            5,
+            3
+          ],
+          [
+            5,
+            0,
+            3
+          ],
+          [
+            3,
+            3,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            1,
+            0,
+            0,
+            5,
+            5,
+            3,
+            0,
+            5,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            5,
+            5,
+            3,
+            5,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            3,
+            3,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            1,
+            0,
+            0,
+            5,
+            5,
+            3,
+            0,
+            5,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            5,
+            5,
+            3,
+            5,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            3,
+            3,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 2,
+        "rank_Gamma_2": 2,
+        "rank_Gamma_3": 2,
+        "rank_Gamma": 3,
+        "rank_Gamma_tilde": 3,
+        "dim_h_formula": 0,
+        "hull_thm35b_basis": [],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 0,
+          "omit_phi3_dim_h": 0,
+          "omit_phi2_dim_h": 0,
+          "omit_phi1_dim_h": 0,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 3,
+        "dim_C_dual": 0,
+        "false_lemma34_3n_minus_k": 3,
+        "lemma34_holds_here": false,
+        "rank_U": 2,
+        "rank_D0": 2,
+        "rank_MC": 6,
+        "pred_dim_dual_3n_minus_rank_MC": 0,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": -3,
+        "sharp_upper_bound_3n_minus_k": 3,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 2,
+        "d_A_witness": [
+          0,
+          0,
+          1,
+          1,
+          5,
+          5
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "2": 15,
+          "3": 510,
+          "4": 3570
+        },
+        "d_Gray": 4,
+        "d_Gray_witness": [
+          0,
+          0,
+          1,
+          1,
+          5,
+          5
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "4": 225,
+          "5": 1080,
+          "6": 2790
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "kappa": 0,
+        "Omega_nondegenerate": true,
+        "dim_E": 3,
+        "dim_W": 6,
+        "rank_omega_W": 4,
+        "c_rank_Gamma_Omega": 2,
+        "c_from_symp_W": 2,
+        "c_wrong_if_using_hA": 3,
+        "dim_h_A": 0,
+        "dim_rad_Omega": 1,
+        "h_A_subseteq_rad_Omega": true,
+        "h_A_strict_subset_rad_Omega": true,
+        "K": 2,
+        "K_from_WB_rank_W": 2,
+        "K_all_4_routes_agree": true,
+        "encoder_bound_K_plus_c_le_N": true,
+        "dim_E_dual_Omega": 3,
+        "total_dual_vectors_enumerated": 4096,
+        "d_Q_exhaustive_exact": 4,
+        "d_Q_via_rad_Omega": 4,
+        "d_Q_witness": [
+          0,
+          1,
+          0,
+          14,
+          4,
+          9
+        ],
+        "d_Q_min_dual_nonzero": 4,
+        "d_Q_min_dual_nonzero_witness": [
+          0,
+          0,
+          1,
+          1,
+          5,
+          5
+        ],
+        "is_pure_quantum": true,
+        "dual_Omega_weight_dist": {
+          "0": 1,
+          "4": 225,
+          "5": 1080,
+          "6": 2790
+        },
+        "is_omega_self_dual": false,
+        "notation": "[[6,2,4;2]]_16",
+        "bdh_regime_2dQ_le_Nplus2": true,
+        "bdh_lhs": 8,
+        "bdh_rhs_N_plus_c": 8,
+        "bdh_lhs_le_rhs_numeric": true,
+        "bdh_saturated_in_established_regime": true,
+        "unassisted_singleton_lhs_gt_N": true,
+        "unassisted_K_plus_dQ_le_N": true,
+        "is_maximally_entangled": false,
+        "is_zero_entanglement_stabilizer": false,
+        "strictly_entanglement_assisted_in_regime": true,
+        "strictly_entanglement_assisted_numeric": true,
+        "is_mds_in_established_regime": true,
+        "reported_witness_verified": true,
+        "independent_mitm_dQ": 4,
+        "independent_mitm_witness": [
+          0,
+          3,
+          0,
+          1,
+          12,
+          8
+        ],
+        "independent_mitm_stats": {
+          "syndrome_collisions_in_hash": 0,
+          "matches_checked": 2,
+          "left_vecs_hashed": 4908,
+          "right_vecs_scanned": 5036
+        },
+        "alt_field_eaqecc_invariance_verified": true
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_16 + v F_16' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-14": {
+      "id": "EX-14",
+      "field_key": "F25",
+      "field_label": "F25_std: t^2+t+2",
+      "q": 25,
+      "p": 5,
+      "m": 2,
+      "n": 2,
+      "N_profile": 6,
+      "lambda": 2,
+      "kappa": 0,
+      "sigma_order": 1,
+      "sigma_is_id": true,
+      "sigma2_is_id": true,
+      "nu": 3,
+      "lambda_eq_nu": false,
+      "regime_audit": {
+        "claimed_regime": "B",
+        "claimed_proof": "x^2 - (2 (2)) splits completely into 2 linear factors over F_25 (distinct roots: ['8 (\u03b1 + 3)', '22 (4\u03b1 + 2)'], mult 1).",
+        "true_regime_def27": "B",
+        "true_factorization": "(x - 8) * (x - 22)",
+        "p_divides_n": false,
+        "is_squarefree": true,
+        "roots_in_Fq": [
+          8,
+          22
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            0,
+            18,
+            7,
+            16
+          ],
+          [
+            0,
+            1,
+            0,
+            7,
+            10,
+            8
+          ],
+          [
+            0,
+            0,
+            1,
+            19,
+            9,
+            15
+          ]
+        ],
+        "k": 3,
+        "num_codewords": 15625,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": false,
+        "dim_right_hull": 0,
+        "right_hull_basis": [],
+        "dim_left_L": 0,
+        "left_L_basis": [],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 0,
+        "dual_direct_A_basis": [],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_2": [
+          [
+            21,
+            5,
+            14
+          ],
+          [
+            5,
+            17,
+            12
+          ],
+          [
+            14,
+            12,
+            4
+          ]
+        ],
+        "Gamma_3": [
+          [
+            5,
+            19,
+            10
+          ],
+          [
+            19,
+            18,
+            0
+          ],
+          [
+            10,
+            0,
+            17
+          ]
+        ],
+        "Gamma": [
+          [
+            1,
+            0,
+            0,
+            21,
+            5,
+            14,
+            5,
+            19,
+            10
+          ],
+          [
+            0,
+            1,
+            0,
+            5,
+            17,
+            12,
+            19,
+            18,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            14,
+            12,
+            4,
+            10,
+            0,
+            17
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            1,
+            0,
+            0,
+            21,
+            5,
+            14,
+            5,
+            19,
+            10
+          ],
+          [
+            0,
+            1,
+            0,
+            5,
+            17,
+            12,
+            19,
+            18,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            14,
+            12,
+            4,
+            10,
+            0,
+            17
+          ]
+        ],
+        "rank_Gamma_1": 2,
+        "rank_Gamma_2": 2,
+        "rank_Gamma_3": 3,
+        "rank_Gamma": 3,
+        "rank_Gamma_tilde": 3,
+        "dim_h_formula": 0,
+        "hull_thm35b_basis": [],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 0,
+          "omit_phi3_dim_h": 0,
+          "omit_phi2_dim_h": 0,
+          "omit_phi1_dim_h": 0,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 3,
+        "dim_C_dual": 0,
+        "false_lemma34_3n_minus_k": 3,
+        "lemma34_holds_here": false,
+        "rank_U": 2,
+        "rank_D0": 2,
+        "rank_MC": 6,
+        "pred_dim_dual_3n_minus_rank_MC": 0,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": -3,
+        "sharp_upper_bound_3n_minus_k": 3,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 2,
+        "d_A_witness": [
+          0,
+          0,
+          1,
+          19,
+          9,
+          15
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "2": 24,
+          "3": 1248,
+          "4": 14352
+        },
+        "d_Gray": 4,
+        "d_Gray_witness": [
+          0,
+          0,
+          1,
+          19,
+          9,
+          15
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "4": 360,
+          "5": 3024,
+          "6": 12240
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "kappa": 0,
+        "Omega_nondegenerate": true,
+        "dim_E": 3,
+        "dim_W": 6,
+        "rank_omega_W": 6,
+        "c_rank_Gamma_Omega": 3,
+        "c_from_symp_W": 3,
+        "c_wrong_if_using_hA": 3,
+        "dim_h_A": 0,
+        "dim_rad_Omega": 0,
+        "h_A_subseteq_rad_Omega": true,
+        "h_A_strict_subset_rad_Omega": false,
+        "K": 3,
+        "K_from_WB_rank_W": 3,
+        "K_all_4_routes_agree": true,
+        "encoder_bound_K_plus_c_le_N": true,
+        "dim_E_dual_Omega": 3,
+        "total_dual_vectors_enumerated": 15625,
+        "d_Q_exhaustive_exact": 4,
+        "d_Q_via_rad_Omega": 4,
+        "d_Q_witness": [
+          0,
+          0,
+          1,
+          22,
+          17,
+          10
+        ],
+        "d_Q_min_dual_nonzero": 4,
+        "d_Q_min_dual_nonzero_witness": [
+          0,
+          0,
+          1,
+          22,
+          17,
+          10
+        ],
+        "is_pure_quantum": true,
+        "dual_Omega_weight_dist": {
+          "0": 1,
+          "4": 360,
+          "5": 3024,
+          "6": 12240
+        },
+        "is_omega_self_dual": false,
+        "notation": "[[6,3,4;3]]_25",
+        "bdh_regime_2dQ_le_Nplus2": true,
+        "bdh_lhs": 9,
+        "bdh_rhs_N_plus_c": 9,
+        "bdh_lhs_le_rhs_numeric": true,
+        "bdh_saturated_in_established_regime": true,
+        "unassisted_singleton_lhs_gt_N": true,
+        "unassisted_K_plus_dQ_le_N": false,
+        "is_maximally_entangled": true,
+        "is_zero_entanglement_stabilizer": false,
+        "strictly_entanglement_assisted_in_regime": true,
+        "strictly_entanglement_assisted_numeric": true,
+        "is_mds_in_established_regime": true,
+        "reported_witness_verified": true,
+        "independent_mitm_dQ": 4,
+        "independent_mitm_witness": [
+          0,
+          0,
+          11,
+          1,
+          5,
+          17
+        ],
+        "independent_mitm_stats": {
+          "syndrome_collisions_in_hash": 0,
+          "matches_checked": 1,
+          "left_vecs_hashed": 17571,
+          "right_vecs_scanned": 17612
+        },
+        "alt_field_eaqecc_invariance_verified": true
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 2 (2) in D = F_25 + v F_25' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    },
+    "EX-15": {
+      "id": "EX-15",
+      "field_key": "F4",
+      "field_label": "F4_std: t^2+t+1",
+      "q": 4,
+      "p": 2,
+      "m": 2,
+      "n": 3,
+      "N_profile": 9,
+      "lambda": 1,
+      "kappa": 0,
+      "sigma_order": 1,
+      "sigma_is_id": true,
+      "sigma2_is_id": true,
+      "nu": 1,
+      "lambda_eq_nu": true,
+      "regime_audit": {
+        "claimed_regime": "B",
+        "claimed_proof": "x^3 - (1 (1)) splits completely into 3 linear factors over F_4 (distinct roots: ['1 (1)', '2 (\u03b1)', '3 (\u03b1 + 1)'], mult 1).",
+        "true_regime_def27": "B",
+        "true_factorization": "(x - 1) * (x - 2) * (x - 3)",
+        "p_divides_n": false,
+        "is_squarefree": true,
+        "roots_in_Fq": [
+          1,
+          2,
+          3
+        ],
+        "matches_def27": true
+      },
+      "code_and_invariance": {
+        "canonical_basis": [
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "k": 5,
+        "num_codewords": 1024,
+        "T_lambda_all_codewords_verified_indep": true,
+        "T_lambda_inv_all_codewords_verified_indep": true,
+        "T_nu_all_codewords_verified_indep": true,
+        "dim_right_hull": 3,
+        "right_hull_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "dim_left_L": 3,
+        "left_L_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "right_hull_equals_left_L": true,
+        "dim_dual_direct_A": 4,
+        "dual_direct_A_basis": [
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "dual_exhaustive_bf_checked": false,
+        "dual_and_hull_invariants": {
+          "dual_T_nu_invariant": true,
+          "dual_T_lambda_invariant": true,
+          "hull_T_lambda_invariant_basis": true,
+          "hull_T_nu_invariant_basis": true
+        },
+        "lemma_3_1_verified": true
+      },
+      "gram_and_ablations": {
+        "Gamma_1": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_2": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_3": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Gamma_tilde": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "rank_Gamma_1": 2,
+        "rank_Gamma_2": 0,
+        "rank_Gamma_3": 0,
+        "rank_Gamma": 2,
+        "rank_Gamma_tilde": 2,
+        "dim_h_formula": 3,
+        "hull_thm35b_basis": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "lemma_2_5_verified": true,
+        "ablations": {
+          "true_dim_h": 3,
+          "omit_phi3_dim_h": 3,
+          "omit_phi2_dim_h": 3,
+          "omit_phi1_dim_h": 5,
+          "idempotent_phase1_dim_h": 0,
+          "idempotent_true_D_idem_dim_h": 0,
+          "erroneous_v2eqlam_ring_dim_h": 0
+        }
+      },
+      "lemma_3_4_audit": {
+        "dim_C": 5,
+        "dim_C_dual": 4,
+        "false_lemma34_3n_minus_k": 4,
+        "lemma34_holds_here": true,
+        "rank_U": 2,
+        "rank_D0": 0,
+        "rank_MC": 5,
+        "pred_dim_dual_3n_minus_rank_MC": 4,
+        "corrected_theorem_exact_match": true,
+        "sharp_lower_bound_3n_minus_3k": -6,
+        "sharp_upper_bound_3n_minus_k": 4,
+        "within_sharp_bounds": true
+      },
+      "distances": {
+        "d_A": 1,
+        "d_A_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "wt_dist_A": {
+          "0": 1,
+          "1": 9,
+          "2": 36,
+          "3": 114,
+          "4": 297,
+          "5": 405,
+          "6": 162
+        },
+        "d_Gray": 1,
+        "d_Gray_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "wt_dist_Gray": {
+          "0": 1,
+          "1": 9,
+          "2": 36,
+          "3": 114,
+          "4": 297,
+          "5": 405,
+          "6": 162
+        },
+        "alt_field_poly_rep_invariance_verified": true,
+        "galois_automorphism_invariance_verified": true
+      },
+      "eaqecc_audit": {
+        "kappa": 0,
+        "Omega_nondegenerate": true,
+        "dim_E": 5,
+        "dim_W": 10,
+        "rank_omega_W": 4,
+        "c_rank_Gamma_Omega": 2,
+        "c_from_symp_W": 2,
+        "c_wrong_if_using_hA": 2,
+        "dim_h_A": 3,
+        "dim_rad_Omega": 3,
+        "h_A_subseteq_rad_Omega": true,
+        "h_A_strict_subset_rad_Omega": false,
+        "K": 1,
+        "K_from_WB_rank_W": 1,
+        "K_all_4_routes_agree": true,
+        "encoder_bound_K_plus_c_le_N": true,
+        "dim_E_dual_Omega": 4,
+        "total_dual_vectors_enumerated": 256,
+        "d_Q_exhaustive_exact": 3,
+        "d_Q_via_rad_Omega": 3,
+        "d_Q_witness": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "d_Q_min_dual_nonzero": 1,
+        "d_Q_min_dual_nonzero_witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "is_pure_quantum": false,
+        "dual_Omega_weight_dist": {
+          "0": 1,
+          "1": 9,
+          "2": 27,
+          "3": 30,
+          "4": 27,
+          "5": 81,
+          "6": 81
+        },
+        "is_omega_self_dual": false,
+        "notation": "[[9,1,3;2]]_4",
+        "bdh_regime_2dQ_le_Nplus2": true,
+        "bdh_lhs": 5,
+        "bdh_rhs_N_plus_c": 11,
+        "bdh_lhs_le_rhs_numeric": true,
+        "bdh_saturated_in_established_regime": false,
+        "unassisted_singleton_lhs_gt_N": false,
+        "unassisted_K_plus_dQ_le_N": true,
+        "is_maximally_entangled": false,
+        "is_zero_entanglement_stabilizer": false,
+        "strictly_entanglement_assisted_in_regime": false,
+        "strictly_entanglement_assisted_numeric": false,
+        "is_mds_in_established_regime": false,
+        "reported_witness_verified": true,
+        "independent_mitm_dQ": 3,
+        "independent_mitm_witness": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "independent_mitm_stats": {
+          "syndrome_collisions_in_hash": 71,
+          "matches_checked": 64,
+          "left_vecs_hashed": 255,
+          "right_vecs_scanned": 498
+        },
+        "alt_field_eaqecc_invariance_verified": true
+      },
+      "numeric_discrepancies_vs_phase1_json": [
+        "DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+      ]
+    }
+  },
+  "lemma_3_4_audit": {
+    "counterexamples": [
+      {
+        "id": "CE-L34-1 (minimal char 2, n=1)",
+        "field": "F4 = F_2[a]/(a^2+a+1)",
+        "n": 1,
+        "lambda": 1,
+        "kappa": 0,
+        "C_basis": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "k": 1,
+        "claimed_3n_minus_k": 2,
+        "true_dual_basis": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "true_dim_dual": 1,
+        "exhaustive_bf_verified": true
+      },
+      {
+        "id": "CE-L34-2 (char 3, n=1, dual=0)",
+        "field": "F9 = F_3[a]/(a^2+1)",
+        "n": 1,
+        "lambda": 1,
+        "kappa": 0,
+        "C_basis": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "k": 1,
+        "claimed_3n_minus_k": 2,
+        "true_dual_basis": [],
+        "true_dim_dual": 0,
+        "exhaustive_bf_verified": true
+      }
+    ],
+    "exhaustive_n1_census": {
+      "F4_n1_kap0": {
+        "total_1D_subspaces": 21,
+        "lemma34_holds": 2,
+        "lemma34_fails": 19,
+        "min_dim_dual": 0,
+        "max_dim_dual": 2
+      },
+      "F4_n1_kap1": {
+        "total_1D_subspaces": 21,
+        "lemma34_holds": 2,
+        "lemma34_fails": 19,
+        "min_dim_dual": 0,
+        "max_dim_dual": 2
+      },
+      "F8_n1_kap0": {
+        "total_1D_subspaces": 73,
+        "lemma34_holds": 2,
+        "lemma34_fails": 71,
+        "min_dim_dual": 0,
+        "max_dim_dual": 2
+      },
+      "F8_n1_kap1": {
+        "total_1D_subspaces": 73,
+        "lemma34_holds": 2,
+        "lemma34_fails": 71,
+        "min_dim_dual": 0,
+        "max_dim_dual": 2
+      },
+      "F8_n1_kap2": {
+        "total_1D_subspaces": 73,
+        "lemma34_holds": 2,
+        "lemma34_fails": 71,
+        "min_dim_dual": 0,
+        "max_dim_dual": 2
+      },
+      "F9_n1_kap0": {
+        "total_1D_subspaces": 91,
+        "lemma34_holds": 2,
+        "lemma34_fails": 89,
+        "min_dim_dual": 0,
+        "max_dim_dual": 2
+      },
+      "F9_n1_kap1": {
+        "total_1D_subspaces": 91,
+        "lemma34_holds": 2,
+        "lemma34_fails": 89,
+        "min_dim_dual": 0,
+        "max_dim_dual": 2
+      },
+      "F4_n1_kap0_2D": {
+        "total_2D_subspaces": 21,
+        "lemma34_holds": 2,
+        "lemma34_fails": 19,
+        "min_dim_dual": 0,
+        "max_dim_dual": 1
+      },
+      "F4_n1_kap1_2D": {
+        "total_2D_subspaces": 21,
+        "lemma34_holds": 2,
+        "lemma34_fails": 19,
+        "min_dim_dual": 0,
+        "max_dim_dual": 1
+      }
+    },
+    "sharpness_witnesses": [
+      {
+        "field": "F4",
+        "n": 2,
+        "k": 1,
+        "dim_dual_max": 5,
+        "dim_dual_min": 3,
+        "both_bounds_attained": true
+      },
+      {
+        "field": "F4",
+        "n": 2,
+        "k": 2,
+        "dim_dual_max": 4,
+        "dim_dual_min": 0,
+        "both_bounds_attained": true
+      },
+      {
+        "field": "F4",
+        "n": 3,
+        "k": 1,
+        "dim_dual_max": 8,
+        "dim_dual_min": 6,
+        "both_bounds_attained": true
+      },
+      {
+        "field": "F4",
+        "n": 3,
+        "k": 2,
+        "dim_dual_max": 7,
+        "dim_dual_min": 3,
+        "both_bounds_attained": true
+      },
+      {
+        "field": "F8",
+        "n": 2,
+        "k": 1,
+        "dim_dual_max": 5,
+        "dim_dual_min": 3,
+        "both_bounds_attained": true
+      },
+      {
+        "field": "F8",
+        "n": 2,
+        "k": 2,
+        "dim_dual_max": 4,
+        "dim_dual_min": 0,
+        "both_bounds_attained": true
+      },
+      {
+        "field": "F8",
+        "n": 3,
+        "k": 1,
+        "dim_dual_max": 8,
+        "dim_dual_min": 6,
+        "both_bounds_attained": true
+      },
+      {
+        "field": "F8",
+        "n": 3,
+        "k": 2,
+        "dim_dual_max": 7,
+        "dim_dual_min": 3,
+        "both_bounds_attained": true
+      },
+      {
+        "field": "F9",
+        "n": 2,
+        "k": 1,
+        "dim_dual_max": 5,
+        "dim_dual_min": 3,
+        "both_bounds_attained": true
+      },
+      {
+        "field": "F9",
+        "n": 2,
+        "k": 2,
+        "dim_dual_max": 4,
+        "dim_dual_min": 0,
+        "both_bounds_attained": true
+      },
+      {
+        "field": "F9",
+        "n": 3,
+        "k": 1,
+        "dim_dual_max": 8,
+        "dim_dual_min": 6,
+        "both_bounds_attained": true
+      },
+      {
+        "field": "F9",
+        "n": 3,
+        "k": 2,
+        "dim_dual_max": 7,
+        "dim_dual_min": 3,
+        "both_bounds_attained": true
+      }
+    ]
+  },
+  "existing_baselines_audit": {
+    "BASE-01": {
+      "field": "F9",
+      "n": 2,
+      "lam": 1,
+      "kap": 0,
+      "k": 1,
+      "d_A": 4,
+      "d_Gray": 6,
+      "dim_h": 0,
+      "dim_dual": 3,
+      "eaqecc_notation": "[[6,5,2;1]]_9",
+      "eaqecc_dQ": 2
+    },
+    "BASE-02": {
+      "field": "F9",
+      "n": 2,
+      "lam": 3,
+      "kap": 0,
+      "k": 1,
+      "d_A": 2,
+      "d_Gray": 2,
+      "dim_h": 1,
+      "dim_dual": 5,
+      "eaqecc_notation": "[[6,4,1;0]]_9",
+      "eaqecc_dQ": 1
+    }
+  },
+  "audit_counterexamples_indep": {
+    "AUDIT-01": {
+      "field": "F9",
+      "n": 1,
+      "vec": [
+        1,
+        0,
+        1
+      ],
+      "k": 1,
+      "claimed_3n_minus_k": 2,
+      "true_dim_dual": 1,
+      "true_dual_basis": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "bf_cardinality": 9
+    },
+    "AUDIT-01b": {
+      "field": "F9",
+      "n": 1,
+      "vec": [
+        1,
+        1,
+        0
+      ],
+      "k": 1,
+      "claimed_3n_minus_k": 2,
+      "true_dim_dual": 0,
+      "true_dual_basis": [],
+      "bf_cardinality": 1
+    },
+    "AUDIT-04": {
+      "field": "F4",
+      "n": 2,
+      "k": 3,
+      "2k": 6,
+      "3n": 6,
+      "dim_dual_A": 3,
+      "dim_h_A": 3,
+      "C_eq_C_perp_0": true,
+      "T_lambda_all_codewords": true,
+      "published_proof_valid": false,
+      "statement_true_all_kappa": true
+    },
+    "AUDIT-05": {
+      "field": "F9",
+      "n": 2,
+      "k_E": 4,
+      "dim_E_dual_Omega": 2,
+      "c": 2,
+      "K": 0,
+      "is_Ed_subseteq_E": true,
+      "d_Q": null,
+      "T_lambda_all_codewords": true
+    }
+  },
+  "EX15_dual_decomposition": {
+    "in_h_Omega": {
+      "0": 1,
+      "1": 9,
+      "2": 27,
+      "3": 27
+    },
+    "in_E_minus_h_Omega": {},
+    "in_dual_minus_E": {
+      "3": 3,
+      "4": 27,
+      "5": 81,
+      "6": 81
+    }
+  },
+  "mitm_collision_stress_test": {
+    "EX-07": {
+      "mitm_dQ": 2,
+      "exhaustive_dQ": 2,
+      "stats": {
+        "syndrome_collisions_in_hash": 6,
+        "matches_checked": 1,
+        "left_vecs_hashed": 20,
+        "right_vecs_scanned": 58
+      }
+    },
+    "EX-08": {
+      "mitm_dQ": 3,
+      "exhaustive_dQ": 3,
+      "stats": {
+        "syndrome_collisions_in_hash": 12,
+        "matches_checked": 1,
+        "left_vecs_hashed": 81,
+        "right_vecs_scanned": 238
+      }
+    },
+    "EX-09": {
+      "mitm_dQ": 2,
+      "exhaustive_dQ": 2,
+      "stats": {
+        "syndrome_collisions_in_hash": 0,
+        "matches_checked": 1,
+        "left_vecs_hashed": 14,
+        "right_vecs_scanned": 19
+      }
+    },
+    "EX-10": {
+      "mitm_dQ": 3,
+      "exhaustive_dQ": 3,
+      "stats": {
+        "syndrome_collisions_in_hash": 84,
+        "matches_checked": 1,
+        "left_vecs_hashed": 192,
+        "right_vecs_scanned": 222
+      }
+    },
+    "EX-11": {
+      "mitm_dQ": 5,
+      "exhaustive_dQ": 5,
+      "stats": {
+        "syndrome_collisions_in_hash": 0,
+        "matches_checked": 1,
+        "left_vecs_hashed": 1361,
+        "right_vecs_scanned": 1239
+      }
+    },
+    "EX-12": {
+      "mitm_dQ": 3,
+      "exhaustive_dQ": 3,
+      "stats": {
+        "syndrome_collisions_in_hash": 1300,
+        "matches_checked": 1,
+        "left_vecs_hashed": 2187,
+        "right_vecs_scanned": 2554
+      }
+    },
+    "EX-13": {
+      "mitm_dQ": 4,
+      "exhaustive_dQ": 4,
+      "stats": {
+        "syndrome_collisions_in_hash": 0,
+        "matches_checked": 2,
+        "left_vecs_hashed": 4908,
+        "right_vecs_scanned": 5036
+      }
+    },
+    "EX-14": {
+      "mitm_dQ": 4,
+      "exhaustive_dQ": 4,
+      "stats": {
+        "syndrome_collisions_in_hash": 0,
+        "matches_checked": 1,
+        "left_vecs_hashed": 17571,
+        "right_vecs_scanned": 17612
+      }
+    },
+    "EX-15": {
+      "mitm_dQ": 3,
+      "exhaustive_dQ": 3,
+      "stats": {
+        "syndrome_collisions_in_hash": 71,
+        "matches_checked": 64,
+        "left_vecs_hashed": 255,
+        "right_vecs_scanned": 498
+      }
+    }
+  },
+  "post_audit_hashes_unchanged": true,
+  "discrepancies_summary": [
+    {
+      "id": "EX-01",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 3 (\u03b1 + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-02",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 3 (\u03b1 + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-03",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 2 (\u03b1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-04",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 3 (\u03b1) in D = F_9 + v F_9' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-05",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 2 (2) in D = F_27 + v F_27' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-06",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_16 + v F_16' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-07",
+      "issue": "EAQECC dual_Omega_weight_dist mismatch"
+    },
+    {
+      "id": "EX-07",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-08",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 2 (\u03b1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-09",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-10",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 3 (\u03b1 + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-11",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 3 (\u03b1 + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-12",
+      "issue": "EAQECC dual_Omega_weight_dist mismatch"
+    },
+    {
+      "id": "EX-12",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 2 (2) in D = F_27 + v F_27' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-13",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_16 + v F_16' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-14",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 2 (2) in D = F_25 + v F_25' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    },
+    {
+      "id": "EX-15",
+      "issue": "DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)"
+    }
+  ],
+  "bdh_violation_probe": {
+    "checked": 2148,
+    "violations": []
+  },
+  "elapsed_seconds": 11.639,
+  "timestamp_utc_end": "2026-12-25T08:49:48Z"
+}

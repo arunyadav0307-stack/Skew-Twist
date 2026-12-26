@@ -1,0 +1,37 @@
+random F4 n=1 kappa=0: 100 cases passed
+random F4 n=1 kappa=1: 100 cases passed
+random F4 n=2 kappa=0: 100 cases passed
+random F4 n=2 kappa=1: 100 cases passed
+random F8 n=2 kappa=0: 100 cases passed
+random F8 n=2 kappa=1: 100 cases passed
+random F8 n=2 kappa=2: 100 cases passed
+random F9 n=2 kappa=0: 100 cases passed
+random F9 n=2 kappa=1: 100 cases passed
+random F27 n=2 kappa=1: 100 cases passed
+random F27 n=3 kappa=1: 100 cases passed
+exhaustive F4 n=1 kappa=0 k=0: 1 subspaces, self-dual=0, Gamma=0=1, mismatches=0 (0.0s)
+exhaustive F4 n=1 kappa=0 k=1: 21 subspaces, self-dual=0, Gamma=0=1, mismatches=0 (0.004s)
+exhaustive F4 n=1 kappa=0 k=2: 21 subspaces, self-dual=0, Gamma=0=0, mismatches=0 (0.004s)
+exhaustive F4 n=1 kappa=0 k=3: 1 subspaces, self-dual=0, Gamma=0=0, mismatches=0 (0.0s)
+exhaustive F4 n=1 kappa=1 k=0: 1 subspaces, self-dual=0, Gamma=0=1, mismatches=0 (0.0s)
+exhaustive F4 n=1 kappa=1 k=1: 21 subspaces, self-dual=0, Gamma=0=1, mismatches=0 (0.013s)
+exhaustive F4 n=1 kappa=1 k=2: 21 subspaces, self-dual=0, Gamma=0=0, mismatches=0 (0.013s)
+exhaustive F4 n=1 kappa=1 k=3: 1 subspaces, self-dual=0, Gamma=0=0, mismatches=0 (0.0s)
+exhaustive F4 n=2 kappa=0 k=0: 1 subspaces, self-dual=0, Gamma=0=1, mismatches=0 (0.0s)
+exhaustive F4 n=2 kappa=0 k=1: 1365 subspaces, self-dual=0, Gamma=0=85, mismatches=0 (0.134s)
+exhaustive F4 n=2 kappa=0 k=2: 93093 subspaces, self-dual=0, Gamma=0=101, mismatches=0 (11.271s)
+exhaustive F4 n=2 kappa=0 k=3: 376805 subspaces, self-dual=5, Gamma=0=5, mismatches=0 (52.023s)
+exhaustive F4 n=2 kappa=0 k=4: 93093 subspaces, self-dual=0, Gamma=0=0, mismatches=0 (12.845s)
+exhaustive F4 n=2 kappa=0 k=5: 1365 subspaces, self-dual=0, Gamma=0=0, mismatches=0 (0.183s)
+exhaustive F4 n=2 kappa=0 k=6: 1 subspaces, self-dual=0, Gamma=0=0, mismatches=0 (0.0s)
+exhaustive F4 n=2 kappa=1 k=0: 1 subspaces, self-dual=0, Gamma=0=1, mismatches=0 (0.0s)
+exhaustive F4 n=2 kappa=1 k=1: 1365 subspaces, self-dual=0, Gamma=0=293, mismatches=0 (0.183s)
+exhaustive F4 n=2 kappa=1 k=2: 93093 subspaces, self-dual=0, Gamma=0=409, mismatches=0 (12.63s)
+exhaustive F4 n=2 kappa=1 k=3: 376805 subspaces, self-dual=21, Gamma=0=21, mismatches=0 (54.787s)
+exhaustive F4 n=2 kappa=1 k=4: 93093 subspaces, self-dual=0, Gamma=0=0, mismatches=0 (13.788s)
+exhaustive F4 n=2 kappa=1 k=5: 1365 subspaces, self-dual=0, Gamma=0=0, mismatches=0 (0.199s)
+exhaustive F4 n=2 kappa=1 k=6: 1 subspaces, self-dual=0, Gamma=0=0, mismatches=0 (0.0s)
+{
+  "status": "all executed checks passed; finite computations corroborate the proof in Report 09",
+  "elapsed_seconds": 159.573
+}

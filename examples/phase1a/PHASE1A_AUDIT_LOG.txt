@@ -1,0 +1,100 @@
+==============================================================================
+PHASE 1A — INDEPENDENT HOSTILE MATHEMATICAL AUDIT SUITE (THIRD VERIFICATION ROUTE)
+Python: 3.11.2 (pure stdlib only)
+==============================================================================
+
+[SECTION 1] Recording SHA-256 baseline hashes of all read-only targets...
+  main_research_paper.tex                              547e8a456939b351... (81211 B)
+  verify_all.py                                        78d21b53b3897823... (34723 B)
+  examples/phase1/PHASE1_FINAL_REPORT.md               90a77aaf8c1a68db... (45307 B)
+  examples/phase1/PHASE1_EXAMPLES_REGISTER.md          2e361cd38856fc58... (144329 B)
+  examples/phase1/phase1_examples_data.json            47fc0833848a31eb... (234279 B)
+  examples/phase1/engine_a.py                          604d758a6a58c0b5... (71502 B)
+  examples/phase1/engine_b.py                          67f6281512d9bcfb... (44206 B)
+  examples/phase1/explore_and_build_examples.py        8b8f17091355ccab... (24636 B)
+  examples/phase1/verify_phase1_suite.py               5acd7967883c31b5... (41377 B)
+  examples/phase1/generate_phase1_reports.py           4416002761b4e53e... (74305 B)
+
+[SECTION 3A] Constructing & axiom-verifying 6 standard + 6 alternate finite fields...
+  F4  std=F4_std: t^2+t+1              | alt=F4_alt: t^2+t+1 (Galois perm alpha->alpha^2) | ring-iso + Frob-equiv VERIFIED
+  F8  std=F8_std: t^3+t+1              | alt=F8_alt: t^3+t^2+1                            | ring-iso + Frob-equiv VERIFIED
+  F9  std=F9_std: t^2+1                | alt=F9_alt: t^2+1 (Galois perm alpha->alpha^3)   | ring-iso + Frob-equiv VERIFIED
+  F16 std=F16_std: t^4+t+1             | alt=F16_alt: t^4+t^3+1                           | ring-iso + Frob-equiv VERIFIED
+  F25 std=F25_std: t^2+t+2             | alt=F25_alt: t^2-2 (t^2+3)                       | ring-iso + Frob-equiv VERIFIED
+  F27 std=F27_std: t^3-t+1             | alt=F27_alt: t^3+2t+2                            | ring-iso + Frob-equiv VERIFIED
+
+[SECTION 3-7] Running complete independent third-route audit on EX-01 .. EX-15...
+  EX-01: F8  n=2 lam= 3 kap=1 reg_claim=C/TRUE=C | k=3 dimH=1 dimL=1 H==L:False dimDual= 3 (3n-k= 3) dA=1 dG=1 eq=N/A            | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 3 (α + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-02: F8  n=2 lam= 3 kap=1 reg_claim=C/TRUE=C | k=3 dimH=1 dimL=1 H==L:True  dimDual= 2 (3n-k= 3) dA=2 dG=2 eq=N/A            | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 3 (α + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-03: F4  n=2 lam= 2 kap=1 reg_claim=C/TRUE=C | k=4 dimH=2 dimL=2 H==L:True  dimDual= 2 (3n-k= 2) dA=1 dG=1 eq=N/A            | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 2 (α) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-04: F9  n=2 lam= 3 kap=1 reg_claim=B/TRUE=B | k=4 dimH=2 dimL=2 H==L:True  dimDual= 2 (3n-k= 2) dA=1 dG=1 eq=N/A            | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 3 (α) in D = F_9 + v F_9' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-05: F27 n=3 lam= 2 kap=1 reg_claim=C/TRUE=C | k=3 dimH=1 dimL=1 H==L:True  dimDual= 3 (3n-k= 6) dA=3 dG=3 eq=N/A            | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 2 (2) in D = F_27 + v F_27' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-06: F16 n=2 lam= 1 kap=1 reg_claim=C/TRUE=C | k=3 dimH=1 dimL=1 H==L:True  dimDual= 3 (3n-k= 3) dA=1 dG=1 eq=N/A            | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_16 + v F_16' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-07: F4  n=4 lam= 1 kap=0 reg_claim=C/TRUE=C | k=3 dimH=1 dimL=1 H==L:True  dimDual= 3 (3n-k= 9) dA=5 dG=7 eq=[[12,8,2;2]]_4 | disc=2
+      [!] EAQECC dual_Omega_weight_dist mismatch
+      [!] DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-08: F4  n=3 lam= 2 kap=0 reg_claim=A/TRUE=A | k=3 dimH=0 dimL=0 H==L:True  dimDual= 0 (3n-k= 6) dA=4 dG=5 eq=[[9,5,3;2]]_4  | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 2 (α) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-09: F4  n=3 lam= 1 kap=0 reg_claim=B/TRUE=B | k=3 dimH=0 dimL=0 H==L:True  dimDual= 0 (3n-k= 6) dA=4 dG=5 eq=[[9,3,2;0]]_4  | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-10: F8  n=2 lam= 3 kap=0 reg_claim=C/TRUE=C | k=2 dimH=0 dimL=0 H==L:True  dimDual= 0 (3n-k= 4) dA=3 dG=5 eq=[[6,3,3;1]]_8  | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 3 (α + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-11: F8  n=2 lam= 3 kap=0 reg_claim=C/TRUE=C | k=4 dimH=0 dimL=0 H==L:True  dimDual= 0 (3n-k= 2) dA=2 dG=3 eq=[[6,2,5;4]]_8  | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 3 (α + 1) in D = F_8 + v F_8' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-12: F27 n=2 lam= 2 kap=0 reg_claim=A/TRUE=A | k=2 dimH=0 dimL=0 H==L:True  dimDual= 0 (3n-k= 4) dA=3 dG=5 eq=[[6,4,3;2]]_27 | disc=2
+      [!] EAQECC dual_Omega_weight_dist mismatch
+      [!] DOC ERROR: item_4 claims 'v^2 = 2 (2) in D = F_27 + v F_27' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-13: F16 n=2 lam= 1 kap=0 reg_claim=C/TRUE=C | k=3 dimH=0 dimL=0 H==L:True  dimDual= 0 (3n-k= 3) dA=2 dG=4 eq=[[6,2,4;2]]_16 | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_16 + v F_16' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-14: F25 n=2 lam= 2 kap=0 reg_claim=B/TRUE=B | k=3 dimH=0 dimL=0 H==L:True  dimDual= 0 (3n-k= 3) dA=2 dG=4 eq=[[6,3,4;3]]_25 | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 2 (2) in D = F_25 + v F_25' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+  EX-15: F4  n=3 lam= 1 kap=0 reg_claim=B/TRUE=B | k=5 dimH=3 dimL=3 H==L:True  dimDual= 4 (3n-k= 4) dA=1 dG=1 eq=[[9,1,3;2]]_4  | disc=1
+      [!] DOC ERROR: item_4 claims 'v^2 = 1 (1) in D = F_4 + v F_4' (falsely implying v^2=lambda in D; manuscript L272 fixes v^2=0 always)
+
+[SECTION 2] Deep hostile audit of Lemma 3.4 (counterexamples, exhaustive census, corrected theorem)...
+  Verified 2 minimal counterexamples + 9 exhaustive n=1 censuses + 12 sharpness witness pairs (3n-3k and 3n-k BOTH sharp!)
+
+[SECTION 9] Deep hostile checks on Theorem 4.3 / Remark 4.4 / GHW bound & Prop 3.12(c)...
+  EX-11 check: [[6,2,5;4]]_8 | bdh_regime=False | bdh_lhs=10 vs N+c=10 | unassisted_K+2(dQ-1)=10 vs N=6 | K+dQ=7 vs N=6
+  Tested 2148 random stabilizer EAQECCs over F2/F3 (N=4..6): violations of K+2(d_Q-1)<=N+c = 0
+
+[SECTION 3B] Auditing existing_baselines_regression_only & manuscript_audit_counterexamples...
+  Baseline BASE-01: F9 n=2 lam=1 kap=0 k=1 dA=4 dG=6 dimH=0 eq=[[6,5,2;1]]_9
+  Baseline BASE-02: F9 n=2 lam=3 kap=0 k=1 dA=2 dG=2 dimH=1 eq=[[6,4,1;0]]_9
+
+[SECTION 3C & 7B] Auditing AUDIT-01..05, EX-15 dual decomposition, and independent MITM collision stats...
+  AUDIT-01: F9 n=1 k=1 -> dim_dual=1 != 2=3n-k (brute-force |C^perp_0|=9) VERIFIED
+  AUDIT-01b: F9 n=1 k=1 -> dim_dual=0 != 2=3n-k (brute-force |C^perp_0|=1) VERIFIED
+  AUDIT-04: F4 n=2 k=3 -> C=C^perp_0 (dim=3, T_1-inv=True); pub proof INVALID (cites Lem 3.4), stmt TRUE for ALL kappa
+  AUDIT-05: F9 n=2 k_E=4 -> E^perp_Omega subsetneq E (dim=2, c=2, K=0, d_Q=None, T_1-inv=True)
+  EX-15 dual decomp (256 vecs): h_Omega={'0': 1, '1': 9, '2': 27, '3': 27} | E\h_Omega={} | E^perp\E={'3': 3, '4': 27, '5': 81, '6': 81}
+  Independent MITM stress test matched 100% exhaustive d_Q across all EX-07..EX-15 (EX-12 had 1,300 syndrome collisions; EX-15 had 71 collisions / 64 matches).
+
+[SECTION 1B] Verifying ZERO modifications to all read-only repository files...
+  ALL 10 read-only target files are 100% BYTE-FOR-BYTE UNCHANGED.
+
+Total elapsed: 11.639s | Total logged discrepancies/flags: 17
+==============================================================================
+
+[PHASE 1A FINAL REPAIR / REPORTS 09-12] 2026-12-24
+  Final verifier process: phase-1a-repaired-verifier-full--4f095dcf; exit 0; 159.573 s.
+  Verifier SHA-256: 3d1c5a3ed8faee9ee10c980c7674f6e6c8fb0942a26378c7c38d2fb08a3841f6.
+  Saved JSON/TXT regenerated after the final verifier assertions; 1,100 random cases passed.
+  Exhaustive F4 n=2 total: 565,723 subspaces per kappa; all criterion mismatch counts zero.
+  Independent F8 n=2 kappa=1 brute-force check over all 8^6 ambient vectors confirmed the
+  recorded non-involutory raw-double-dual counterexample.
+  Legacy verify_all.py regression: exit 0, 30/30 finite checks PASS; its universal-scope
+  statement is superseded by Report 09 because it includes false Lemma 3.4.
+  Reports 09-12 and PHASE1A_FINAL_REPORT.md created; manuscript and other source records
+  were not edited. No __pycache__ directories remain.
+  Final Git observation: HEAD 5997b155680d6f3e2751cee69094fa14dfea2c8e; the checkout has
+  pre-existing README.md modification and many pre-existing untracked files. This differs
+  from the earlier session summary and was not reset or overwritten by this pass.
+  Final gate: HOLD pending explicit supervisor approval. No commit/push/Phase 2 performed.
+==============================================================================
