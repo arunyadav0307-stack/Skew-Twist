@@ -221,7 +221,9 @@ hull satisfies the dichotomy $h_{\kappa}(C)\in\{0,V\}$ with
 $h_{\kappa}(C)=V$ if and only if $C=A_{0}\times V$ -- in particular
 non-separable codes have trivial hull -- and both are invariant under
 $T_{\lambda}$ and $T_{\nu}$ with no hypothesis relating $\nu$ and $\lambda$
-(Theorem~3.9); Corollary~3.10 draws the LCD, self-orthogonality and
+(Theorem~3.9). Theorem~3.9(c) also gives an explicit $R$-closure criterion in
+terms of the three projection bits and $\dim_{S}C$, together with the six
+possible $R$-closed codes; Corollary~3.10 draws the LCD, self-orthogonality and
 self-duality consequences, and Proposition~3.11 shows by explicit codes over
 $\F_{9}$ that the irreducibility boundary is sharp; Proposition~3.12 records
 the criteria, including a one-generator closed form.
@@ -826,6 +828,10 @@ b=[\,\exists c\in C: c^{2}\ne 0\,],\quad
 c_{0}=[\,\exists c\in C: c^{3}\ne 0\,]
 \end{equation}
 (truth values, block coordinates of $\Phi(C)$), and $V=\{(0\mid v\beta)\}$.
+Write $r=\dim_{S}\Phi(C)$ and, regarding the truth values as integers, put
+\[
+\delta=a+b+(b\vee c_{0}).
+\]
 Then:
 \begin{enumerate}
 \item[\textup{(a)}] \textup{(coordinate theorem)}
@@ -842,6 +848,21 @@ $\lambda$-QT code $A_{0}\subseteq\F^{n}$; here $A_{0}=\pi_{1}C$, and
 $A_{0}\in\{0,\F^{n}\}$ because $S$ is a field.  In that case $C$ is
 separable.  Consequently, if $C$ is non-separable then $h_{\kappa}(C)=0$.
 Finally $h_{\kappa}(C)$ is invariant under $T_{\lambda}$ and $T_{\nu}$.
+\item[\textup{(c)}] \textup{(R-closure and dual dimensions)} The profile
+image $\Phi(RC)$ is an $S$-subspace and
+\[
+\dim_{S}\Phi(RC)=\delta,\qquad
+\dim_{\F}C^{\perp_{\kappa}}=(3-\delta)n.
+\]
+Moreover $RC=C$ if and only if $r=\delta$. Equivalently, in profile
+coordinates, $RC=C$ exactly for
+\[
+C\in\{0,\ S e_{1},\ S e_{3},\ S e_{1}\oplus S e_{3},\
+S e_{2}\oplus S e_{3},\ S^{3}\},
+\]
+where $e_{1},e_{2},e_{3}$ are the standard block vectors. For these six
+codes, $h_{\kappa}(C)=V$ precisely for $S e_{3}$ and
+$S e_{1}\oplus S e_{3}$, and $h_{\kappa}(C)=0$ for the other four.
 \end{enumerate}
 \end{theorem}
 
@@ -918,6 +939,57 @@ $C\ne A_{0}\times V$ and hence $h_{\kappa}(C)=0$.  Bi-invariance holds because
 $h_{\kappa}(C)\in\{0,V\}$ and both $0$ and $V$ are fixed by $T_{\lambda}$ and
 $T_{\nu}$ ($T_{\lambda}(0\mid v\beta)=(0\mid vT_{\lambda}\beta)\in V$,
 likewise for $T_{\nu}$).
+
+(c) Work in profile coordinates and let
+\[
+P_{1}(z)=(z^{1},0,0),\qquad P_{2}(z)=(0,z^{2},z^{3}),\qquad
+\mathcal N(z)=(0,0,z^{2}).
+\]
+Multiplication by $(1\mid0)$, $(0\mid1)$, and $(0\mid v)$, respectively,
+induces $P_{1}$, $P_{2}$, and $\mathcal N$. These three operators are
+$S$-linear, and
+\[
+P_{1}^{2}=P_{1},\qquad P_{2}^{2}=P_{2},\qquad \mathcal N^{2}=0,\qquad
+P_{2}\mathcal N=0,\qquad \mathcal N P_{2}=\mathcal N.
+\]
+The other mixed products among $P_{1},P_{2},\mathcal N$ are zero by inspection,
+and $P_{1}+P_{2}=\mathrm{id}$. Since $(1\mid0),(0\mid1),(0\mid v)$ form an
+$\F$-basis of $R$, and $C$ is $\F$-linear, decomposing every coefficient in
+this basis gives
+\[
+\Phi(RC)=P_{1}(\Phi C)+P_{2}(\Phi C)+\mathcal N(\Phi C).
+\]
+Indeed, the right-hand side is contained in $\Phi(RC)$ and contains
+$\Phi C$ because $P_{1}+P_{2}=\mathrm{id}$; conversely, every $R$-linear
+combination of elements of $C$ is an $\F$-linear combination of their images
+under $P_{1},P_{2},\mathcal N$. The displayed identities also show that the
+right-hand side is invariant under all three operators: for example,
+$\mathcal N$ sends $P_{2}(\Phi C)$ to $\mathcal N(\Phi C)$ and kills the
+other two summands. Each summand is an $S$-subspace because
+$P_{1},P_{2},\mathcal N$ are $S$-linear and $\Phi C$ is an $S$-subspace;
+hence their sum, and therefore $\Phi(RC)$, is an $S$-subspace.
+
+Because $S$ is a field, $P_{1}(\Phi C)$ is either $0$ or $S e_{1}$, according
+as $a=0$ or $a=1$. If $b=0$, then $\mathcal N(\Phi C)=0$, and
+$P_{2}(\Phi C)$ is either $0$ or $S e_{3}$, according as $c_{0}=0$ or $1$.
+If $b=1$, then $\mathcal N(\Phi C)=S e_{3}$, while $P_{2}(\Phi C)$ contains
+$(0,s_{2},s_{3})$ with $s_{2}\ne0$. Subtracting $s_{3}e_{3}$ and scaling by
+$s_{2}^{-1}$ gives $e_{2}$, and hence
+$P_{2}(\Phi C)+\mathcal N(\Phi C)=S e_{2}\oplus S e_{3}$. Therefore
+\[
+\dim_{S}\Phi(RC)=a+b+(b\vee c_{0})=\delta.
+\]
+Lemma~\ref{lem:dual-dim} and $\dim_{\F}S=n$ now give
+$\dim_{\F}C^{\perp_{\kappa}}=(3-\delta)n$. Since
+$\Phi C\subseteq\Phi(RC)$ and both are $S$-subspaces, their dimensions agree
+exactly when $\Phi C=\Phi(RC)$. Since $\Phi$ is bijective, it follows that
+$RC=C$ if and only if $r=\delta$.
+
+If $RC=C$, then $\Phi C$ is exactly the sum displayed above, whose possible
+forms are the six coordinate forms in part (c). Conversely, each of those six
+forms is invariant under $P_{1},P_{2},\mathcal N$, and hence is $R$-closed.
+Finally, part (b) applied to the six forms gives $h_{\kappa}(C)=V$ exactly for
+$S e_{3}$ and $S e_{1}\oplus S e_{3}$, and gives zero hull for the other four.
 \end{proof}
 
 Note that no relation between $\nu=\lambda^{-\sigma^{-1}}$ and $\lambda$
@@ -1363,7 +1435,8 @@ determined by three projection bits of $C$ alone, the hull takes only the
 values $0$ and $V$, it equals $V$ exactly for the separable codes
 $C=A_{0}\times V$, and both the dual and the hull are invariant under
 $T_{\lambda}$ and $T_{\nu}$ with no hypothesis relating
-$\nu=\lambda^{-\sigma^{-1}}$ and $\lambda$ (Theorem~3.9); explicit Regime-B
+$\nu=\lambda^{-\sigma^{-1}}$ and $\lambda$ (Theorem~3.9), including its explicit
+$R$-closure criterion and six possible $R$-closed Regime-A forms; explicit Regime-B
 codes over $\F_{9}$ show that the hull dichotomy, the trivial-hull consequence
 for non-separable codes, and bi-invariance need not hold when irreducibility
 fails (Proposition~3.11); they do not refute the coordinate formula for the
