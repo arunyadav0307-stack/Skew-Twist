@@ -69,7 +69,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-for command_name in unzip pdflatex kpsewhich pdfinfo pdftotext pdffonts sha256sum mktemp readlink; do
+for command_name in unzip pdflatex kpsewhich pdfinfo pdftotext pdffonts sha256sum mktemp readlink python3; do
   command -v "$command_name" >/dev/null 2>&1 || fail "required command is unavailable: $command_name"
 done
 
@@ -234,6 +234,11 @@ if ! pdftotext "$OUTPUT_PDF" "$OUTPUT_DIR/main_research_paper.txt" > "$OUTPUT_DI
   fail "generated PDF text extraction failed"
 fi
 [[ -s "$OUTPUT_DIR/main_research_paper.txt" ]] || fail "generated PDF has no extractable text"
+# Check the exact flat-source TeX paired with this PDF.  Guard-only mode does
+# not regenerate or modify the manuscript.
+python3 "$REPO_ROOT/build/assemble.py" --guard-only \
+  --tex "$SOURCE_DIR/main_research_paper.tex" \
+  --pdf-text "$OUTPUT_DIR/main_research_paper.txt"
 if grep -Fq '??' "$OUTPUT_DIR/main_research_paper.txt"; then
   fail "generated PDF contains unresolved ?? markers"
 fi

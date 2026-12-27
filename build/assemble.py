@@ -1,3 +1,4 @@
+import argparse
 import re
 from pathlib import Path
 
@@ -6,6 +7,58 @@ from pathlib import Path
 # draft-core transformations would revert those repairs.  This assembler now
 # consumes the repaired fragment and preserves all non-table content.
 root = str(Path(__file__).resolve().parent.parent)
+
+
+def guard_declarations(tex, pdf_text=None):
+    """Require the historical declarations in TeX and, when supplied, PDF text."""
+    declarations = r"\section*{Declarations}"
+    required_tex = (
+        declarations,
+        r"\noindent\textbf{Funding:}",
+        r"\noindent\textbf{Declaration of competing interest:}",
+        r"\noindent\textbf{Data and code availability:}",
+        r"\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}",
+    )
+    for fragment in required_tex:
+        assert fragment in tex, "missing declaration fragment in generated TeX: " + fragment
+    assert tex.index(declarations) < tex.index(r"\begin{thebibliography}"), \
+        "Declarations must precede the bibliography"
+    assert "author input required" not in tex.lower(), \
+        "author-input marker found in generated TeX"
+    assert "https://github.com/arunyadav0307-stack/Skew-Twist" in tex
+    assert r"verify\_all.py" in tex
+    assert r"examples/phaseA/phaseA\_verify.py" in tex
+
+    if pdf_text is None:
+        return
+    normalized_pdf = " ".join(pdf_text.split())
+    pdf_lower = normalized_pdf.lower()
+    assert "declarations" in pdf_lower, "Declarations heading missing from PDF text"
+    for phrase in (
+        "funding",
+        "competing interest",
+        "data and code availability",
+        "generative ai",
+    ):
+        assert phrase in pdf_lower, "missing declaration in PDF text: " + phrase
+    assert "author input required" not in pdf_lower, \
+        "author-input marker found in PDF text"
+    for fragment in ("verify_all.py", "phaseA_verify.py"):
+        assert fragment in normalized_pdf, "missing verification script in PDF text: " + fragment
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--guard-only", action="store_true")
+parser.add_argument("--pdf-text", type=Path)
+parser.add_argument("--tex", type=Path, default=Path(root + "/main_research_paper.tex"))
+args = parser.parse_args()
+if args.guard_only:
+    if args.pdf_text is None:
+        parser.error("--guard-only requires --pdf-text")
+    guard_declarations(args.tex.read_text(), args.pdf_text.read_text())
+    print("DECLARATION_GUARD=PASS (exact TeX and PDF text)")
+    raise SystemExit(0)
+
 body = open(root + '/build/manuscript_body.tex').read().rstrip()
 phase_a = open(root + '/examples/phaseA/phaseA_section.tex').read().rstrip()
 
@@ -119,11 +172,31 @@ intro = open(root + '/build/intro.tex').read()
 concl = open(root + '/build/conclusion.tex').read()
 bib = open(root + '/build/bib.tex').read()
 
-# Unconfirmed declaration wording is deliberately not emitted into the paper.
-# The marked draft remains in submission/declarations.md and the author-input
-# registers; no declaration, approval, or responsibility statement is invented.
-out = preamble + "\n" + intro + "\n" + body.rstrip() + "\n\n" + concl + "\n" + bib + "\n\\end{document}\n"
-assert "AUTHOR INPUT REQUIRED" not in out
+# Restore the d001985 declaration wording verbatim, apart from the explicitly
+# permitted reproduction-file-list update in Data and code availability.  The
+# separate registers retain the authors' unconfirmed status; no new factual
+# claim or approval is added here.
+decls = r"""\section*{Declarations}
+
+\noindent\textbf{Funding:} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\medskip
+\noindent\textbf{Declaration of competing interest:} The authors declare no competing interests.
+
+\medskip
+\noindent\textbf{Data and code availability:} The deterministic verification code supporting the finite computations reported in this article is publicly available at\\
+\url{https://github.com/arunyadav0307-stack/Skew-Twist}\\
+in the files \texttt{verify\_all.py} and \texttt{examples/phaseA/phaseA\_verify.py} of the accompanying repository snapshot; the verification scripts and audit records are included in the repository.
+
+"""
+
+ai_decl = r"""\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+During the preparation of this work the author(s) used an AI assistant accessed through Arena.ai's Agent Mode in order to assist in developing the manuscript text and the presentation of its proofs, in revising the manuscript in response to review, in designing and implementing the computational verification of the explicit finite-field examples reported in this article, and in preparing the accompanying submission material. After using this tool/service, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.
+
+"""
+
+out = preamble + "\n" + intro + "\n" + body.rstrip() + "\n\n" + concl + "\n" + decls + "\n" + ai_decl + "\n" + bib + "\n\\end{document}\n"
 # Phase 12 submission guards: keep the confirmed author emails in future
 # generated versions.  Citation/reference consistency is checked below.
 assert r"\ead{arunyadav0307@gmail.com}" in out
@@ -131,6 +204,7 @@ assert r"\ead{vipin@gurugramuniversity.com}" in out
 # Typesetting fix: literal Unicode em-dashes are replaced by LaTeX ---.
 # The Phase 10 quantum rewrite may change the number of these characters.
 out = out.replace('\u2014', '---')
+guard_declarations(out)
 open(root + '/main_research_paper.tex', 'w').write(out)
 print("main_research_paper.tex written:", len(out.splitlines()), "lines")
 # quick label/ref inventory
