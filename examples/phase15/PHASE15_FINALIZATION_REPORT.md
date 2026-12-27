@@ -160,7 +160,7 @@ Additional author-side review actions are: complete spelling/grammar and residua
 
 ## 8. Git, remote, and PR state
 
-The Phase 15 change is one administrative commit on top of starting commit `b6f9d01378d759244dee1f928581a4811679367c`, on the existing branch `arena/fbca6d70-skew-twist`.  No other branch was created, switched to, or pushed.
+The Phase 15 changes are administrative commits on top of starting commit `b6f9d01378d759244dee1f928581a4811679367c`, on the existing branch `arena/fbca6d70-skew-twist`.  The initial implementation commit was `5a14d61d95650b2ab44689b0fd6a952644c87c4e`; this report-only follow-up records the final Git wording.  No other branch was created, switched to, or pushed.
 
 The final post-push verification uses the following authoritative checks:
 
@@ -171,7 +171,7 @@ gh pr view 1 --json state,headRefOid,headRefName,url
 git status --short --branch
 ```
 
-The final record is that local HEAD, remote HEAD, and PR #1 `headRefOid` are equal to the Phase 15 commit; the worktree is clean; PR #1 is open and unmerged.  The exact full commit identifier is reported in the final response after the push.  PR #1 was not merged and no journal submission was made.
+The final post-push record is that local HEAD, remote HEAD, and PR #1 `headRefOid` are equal to the final Phase 15 commit; the worktree is clean; PR #1 is open and unmerged (`mergedAt = null`).  The exact final commit hash, push result, remote HEAD, and post-push worktree status are reported in the session completion message; the hash is not embedded in this report because embedding a commit's own hash would change that commit.  PR #1 was not merged and no journal submission was made.
 
 ## 9. Official guidance carried into the author form
 
