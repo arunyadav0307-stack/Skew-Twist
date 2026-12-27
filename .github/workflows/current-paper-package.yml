@@ -9,6 +9,9 @@ on:
       - arena/fbca6d70-skew-twist
     paths:
       - .github/workflows/current-paper-package.yml
+      - main_research_paper.tex
+      - build/**
+      - examples/phaseA/**
   workflow_dispatch:
 
 permissions:
