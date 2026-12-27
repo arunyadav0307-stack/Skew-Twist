@@ -401,10 +401,8 @@ $\Gamma_{i}=(\varphi_{i}(b_{a},b_{b}))_{a,b}$ ($i=1,2,3$) and the stacked matrix
 of size $k\times 3k$ (horizontal concatenation) are attached to the three
 forms on $\Phi(C)$.  The vertical $3k\times k$ stacking of the same blocks is
 $\widetilde{\Gamma}^{\mathsf T}$ in the notation of Theorem~\ref{thm:dim}, so
-its rank is $\rank_{\F}(\widetilde{\Gamma})$; this need not agree with
-$\rank_{\F}(\Gamma)$ when $\sigma^{2}\ne\mathrm{id}$ (an explicit example
-with $\rank_{\F}(\Gamma)\ne\rank_{\F}(\widetilde{\Gamma})$ is recorded in
-the audit material accompanying this paper), while for
+its rank is $\rank_{\F}(\widetilde{\Gamma})$; when $\sigma^{2}\ne\mathrm{id}$
+the two matrix stackings must be distinguished, while for
 $\sigma^{2}=\mathrm{id}$ the two ranks agree by Theorem~\ref{thm:dim}.  Every
 dimension statement below is phrased in terms of $\widetilde{\Gamma}$, whose
 definition is fixed in Theorem~\ref{thm:dim}, so no choice of stacking
@@ -591,9 +589,8 @@ $\kappa=0$ -- then $(\varphi_{i}(u,v))^{\sigma}=\varphi_{i}(v,u)$ for all
 $u,v\in\F^{3n}$, the two slots may be exchanged, and \eqref{eq:radical} reads
 in either slot order; this covers $\kappa=0$, every worked example of this
 paper, and the whole of Section~\ref{sec:eaqecc}.  For $\sigma^{2}\ne\mathrm{id}$
-the two slot orders define different sets in general (an explicit example is
-recorded in the audit material accompanying this paper), and only the
-right-slot forms above are correct.
+the two slot orders must be distinguished, and only the right-slot forms above
+are correct.
 
 \begin{lemma}[dimension of the dual]\label{lem:dual-dim}
 With $R$ and $RC$ as defined above, let $C\subseteq M$ be $\F$-linear.  Then
@@ -1028,16 +1025,98 @@ self-dual witness in Remark~\ref{rem:criteria-status} does not depend on them.
 \end{proposition}
 
 \begin{proof}
-Each code is given by explicit generators over $\F_{9}=\F_{3}[t]/\langle t^{2}+1\rangle$,
-and each claimed property (the hull, its dimension, its images under
-$T_{\lambda}$ and $T_{\nu}$, and non-separability of $C_{2}$) is the value
-of a finite computation on these explicit data, regenerated in
-\texttt{verify\_all.py} section F (checks F5--F8); an explicit object with
-finitely checkable properties is a proof of the corresponding existential
-statement.  For the last sentence:
-no dichotomy or invariance statement is asserted for Regime C in this
-proposition, so there is nothing further to prove here.  The separate witness
-in Remark~\ref{rem:criteria-status} is outside this proposition.
+Write $S=\F_{9}[x]/\langle x^{2}-3\rangle$ and use profile coordinates
+$(a\mid b\mid c)$, with each block written in the basis $1,x$; the last block
+is the $v$-coordinate.  For $\mu\in\F_{9}^{\times}$, the shift is
+$T_{\mu}(a_{0}+a_{1}x)=\mu a_{1}+a_{0}x$ in each block.  The elements
+$e_{1}=2+4x$ and $e_{2}=2+8x$ satisfy
+\[
+e_{1}^{2}=e_{1},\qquad e_{2}^{2}=e_{2},\qquad e_{1}+e_{2}=1,\qquad
+e_{1}e_{2}=0,
+\]
+and $xe_{1}=7e_{1}$, $xe_{2}=5e_{2}$.  Thus the $S$-closures are computed by
+taking $1,x$-multiples of the displayed generators and row-reducing.
+For $C_{1}=v e_{1}S$, the generator is $(0\mid0\mid e_{1})$, and the closure
+has basis $(0,0,0,0,1,8)$.  For $C_{2}$, the generators are
+$(1\mid0\mid e_{1})$ and $(0\mid0\mid e_{2})$, and their closure has basis
+\[
+(1,0,0,0,0,8),\qquad(0,1,0,0,0,1),\qquad(0,0,0,0,1,4).
+\]
+For the reverse witness, take the five generators
+\[
+(1,0\mid0,0\mid0,0),\quad(0,1\mid0,0\mid0,0),\quad
+(0,0\mid1+4x\mid0,0),
+\]
+\[
+(0,0\mid0,0\mid1,0),\quad(0,0\mid0,0\mid0,1).
+\]
+Its closure has basis
+\[
+(1,0,0,0,0,0),\ (0,1,0,0,0,0),\ (0,0,1,4,0,0),\
+(0,0,0,0,1,0),\ (0,0,0,0,0,1).
+\]
+At $\kappa=0$, solving the right-slot pairing equations directly gives the
+following dual bases:
+\[
+\begin{aligned}
+C_{1}^{\perp_{0}}=\operatorname{span}\{&
+(1,0,0,0,0,0),\ (0,1,0,0,0,0),\\
+&(0,0,4,1,0,0),\ (0,0,0,0,1,0),\ (0,0,0,0,0,1)\},\\
+C_{2}^{\perp_{0}}=\operatorname{span}\{&
+(0,0,0,0,1,0),\ (0,0,0,0,0,1)\},\\
+C_{7}^{\perp_{0}}=\operatorname{span}\{(0,0,0,0,8,1)\},
+\end{aligned}
+\]
+where $C_{7}$ denotes the reverse-witness code.  Intersecting these duals
+with the displayed code bases gives
+\[
+h_{0}(C_{1})=C_{1}=\operatorname{span}\{(0,0,0,0,1,8)\},\qquad
+\dim h_{0}(C_{1})=1,
+\]
+\[
+h_{0}(C_{2})=v e_{2}S
+=\operatorname{span}\{(0,0,0,0,1,4)\},\qquad
+\dim h_{0}(C_{2})=1,
+\]
+and
+\[
+h_{0}(C_{7})=\operatorname{span}\{(0,0,0,0,1,7)\},\qquad
+\dim h_{0}(C_{7})=1.
+\]
+Since $\dim V=2$, the first hull is neither $0$ nor $V$.  For non-separability
+of $C_{2}$, let $\pi_{2}$ project onto the last two profile blocks.  Direct
+projection and row-reduction give
+\[
+\pi_{1}(C_{2})=\operatorname{span}\{(1,0),(0,1)\},\qquad
+\pi_{2}(C_{2})=\operatorname{span}\{(0,0,1,0),(0,0,0,1)\}.
+\]
+Hence $\dim\pi_{1}(C_{2})=\dim\pi_{2}(C_{2})=2$, so their product has
+dimension $4$, whereas $\dim C_{2}=3$; therefore
+$C_{2}\ne\pi_{1}(C_{2})\times\pi_{2}(C_{2})$.
+Finally, here $\nu=3^{-1}=6$.  For the first hull,
+\[
+T_{3}(0,0,0,0,1,8)=(0,0,0,0,7,1)
+=7(0,0,0,0,1,8),
+\]
+so $T_{\lambda}$ preserves $h_{0}(C_{1})$, whereas
+\[
+T_{6}(0,0,0,0,1,8)=(0,0,0,0,5,1)
+\]
+is not a scalar multiple of $(0,0,0,0,1,8)$, so $T_{\nu}$ does not preserve
+it.  For the reverse witness,
+\[
+T_{3}(0,0,0,0,1,7)=(0,0,0,0,4,1)
+\]
+is not a scalar multiple of $(0,0,0,0,1,7)$, while
+\[
+T_{6}(0,0,0,0,1,7)=(0,0,0,0,8,1)
+=8(0,0,0,0,1,7).
+\]
+Thus the reverse one-sided invariance also fails.  These are direct
+computations from the displayed generators; \texttt{verify\_all.py}, section
+F, is used only as a cross-check.  No dichotomy or invariance statement is
+asserted for Regime C here; the separate witness in
+Remark~\ref{rem:criteria-status} is outside this proposition.
 \end{proof}
 
 \begin{proposition}[LCD, self-orthogonality, self-duality criteria; one-generator closed form]\label{prop:criteria}
@@ -1109,9 +1188,11 @@ Theorems~\ref{thm:radical} and~\ref{thm:dim} and of nondegeneracy; they are
 presented as criteria, not as deep new theorems.  The closed form (d) is
 stated and proved in the coupling-inclusive form above; no claim is made
 that $W$ is an $S$-submodule, and no clause beyond those displayed is
-asserted.  Outside Regime A, general nonexistence is not claimed; it is proved in
-Corollary~\ref{cor:regimeA}(c) and for the rank-one free family
-($\dim_{\F}g\cdot S\le n<3n/2$).  In contrast, over $\F_{4}$, with $n=2$,
+asserted.  In Regime A, general nonexistence is proved in
+Corollary~\ref{cor:regimeA}(c), and for the rank-one free family
+($\dim_{\F}g\cdot S\le n<3n/2$) by the same dimension obstruction; outside
+Regime A no general nonexistence is claimed, and the Regime-C self-dual
+witness displayed below shows that such a general statement would be false.  In contrast, over $\F_{4}$, with $n=2$,
 $\lambda=1$, the code with profile basis
 \[
 (1,1,0,0,0,0),\quad(0,0,1,1,0,0),\quad(0,0,0,0,1,1)
@@ -1728,8 +1809,9 @@ Generator polynomial matrices of the Galois hulls of multi-twisted codes,
 doi:10.1016/j.ffa.2025.102712.
 
 \bibitem{TakiEldinTwoSided} R.~F. Taki Eldin,
-The two-sided Galois duals of multi-twisted codes,
-arXiv:2210.07402 (2022).
+Two-sided Galois duals of multi-twisted codes,
+\emph{Journal of Applied Mathematics and Computing} 69(4) (2023), 3459--3487.
+doi:10.1007/s12190-023-01889-1; arXiv:2210.07402.
 
 \bibitem{Bajalan} M.~Bajalan, A.~Fotue Tabue, J.~Kabor\'e,
 E.~Mart\'inez-Moro,
@@ -1745,7 +1827,8 @@ doi:10.1016/j.disc.2025.114465; arXiv:2412.09937.
 \bibitem{BhowmickEtAl} S. Bhowmick, A. Fotue-Tabue, E. Mart{\'i}nez-Moro,
 R. Bandi and S. Bagchi,
 Do non-free LCD codes over finite commutative Frobenius rings exist?,
-arXiv:1901.10836 (2019). doi:10.1007/s10623-019-00713-x.
+\emph{Designs, Codes and Cryptography} 88(5) (2020), 825--840.
+doi:10.1007/s10623-019-00713-x; arXiv:1901.10836.
 
 \bibitem{GaoWuFu} J.~Gao, T.~Wu, F.-W.~Fu,
 Hulls of double cyclic codes,
@@ -1816,7 +1899,7 @@ New entanglement-assisted quantum codes from $k$-Galois dual codes,
 \emph{Finite Fields and Their Applications} 55 (2019), 21--32.
 doi:10.1016/j.ffa.2018.09.001.
 
-\bibitem{Cao2021} B.~Cao,
+\bibitem{Cao2021} M.~Cao,
 MDS codes with Galois hulls of arbitrary dimensions and the related
 entanglement-assisted quantum error correction,
 \emph{IEEE Transactions on Information Theory} 67(12) (2021), 7964--7984.

@@ -1,0 +1,24 @@
+PHASE_G_INDEPENDENT_PROOF=PASS
+FIELD=F9; encoding=a+3b; n=2; lambda=3; kappa=0; nu=6
+MODULUS_ROOTS=[5, 7]
+IDEMPOTENTS: e1^2=e1; e2^2=e2; e1+e2=1; e1*e2=0
+X_E1=(5,2)=7*e1; X_E2=(7,2)=5*e2
+C1_BASIS={(0,0,0,0,1,8)}; k=1
+C1_RIGHT_DUAL_BASIS={(1,0,0,0,0,0), (0,1,0,0,0,0), (0,0,4,1,0,0), (0,0,0,0,1,0), (0,0,0,0,0,1)}; dim=5
+C1_HULL_BASIS={(0,0,0,0,1,8)}; dim=1
+C1_SHIFTS: T_lambda: image=(0,0,0,0,7,1), scalar=7, invariant=True; T_nu: image=(0,0,0,0,5,1), scalar=None, invariant=False
+C2_BASIS={(1,0,0,0,0,8), (0,1,0,0,0,1), (0,0,0,0,1,4)}; k=3
+C2_RIGHT_DUAL_BASIS={(0,0,0,0,1,0), (0,0,0,0,0,1)}; dim=2
+C2_HULL_BASIS={(0,0,0,0,1,4)}; dim=1
+C2_SHIFTS: T_lambda: image=(0,0,0,0,5,1), scalar=5, invariant=True; T_nu: image=(0,0,0,0,7,1), scalar=None, invariant=False
+C7_BASIS={(1,0,0,0,0,0), (0,1,0,0,0,0), (0,0,1,4,0,0), (0,0,0,0,1,0), (0,0,0,0,0,1)}; k=5
+C7_RIGHT_DUAL_BASIS={(0,0,0,0,8,1)}; dim=1
+C7_HULL_BASIS={(0,0,0,0,1,7)}; dim=1
+C7_SHIFTS: T_lambda: image=(0,0,0,0,4,1), scalar=None, invariant=False; T_nu: image=(0,0,0,0,8,1), scalar=8, invariant=True
+C1_HULL_EQUALS_C1=True; dim_V=2
+C2_HULL_EQUALS_V_E2_S=True
+C2_NONSEPARABLE=True; k=3; dim_pi1=2; dim_pi2=2; dim_projection_product=4
+REGIME_C_FACTOR=x^2-1=(x-1)^2 in characteristic 2
+REGIME_C_KAPPA_0: k=3; dim_dual=3; dim_hull=3; Gamma_zero=True; 2k=3n=True; fixed=True; selfdual_right=True; selfdual_left=True
+REGIME_C_KAPPA_1: k=3; dim_dual=3; dim_hull=3; Gamma_zero=True; 2k=3n=True; fixed=True; selfdual_right=True; selfdual_left=True
+RESULT_JSON=/home/user/Skew-Twist/examples/phaseG/phaseG_results.json

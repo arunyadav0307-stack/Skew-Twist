@@ -1,0 +1,543 @@
+{
+  "field_F9": "F3[t]/(t^2+1), a+bt -> a+3b",
+  "n": 2,
+  "lambda": 3,
+  "kappa": 0,
+  "nu": 6,
+  "modulus_roots": [
+    5,
+    7
+  ],
+  "e1": [
+    2,
+    4
+  ],
+  "e2": [
+    2,
+    8
+  ],
+  "e1_squared": [
+    2,
+    4
+  ],
+  "e2_squared": [
+    2,
+    8
+  ],
+  "e1_plus_e2": [
+    1,
+    0
+  ],
+  "e1_times_e2": [
+    0,
+    0
+  ],
+  "x_times_e1": [
+    5,
+    2
+  ],
+  "x_times_e2": [
+    7,
+    2
+  ],
+  "raw_C1": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  ],
+  "C1_basis": [
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      8
+    ]
+  ],
+  "C1_right_dual_basis": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "C1_hull_basis": [
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      8
+    ]
+  ],
+  "C1_dim_V": 2,
+  "C1_hull_equals_C1": true,
+  "C1_hull_is_V": false,
+  "raw_C2": [
+    [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        8
+      ]
+    ]
+  ],
+  "C2_basis": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      8
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      4
+    ]
+  ],
+  "C2_right_dual_basis": [
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "C2_hull_basis": [
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      4
+    ]
+  ],
+  "C2_hull_equals_v_e2_S": true,
+  "C2_pi1_basis": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "C2_pi2_basis": [
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "C2_projection_product_basis": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "C2_nonseparable": true,
+  "raw_C7": [
+    [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  ],
+  "C7_basis": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "C7_right_dual_basis": [
+    [
+      0,
+      0,
+      0,
+      0,
+      8,
+      1
+    ]
+  ],
+  "C7_hull_basis": [
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      7
+    ]
+  ],
+  "C7_hull_equals_right_dual": true,
+  "shift_images": {
+    "C1": {
+      "T_lambda": {
+        "image": [
+          0,
+          0,
+          0,
+          0,
+          7,
+          1
+        ],
+        "scalar": 7,
+        "invariant": true
+      },
+      "T_nu": {
+        "image": [
+          0,
+          0,
+          0,
+          0,
+          5,
+          1
+        ],
+        "scalar": null,
+        "invariant": false
+      }
+    },
+    "C2": {
+      "T_lambda": {
+        "image": [
+          0,
+          0,
+          0,
+          0,
+          5,
+          1
+        ],
+        "scalar": 5,
+        "invariant": true
+      },
+      "T_nu": {
+        "image": [
+          0,
+          0,
+          0,
+          0,
+          7,
+          1
+        ],
+        "scalar": null,
+        "invariant": false
+      }
+    },
+    "C7": {
+      "T_lambda": {
+        "image": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          1
+        ],
+        "scalar": null,
+        "invariant": false
+      },
+      "T_nu": {
+        "image": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          1
+        ],
+        "scalar": 8,
+        "invariant": true
+      }
+    }
+  },
+  "regime_C": {
+    "field": "F4",
+    "n": 2,
+    "lambda": 1,
+    "factorization": "x^2-1=(x-1)^2 in characteristic 2",
+    "generators": [
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "cases": [
+      {
+        "kappa": 0,
+        "k": 3,
+        "dim_right_dual": 3,
+        "dim_left_dual": 3,
+        "dim_hull": 3,
+        "dim_RC": 3,
+        "gamma_zero": true,
+        "two_k_equals_3n": true,
+        "generators_fixed_by_T_lambda": true,
+        "selfdual_right": true,
+        "selfdual_left": true
+      },
+      {
+        "kappa": 1,
+        "k": 3,
+        "dim_right_dual": 3,
+        "dim_left_dual": 3,
+        "dim_hull": 3,
+        "dim_RC": 3,
+        "gamma_zero": true,
+        "two_k_equals_3n": true,
+        "generators_fixed_by_T_lambda": true,
+        "selfdual_right": true,
+        "selfdual_left": true
+      }
+    ]
+  }
+}

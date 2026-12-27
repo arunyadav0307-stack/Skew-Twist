@@ -176,6 +176,40 @@ intro = open(root + '/build/intro.tex').read()
 concl = open(root + '/build/conclusion.tex').read()
 bib = open(root + '/build/bib.tex').read()
 
+# Phase G: apply only the three authorized bibliography corrections here.
+# build/bib.tex is the read-only source fragment; each guard requires exactly
+# one occurrence so an unexpected source change stops assembly.
+bibliography_replacements = (
+    (
+        r"""\bibitem{TakiEldinTwoSided} R.~F. Taki Eldin,
+The two-sided Galois duals of multi-twisted codes,
+arXiv:2210.07402 (2022).""",
+        r"""\bibitem{TakiEldinTwoSided} R.~F. Taki Eldin,
+Two-sided Galois duals of multi-twisted codes,
+\emph{Journal of Applied Mathematics and Computing} 69(4) (2023), 3459--3487.
+doi:10.1007/s12190-023-01889-1; arXiv:2210.07402.""",
+    ),
+    (
+        r"""\bibitem{BhowmickEtAl} S. Bhowmick, A. Fotue-Tabue, E. Mart{\'i}nez-Moro,
+R. Bandi and S. Bagchi,
+Do non-free LCD codes over finite commutative Frobenius rings exist?,
+arXiv:1901.10836 (2019). doi:10.1007/s10623-019-00713-x.""",
+        r"""\bibitem{BhowmickEtAl} S. Bhowmick, A. Fotue-Tabue, E. Mart{\'i}nez-Moro,
+R. Bandi and S. Bagchi,
+Do non-free LCD codes over finite commutative Frobenius rings exist?,
+\emph{Designs, Codes and Cryptography} 88(5) (2020), 825--840.
+doi:10.1007/s10623-019-00713-x; arXiv:1901.10836.""",
+    ),
+    (
+        r"""\bibitem{Cao2021} B.~Cao,""",
+        r"""\bibitem{Cao2021} M.~Cao,""",
+    ),
+)
+for old_entry, new_entry in bibliography_replacements:
+    if bib.count(old_entry) != 1:
+        raise AssertionError("authorized bibliography guard did not match exactly once")
+    bib = bib.replace(old_entry, new_entry, 1)
+
 # Restore the d001985 declaration wording verbatim, apart from the explicitly
 # permitted reproduction-file-list update in Data and code availability.  The
 # separate registers retain the authors' unconfirmed status; no new factual
