@@ -1,0 +1,179 @@
+name: phase23-source-package
+
+# Phase 23: publish the verified flat manuscript source ZIP and prove that the
+# same bytes can be built with the documented clean-build procedure. Generated
+# PDFs and build logs are not committed to the repository.
+on:
+  push:
+    branches:
+      - arena/fbca6d70-skew-twist
+    paths:
+      - .github/workflows/phase23-source-package.yml
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the Phase 23 branch
+        uses: actions/checkout@v4
+
+      - name: Install standard TeX Live and PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            poppler-utils \
+            unzip \
+            python3
+
+      - name: Create and verify the Phase 23 source ZIP
+        env:
+          EXPECTED_ZIP_SHA256: 6a15b82c329573b89645b5b9ea7ffa3adaa50fb42a9485283c8df92e54ac5aca
+        run: |
+          set -euo pipefail
+          package_dir="$RUNNER_TEMP/phase23-package"
+          mkdir -p "$package_dir"
+          zip="$package_dir/manuscript_source_phase23.zip"
+
+          # Preserve the already verified canonical ZIP bytes exactly.  The new
+          # release filename is distinct; no repository package is overwritten.
+          cp submission/latex_source_flat.zip "$zip"
+          cmp -s submission/latex_source_flat.zip "$zip"
+          actual_hash=$(sha256sum "$zip" | awk '{print $1}')
+          [[ "$actual_hash" == "$EXPECTED_ZIP_SHA256" ]]
+          unzip -t "$zip" | tee "$package_dir/zip-test.log"
+
+          actual_members=$(unzip -Z1 "$zip" | LC_ALL=C sort)
+          expected_members=$'elsarticle-num.bst\nelsarticle.cls\nmain_research_paper.tex'
+          [[ "$actual_members" == "$expected_members" ]]
+
+          python3 - "$zip" <<'PY'
+          import hashlib
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          archive = Path(sys.argv[1])
+          expected = {
+              "main_research_paper.tex": Path("main_research_paper.tex"),
+              "elsarticle.cls": Path("source_paper/elsarticle.cls"),
+              "elsarticle-num.bst": Path("source_paper/elsarticle-num.bst"),
+          }
+          with zipfile.ZipFile(archive) as stream:
+              assert stream.testzip() is None
+              assert set(stream.namelist()) == set(expected)
+              assert all("/" not in name for name in stream.namelist())
+              for name, source in expected.items():
+                  data = stream.read(name)
+                  assert data == source.read_bytes(), name
+                  digest = hashlib.sha256(data).hexdigest()
+                  print(f"MEMBER={name} BYTES={len(data)} SHA256={digest}")
+          print(f"ZIP_SHA256={hashlib.sha256(archive.read_bytes()).hexdigest()}")
+          print(f"ZIP_BYTES={archive.stat().st_size}")
+          print("FLAT_SOURCE_MATCH=PASS")
+          PY
+
+          sha256sum "$zip" > "$package_dir/zip-sha256.txt"
+          stat -c '%s' "$zip" > "$package_dir/zip-size.txt"
+          printf 'BUILD_INPUT=submission/latex_source_flat.zip\nUPLOAD_COPY=%s\nBYTE_IDENTICAL_BUILD_INPUT=yes\n' "$zip" > "$package_dir/package-manifest.txt"
+          printf '::notice::Phase 23 ZIP SHA-256: %s\n' "$actual_hash"
+          printf '::notice::Phase 23 ZIP size: %s bytes\n' "$(stat -c '%s' "$zip")"
+          printf '::notice::Phase 23 ZIP members: %s\n' "$actual_members"
+
+      - name: Build from a clean extraction using the documented procedure
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/phase23-output"
+          mkdir -p "$output_dir"
+          if bash submission/build_manuscript.sh "$output_dir"; then
+            echo "Phase 23 clean build completed"
+          else
+            rc=$?
+            echo "Documented build script exited with status $rc"
+            if [[ -f "$output_dir/build-status.txt" ]]; then
+              cat "$output_dir/build-status.txt"
+            fi
+            exit "$rc"
+          fi
+
+      - name: Publish the source ZIP as a GitHub Release asset
+        id: release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PACKAGE_DIR: ${{ runner.temp }}/phase23-package
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          zip="$PACKAGE_DIR/manuscript_source_phase23.zip"
+          test -s "$zip"
+          hash=$(sha256sum "$zip" | awk '{print $1}')
+          bytes=$(stat -c '%s' "$zip")
+          tag="phase23-manuscript-source-${RUN_ID}-${RUN_ATTEMPT}"
+          notes="Phase 23 clean flat manuscript source ZIP. SHA-256: ${hash}. Size: ${bytes} bytes. Contents: main_research_paper.tex, elsarticle.cls, elsarticle-num.bst. Clean build run: https://github.com/${GH_REPO}/actions/runs/${RUN_ID}. Visual review and author confirmations remain pending; this is not a submission-readiness claim."
+          gh release create "$tag" \
+            --target "${GITHUB_SHA}" \
+            --title "Phase 23 manuscript source ZIP (run ${RUN_ID})" \
+            --notes "$notes"
+          gh release upload "$tag" "$zip"
+          url="https://github.com/${GH_REPO}/releases/download/${tag}/manuscript_source_phase23.zip"
+          printf 'RELEASE_TAG=%s\n' "$tag" >> "$GITHUB_OUTPUT"
+          printf 'DOWNLOAD_URL=%s\n' "$url" >> "$GITHUB_OUTPUT"
+          printf '::notice::Phase 23 release tag: %s\n' "$tag"
+          printf '::notice::Phase 23 direct download: %s\n' "$url"
+
+      - name: Upload clean-build evidence without generated PDF bytes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase23-source-build-evidence
+          path: |
+            ${{ runner.temp }}/phase23-output/*.log
+            ${{ runner.temp }}/phase23-output/*.txt
+            ${{ runner.temp }}/phase23-package/zip-*
+            ${{ runner.temp }}/phase23-package/package-manifest.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Report package and clean-build metadata
+        if: always()
+        env:
+          OUTPUT_DIR: ${{ runner.temp }}/phase23-output
+          PACKAGE_DIR: ${{ runner.temp }}/phase23-package
+          RELEASE_URL: ${{ steps.release.outputs.DOWNLOAD_URL }}
+        run: |
+          if [[ -f "$PACKAGE_DIR/zip-sha256.txt" ]]; then
+            cat "$PACKAGE_DIR/zip-sha256.txt" | while IFS= read -r line; do printf '::notice::Phase 23 %s\n' "$line"; done
+          fi
+          if [[ -f "$PACKAGE_DIR/zip-size.txt" ]]; then
+            printf '::notice::Phase 23 ZIP bytes: %s\n' "$(cat "$PACKAGE_DIR/zip-size.txt")"
+          fi
+          if [[ -f "$OUTPUT_DIR/build-status.txt" ]]; then
+            grep -E '^(STATUS|COMPLETED_PASSES|GENERATED_PAGES|REFERENCE_PAGES|GENERATED_PAGE_SIZE|REFERENCE_PAGE_SIZE)=' "$OUTPUT_DIR/build-status.txt" \
+              | while IFS= read -r line; do printf '::notice::Phase 23 build %s\n' "$line"; done || true
+          fi
+          if [[ -f "$OUTPUT_DIR/pdf-sha256.txt" ]]; then
+            generated_hash=$(awk '{print $1}' "$OUTPUT_DIR/pdf-sha256.txt")
+            reference_hash=$(sha256sum main_research_paper.pdf | awk '{print $1}')
+            printf '::notice::Phase 23 generated PDF SHA-256: %s\n' "$generated_hash"
+            printf '::notice::Phase 23 preserved reference SHA-256: %s\n' "$reference_hash"
+            if [[ "$generated_hash" == "$reference_hash" ]]; then
+              echo '::notice::Phase 23 generated PDF byte identity: YES'
+            else
+              echo '::notice::Phase 23 generated PDF byte identity: NO; clean rebuild is not represented as byte-identical'
+            fi
+          fi
+          if [[ -n "$RELEASE_URL" ]]; then
+            printf '::notice::Phase 23 source ZIP download: %s\n' "$RELEASE_URL"
+          fi
+          echo '::notice::Phase 23 visual review and author confirmations remain pending; no submission readiness is claimed.'
