@@ -1,0 +1,44 @@
+name: manuscript-build
+
+# Manual dispatch only: committing this workflow does not start a build.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the selected branch
+        uses: actions/checkout@v4
+
+      - name: Install standard TeX Live and PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            poppler-utils \
+            unzip
+
+      - name: Build from a clean source-ZIP extraction
+        run: |
+          output_dir="$RUNNER_TEMP/phase18-output"
+          mkdir -p "$output_dir"
+          bash submission/build_manuscript.sh "$output_dir"
+
+      - name: Upload generated PDF and complete build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manuscript-phase18-build
+          path: |
+            ${{ runner.temp }}/phase18-output/
+          if-no-files-found: warn
+          retention-days: 14
