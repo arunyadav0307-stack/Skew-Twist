@@ -36,10 +36,10 @@ preamble = r"""\documentclass[preprint,12pt]{elsarticle}
   pdfsubject={Coding theory}
 }
 \urlstyle{same}
-% Layout-only adjustment: keep older displays within the printable measure
-% without changing any theorem, proposition, lemma, or proof text.
-\addtolength{\textwidth}{48pt}
-\setlength{\emergencystretch}{6em}
+% Keep the journal class measure unchanged.  The two unbreakable displays are
+% handled locally in manuscript_body.tex; this modest stretch is only a layout
+% aid and does not alter any protected statement or proof text.
+\setlength{\emergencystretch}{3em}
 
 % Notation macros (following the style of the source manuscript)
 \newcommand{\F}{\mathbb{F}}
@@ -119,30 +119,11 @@ intro = open(root + '/build/intro.tex').read()
 concl = open(root + '/build/conclusion.tex').read()
 bib = open(root + '/build/bib.tex').read()
 
-decls = r"""\section*{Declarations}
-
-\noindent\textbf{Funding (draft; AUTHOR INPUT REQUIRED):} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.  The author(s) must confirm or replace this draft wording.
-
-\medskip
-\noindent\textbf{Declaration of competing interest (draft; AUTHOR INPUT REQUIRED):} The authors declare no competing interests.  This wording requires author confirmation.
-
-\medskip
-\noindent\textbf{Data and code availability (draft; AUTHOR INPUT REQUIRED):} The deterministic verification code supporting the finite computations reported in this article is publicly available at\\
-\url{https://github.com/arunyadav0307-stack/Skew-Twist}\\
-in the file \texttt{verify\_all.py} of the accompanying repository snapshot; the verification scripts and audit records are included in the repository.  The final public link and accessibility require author confirmation.
-
-\medskip
-\noindent\textbf{Other author declarations:} AUTHOR INPUT REQUIRED for the corresponding-author designation and contact details, full postal addresses, ORCID, ethics, CRediT contributions and acknowledgements, coauthor approval and consent, permissions, and all other declarations requiring author confirmation.  No unconfirmed declaration is asserted here.
-
-"""
-
-ai_decl = r"""\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-
-\noindent\textbf{Generative-AI disclosure (draft; AUTHOR INPUT REQUIRED):} During the preparation of this work an AI assistant accessed through Arena.ai's Agent Mode was used to assist with manuscript text and presentation, proof review, computational verification of the explicit finite-field examples, and preparation of submission material.  Author review and approval of this wording and of the required responsibility statement are AUTHOR INPUT REQUIRED.
-
-"""
-
-out = preamble + "\n" + intro + "\n" + body.rstrip() + "\n\n" + concl + "\n" + decls + "\n" + ai_decl + "\n" + bib + "\n\\end{document}\n"
+# Unconfirmed declaration wording is deliberately not emitted into the paper.
+# The marked draft remains in submission/declarations.md and the author-input
+# registers; no declaration, approval, or responsibility statement is invented.
+out = preamble + "\n" + intro + "\n" + body.rstrip() + "\n\n" + concl + "\n" + bib + "\n\\end{document}\n"
+assert "AUTHOR INPUT REQUIRED" not in out
 # Phase 12 submission guards: keep the confirmed author emails in future
 # generated versions.  Citation/reference consistency is checked below.
 assert r"\ead{arunyadav0307@gmail.com}" in out

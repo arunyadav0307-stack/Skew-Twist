@@ -1,0 +1,75 @@
+Skew-Twist Phase A-Fix package manifest
+=======================================
+
+Branch: arena/fbca6d70-skew-twist
+Pre-fix commit: b4733abba82dc5291375eafaab0434cbbdefbec9
+Protected-text comparison baseline: d001985c702125590d320f305596cf3a07aa5a95
+
+Canonical sources
+-----------------
+Canonical repaired body: build/manuscript_body.tex
+Assembler: build/assemble.py
+Generated Phase A fragment: examples/phaseA/phaseA_section.tex
+Generated manuscript: main_research_paper.tex (do not hand-edit)
+Generated manuscript SHA-256: 3a5f842ac8ff4dcd51722b6e222c08aaf5351fe53604e1bc662b34fe303e31b5
+Generated manuscript lines: 1829
+Generated manuscript labels: 54 total; 54 unique
+Bibliography entries: 28
+
+Regeneration and reproducibility
+--------------------------------
+Run python3 -B examples/phaseA/phaseA_verify.py, then
+python3 -B examples/phaseA/phaseA_make_tables.py, then
+python3 -B build/assemble.py.
+Repeating the verifier/generator/assembler sequence gave byte-identical output
+for the generated TeX, table fragment, CSV, and verification log.
+The journal class geometry is unchanged; the assembler uses 3 em emergency
+stretch. The first display has a local multline break and the second theorem
+has a local font group outside its protected body.
+
+PDF and final release asset
+---------------------------
+Local three-pass AE/font diagnostic: 34 pages; zero TeX errors; zero overfull
+annotations. The exact final CI-built PDF page count and SHA-256 are recorded
+by the packaging run and in the generated PACKAGE_CONTENTS.txt/release metadata;
+historical repository PDFs are not substitutes.
+Final release asset: skew_twist_paper_package.zip
+Final release asset count: 1
+The asset contains main_research_paper.pdf compiled from the exact fix commit.
+Its run-specific tag, direct download URL, ZIP hash, and PDF hash are reported
+by the current-paper-package workflow. Visual inspection was NOT PERFORMED;
+this is not a submission-readiness claim.
+
+Case inventory
+--------------
+Printed manuscript cases: 25 = 16 main rows + M07-M15 (9 supplementary rows).
+Verification rows retained: 35; ROWS_PASS=35; ROWS_FAIL=0.
+Audit-only A01-A10 rows remain in examples/phaseA/phaseA_recomputed.csv and
+examples/phaseA/phaseA_verification.txt, not in the printed supplementary tables.
+Duplicate audit codes remain visible in those audit outputs only.
+
+Protected-text diff summary
+---------------------------
+Compared with d001985c702125590d320f305596cf3a07aa5a95, the following complete
+environment blocks are byte-identical: theorem 4/4; proposition 8/8; lemma 6/6;
+proof 21/21; remark 6/6; example 2/2. The Phase A table block is the permitted
+exception. The first display is outside those protected environments; the local
+font group for the second theorem is outside the theorem environment itself.
+
+Declaration-marker provenance
+-----------------------------
+Commit aa0a590 added five marker-bearing lines in the former assembler decls/ai_decl
+blocks: baseline assembler lines 124, 127, 130, 135, and 141 (six occurrences).
+They appeared in the baseline generated manuscript at lines 1705, 1708, 1711,
+1716, and 1721. The final assembler omits the unconfirmed draft. Final generated
+TeX and extracted PDF text contain zero AUTHOR INPUT REQUIRED occurrences.
+Unconfirmed items remain marked in submission/declarations.md and the author-input
+registers; no declaration, approval, ORCID, address, funding, ethics, CRediT,
+consent, or responsibility statement was invented.
+
+Required workflow reconciliation
+--------------------------------
+.github/workflows/phase24-manuscript-build.yml now checks the 25 printed case
+identifiers instead of requiring the removed audit rows in PDF text.
+.github/workflows/current-paper-package.yml now appends run-specific metadata to
+the tracked PACKAGE_MANIFEST.txt once, avoiding a duplicate ZIP member.

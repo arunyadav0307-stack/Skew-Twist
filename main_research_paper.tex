@@ -13,10 +13,10 @@
   pdfsubject={Coding theory}
 }
 \urlstyle{same}
-% Layout-only adjustment: keep older displays within the printable measure
-% without changing any theorem, proposition, lemma, or proof text.
-\addtolength{\textwidth}{48pt}
-\setlength{\emergencystretch}{6em}
+% Keep the journal class measure unchanged.  The two unbreakable displays are
+% handled locally in manuscript_body.tex; this modest stretch is only a layout
+% aid and does not alter any protected statement or proof text.
+\setlength{\emergencystretch}{3em}
 
 % Notation macros (following the style of the source manuscript)
 \newcommand{\F}{\mathbb{F}}
@@ -339,12 +339,12 @@ $M$ exactly as $T_{\lambda}$ does.
 
 Define three forms on $\F^{3n}$, each additive in both slots, $\F$-linear in
 the left slot and $\sigma$-semilinear in the right slot:
-\begin{equation}\label{eq:forms}
-\varphi_{1}(x,y)=\langle x^{1},y^{1}\rangle_{\sigma},\qquad
+\begin{multline}\label{eq:forms}
+\varphi_{1}(x,y)=\langle x^{1},y^{1}\rangle_{\sigma},\\
 \varphi_{2}(x,y)=\langle x^{2},y^{2}\rangle_{\sigma},\qquad
 \varphi_{3}(x,y)=\langle x^{2},y^{3}\rangle_{\sigma}
 +\langle x^{3},y^{2}\rangle_{\sigma}.
-\end{equation}
+\end{multline}
 The form $\varphi_{3}$ is the \emph{coupling form}.  For $u,v\in M$ we write
 $\varphi_{i}(u,v)$ as a shorthand for $\varphi_{i}(\Phi u,\Phi v)$ whenever the
 arguments are elements of $M$.
@@ -547,6 +547,9 @@ shows.
 
 \subsection{Hull as radical; dimension; generators}
 
+% Local layout only: the group is outside the protected theorem body.
+\begingroup
+\footnotesize
 \begin{theorem}[hull equals radical; total isotropy]\label{thm:radical}
 For every $\F$-linear $C\subseteq M$,
 \begin{equation}\label{eq:radical}
@@ -559,6 +562,7 @@ where $\operatorname{Rad}\Phi C
 $h_{\kappa}(C)$ is $\F$-linear and totally $\kappa$-isotropic:
 $\langle x,y\rangle_{\kappa}=0$ for all $x,y\in h_{\kappa}(C)$.
 \end{theorem}
+\endgroup
 
 \begin{proof}
 By Lemma~\ref{lem:expansion}, $y\in C^{\perp_{\kappa}}$ if and only if
@@ -1515,11 +1519,11 @@ ID & Raw $S$-module generators \\
 
 Each generator is written \((u\mid d^{0}\mid d^{1})\) in the power basis of \(S\); multiple generators are stacked in one cell.  The element notation is the polynomial notation defined above, not a new numerical parameter convention.
 
-\noindent The full verified register contains 35 cases.  The 16 main rows comprise seven existing manuscript pairing cases and nine additional computed examples.  The other 19 are nine script-only existing witnesses, M07--M15, and ten fixed audit samples, A01--A10.  Tables~\ref{tab:supplementary-classical-parameters} and~\ref{tab:supplementary-quantum-parameters} list those 19 cases, and Table~\ref{tab:supplementary-generators} supplies their raw generators; they are not promoted to additional manuscript examples.  The audit duplicates A01/A06 and A03/A10 remain visible as verified cases but are not counted as distinct canonical codes.
+\noindent The full verified register contains 35 cases.  The printed manuscript tables contain 25 cases: the 16 main rows comprise seven existing manuscript pairing cases and nine additional computed examples, and the supplementary tables add M07--M15.  The remaining ten audit-only cases stay in the CSV and verification output, not in these printed tables.  Duplicate audit codes remain visible in those audit outputs but are not counted as distinct canonical codes.
 
 \begin{table}[!htbp]
 \centering
-\caption{Supplementary classical parameters: script-only M07--M15 and audit A01--A10.}
+\caption{Supplementary classical parameters for script-only M07--M15.}
 \label{tab:supplementary-classical-parameters}
 {\footnotesize\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lccccccc ccc@{}}
@@ -1535,23 +1539,13 @@ ID & $\F_q$ & $n$ & $\lambda$ & $\kappa$ & $k$ & Regime & $\operatorname{rank}(\
 \texttt{M13} & \(\F_{9}\) & 1 & \(1\) & 0 & 1 & A & 1 & 0 & 2 & 2 \\
 \texttt{M14} & \(\F_{9}\) & 1 & \(1\) & 0 & 2 & A & 2 & 0 & 1 & 1 \\
 \texttt{M15} & \(\F_{9}\) & 1 & \(1\) & 0 & 3 & A & 3 & 0 & 1 & 1 \\
-\texttt{A01} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 1 & 1 \\
-\texttt{A02} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 1 & 1 \\
-\texttt{A03} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 0 & 2 & 1 & 1 \\
-\texttt{A04} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 2 & 2 \\
-\texttt{A05} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 2 & 2 \\
-\texttt{A06} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 1 & 1 \\
-\texttt{A07} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 4 & A & 2 & 2 & 1 & 1 \\
-\texttt{A08} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 1 & 2 \\
-\texttt{A09} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 2 & 3 \\
-\texttt{A10} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 0 & 2 & 1 & 1 \\
 \hline
 \end{tabular}}
 \end{table}
 
 \begin{table}[!htbp]
 \centering
-\caption{Supplementary Euclidean quantum-conversion parameters for the 19 omitted cases.}
+\caption{Supplementary Euclidean quantum-conversion parameters for the 9 supplementary cases.}
 \label{tab:supplementary-quantum-parameters}
 {\footnotesize\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lcccccc l@{}}
@@ -1567,23 +1561,13 @@ ID & $N$ & $k$ & $c$ & $\dim h_E$ & $K$ & $d_Q$ & EAQECC \\
 \texttt{M13} & 3 & 1 & 0 & 1 & 1 & 1 & \([[3,1,1;0]]_9\) \\
 \texttt{M14} & 3 & 2 & 1 & 1 & 0 & -- & \(K=0\) \\
 \texttt{M15} & 3 & 3 & 3 & 0 & 0 & -- & \(K=0\) \\
-\texttt{A01} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
-\texttt{A02} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
-\texttt{A03} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
-\texttt{A04} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
-\texttt{A05} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
-\texttt{A06} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
-\texttt{A07} & 6 & 4 & 4 & 0 & 2 & 1 & \([[6,2,1;4]]_9\) \\
-\texttt{A08} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
-\texttt{A09} & 6 & 2 & 0 & 2 & 2 & 2 & \([[6,2,2;0]]_9\) \\
-\texttt{A10} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
 \hline
 \end{tabular}}
 \end{table}
 
 \begin{table}[!htbp]
 \centering
-\caption{Raw generators for the 19 supplementary cases.}
+\caption{Raw generators for the 9 supplementary cases.}
 \label{tab:supplementary-generators}
 {\footnotesize\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}l p{0.72\linewidth}@{}}
@@ -1599,16 +1583,6 @@ ID & Raw $S$-module generators \\
 \texttt{M13} & \(\bigl((t)\mid(1)\mid(0)\bigr)\) \\
 \texttt{M14} & \(\begin{gathered}[t]\bigl((1)\mid(0)\mid(0)\bigr)\\[2pt]\bigl((0)\mid(1)\mid(t)\bigr)\end{gathered}\) \\
 \texttt{M15} & \(\begin{gathered}[t]\bigl((1)\mid(0)\mid(0)\bigr)\\[2pt]\bigl((0)\mid(1)\mid(0)\bigr)\\[2pt]\bigl((0)\mid(0)\mid(1)\bigr)\end{gathered}\) \\
-\texttt{A01} & \(\bigl((1,0)\mid(0,0)\mid(0,0)\bigr)\) \\
-\texttt{A02} & \(\bigl((0,0)\mid(1,0)\mid(0,0)\bigr)\) \\
-\texttt{A03} & \(\bigl((0,0)\mid(0,0)\mid(1,0)\bigr)\) \\
-\texttt{A04} & \(\bigl((1,0)\mid(0,0)\mid(0,1)\bigr)\) \\
-\texttt{A05} & \(\bigl((0,1)\mid(0,0)\mid(0,1)\bigr)\) \\
-\texttt{A06} & \(\begin{gathered}[t]\bigl((1,0)\mid(0,0)\mid(0,0)\bigr)\\[2pt]\bigl((0,1)\mid(0,0)\mid(0,0)\bigr)\end{gathered}\) \\
-\texttt{A07} & \(\begin{gathered}[t]\bigl((1,0)\mid(0,0)\mid(0,0)\bigr)\\[2pt]\bigl((0,0)\mid(0,0)\mid(1,0)\bigr)\end{gathered}\) \\
-\texttt{A08} & \(\bigl((0,0)\mid(1,0)\mid(1,0)\bigr)\) \\
-\texttt{A09} & \(\bigl((1,0)\mid(1,0)\mid(1,0)\bigr)\) \\
-\texttt{A10} & \(\begin{gathered}[t]\bigl((0,0)\mid(0,0)\mid(1,0)\bigr)\\[2pt]\bigl((0,0)\mid(0,0)\mid(0,1)\bigr)\end{gathered}\) \\
 \hline
 \end{tabular}}
 \end{table}
@@ -1699,27 +1673,6 @@ the coupling form $\varphi_{3}$, the distinction between
 $\F$-linear codes and their $R$-closures, and the separation between the
 classical hull and the Euclidean hull used in the quantum construction.  These are future directions, not
 additional results of this paper.
-
-\section*{Declarations}
-
-\noindent\textbf{Funding (draft; AUTHOR INPUT REQUIRED):} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.  The author(s) must confirm or replace this draft wording.
-
-\medskip
-\noindent\textbf{Declaration of competing interest (draft; AUTHOR INPUT REQUIRED):} The authors declare no competing interests.  This wording requires author confirmation.
-
-\medskip
-\noindent\textbf{Data and code availability (draft; AUTHOR INPUT REQUIRED):} The deterministic verification code supporting the finite computations reported in this article is publicly available at\\
-\url{https://github.com/arunyadav0307-stack/Skew-Twist}\\
-in the file \texttt{verify\_all.py} of the accompanying repository snapshot; the verification scripts and audit records are included in the repository.  The final public link and accessibility require author confirmation.
-
-\medskip
-\noindent\textbf{Other author declarations:} AUTHOR INPUT REQUIRED for the corresponding-author designation and contact details, full postal addresses, ORCID, ethics, CRediT contributions and acknowledgements, coauthor approval and consent, permissions, and all other declarations requiring author confirmation.  No unconfirmed declaration is asserted here.
-
-
-\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-
-\noindent\textbf{Generative-AI disclosure (draft; AUTHOR INPUT REQUIRED):} During the preparation of this work an AI assistant accessed through Arena.ai's Agent Mode was used to assist with manuscript text and presentation, proof review, computational verification of the explicit finite-field examples, and preparation of submission material.  Author review and approval of this wording and of the required responsibility statement are AUTHOR INPUT REQUIRED.
-
 
 \begin{thebibliography}{99}
 

@@ -150,11 +150,15 @@ jobs:
           missing = required - set(payload)
           if missing:
               raise RuntimeError("required current files are missing: " + repr(sorted(missing)))
-          if "PACKAGE_MANIFEST.txt" in payload or "PACKAGE_CONTENTS.txt" in payload:
-              raise RuntimeError("reserved package metadata name is already tracked")
+          if "PACKAGE_CONTENTS.txt" in payload:
+              raise RuntimeError("reserved package contents name is already tracked")
+          # The tracked manifest is a source of canonical build metadata.  Append
+          # the run-specific identity once, rather than writing a duplicate ZIP
+          # member or silently discarding the tracked file.
+          tracked_manifest = payload.pop("PACKAGE_MANIFEST.txt", None)
           payload["main_research_paper.pdf"] = pdf
 
-          manifest = "\n".join([
+          generated_manifest = "\n".join([
               "Current Skew-Twist paper package",
               "",
               "Branch commit: " + commit,
@@ -172,6 +176,11 @@ jobs:
               "Visual review remains pending; this is not a submission-readiness claim.",
               "",
           ]).encode()
+          manifest_parts = []
+          if tracked_manifest is not None:
+              manifest_parts.append(tracked_manifest.read_bytes().rstrip(b"\n"))
+          manifest_parts.append(generated_manifest.rstrip(b"\n"))
+          manifest = b"\n\n".join(manifest_parts) + b"\n"
           contents = ["name\tbytes\tsha256"]
           for name in sorted(payload):
               source = payload[name]

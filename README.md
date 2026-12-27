@@ -4,15 +4,19 @@
 
 This repository contains the complete research record, the manuscript (LaTeX source + compiled PDF), the bibliography, the build script, and all verification programs and audit documents for the project on κ-Galois hulls of λ-quasi-twisted (λ-QT) codes over the mixed alphabet 𝔄 = 𝔽 × D, D = 𝔽[v]/⟨v²⟩, with applications to entanglement-assisted quantum error-correcting codes (EAQECCs).
 
-## Current status (Phase 22 exact PDF audit and submission hold)
+## Current status (Phase A-Fix)
 
-- See `examples/phase22/PHASE22_FINAL_PDF_VISUAL_AUDIT.md` and `submission/AUTHOR_INPUT_CHECKLIST.md`. Hosted CI run `52043472046` retrieved the exact release asset, verified its expected SHA-256, and rendered 30 pages; its automated checks reported no flags. Arena could not retrieve the CI artifact, so **0/30 pages have been visually inspected**. All 14 author-input items remain pending. No journal submission has been made; PR #1 remains open and unmerged.
-- The Phase 21 author/readiness record is retained at `examples/phase21/PHASE21_AUTHOR_CONFIRMATION_AND_READINESS.md`.
+- **Branch/PR:** `arena/fbca6d70-skew-twist`; PR #1 remains open and unmerged. No portal or declarations-tool action and no journal submission were performed. This is not a submission-readiness or visual-inspection claim.
+- **Canonical source:** `build/manuscript_body.tex` is the canonical repaired body. `build/assemble.py` inserts the generated `examples/phaseA/phaseA_section.tex` and writes `main_research_paper.tex`; never hand-edit the generated manuscript.
+- **Current generated inventory:** 1,829 lines, 54 unique labels, and 28 bibliography entries. The local three-pass AE/font harness produced 34 pages with zero TeX errors and zero overfull annotations. The final CI-built PDF identity is recorded in the final release metadata; historical repository PDFs are not substitutes.
+- **Printed cases:** 25 cases are printed (16 main rows plus M07–M15). All 35 verification rows, including audit-only A01–A10, remain in `examples/phaseA/phaseA_recomputed.csv` and `phaseA_verification.txt`; the ten audit rows are not printed as supplementary manuscript cases.
+- **Declaration markers:** commit `aa0a590` added five marker-bearing lines in the former assembler `decls`/`ai_decl` blocks (baseline assembler lines 124, 127, 130, 135, and 141; six occurrences), propagated to baseline generated lines 1705, 1708, 1711, 1716, and 1721. The final assembler omits that unconfirmed draft; generated TeX and extracted PDF text contain no `AUTHOR INPUT REQUIRED` text. Unconfirmed items remain marked in `submission/declarations.md` and the author-input registers; no declaration or approval was invented.
+- The Phase 21/22 author/readiness records are retained below for provenance, not as current approval.
 
-## Historical status (Phase 16 final author review and submission gate)
+## Historical status (retained for provenance; superseded by Phase A-Fix)
 
 - **Branch:** `arena/fbca6d70-skew-twist`; the Phase 16 review is recorded in `examples/phase16/PHASE16_FINAL_AUTHOR_REVIEW.md`, with the item-by-item register in `examples/phase16/PHASE16_AUTHOR_REVIEW_STATUS.md`. The package verdict is **HOLD — TECHNICAL ISSUE** because clean standard-TeX-Live compilation remains unresolved. No journal submission has been made and PR #1 remains open and unmerged.
-- **Phase 16 author/declaration review:** all 14 author-input items remain **AUTHOR INPUT REQUIRED**. The Phase 15 form retains **AUTHOR TO CONFIRM** markers and fill-in fields; the existing declaration draft and register retain **AUTHOR INPUT REQUIRED**. The official declarations-tool Word document remains pending. Full postal addresses and corresponding-author confirmation remain open. The current generated TeX has **1,673 lines**, **48 labels**, and **28 bibliography entries**.
+- **Phase 16 author/declaration review (historical):** all 14 author-input items remain **AUTHOR INPUT REQUIRED**. The Phase 15 form retains **AUTHOR TO CONFIRM** markers and fill-in fields; the existing declaration draft and register retain **AUTHOR INPUT REQUIRED**. The official declarations-tool Word document remains pending. Full postal addresses and corresponding-author confirmation remain open. The **1,673-line/48-label** inventory quoted here is historical; the current generated inventory is given above.
 - **Phase 10 (audited mathematics):** the Euclidean EAQECC conversion uses the ordinary Euclidean Gram matrix and the trace-symplectic generalized-Pauli convention, with `c=rank(Γ_E)=k_E−dim h`, `K=N−2k_E+c`, and `N−K−c=2 dim h` ancillas. The verified examples are `[[6,4,2]]₉` and `[[6,5,1;1]]₉`; no record, optimality, novelty, general double-dual, or general slot-symmetry claim is made.
 - **Phase 5.2 (complete):** independent verification of the general hull-dimension theorem — classification **PROOF INDEPENDENTLY CONFIRMED**. See `PHASE_5_2_INDEPENDENT_PROOF_CONFIRMATION.md`.
 - **Main theorem (Theorem 3.5, `thm:dim`):** for every 𝔽-linear code C ⊆ M of 𝔽-dimension k, every κ, in Regimes A, B and C alike,
@@ -25,15 +29,20 @@ This repository contains the complete research record, the manuscript (LaTeX sou
 ## Contents
 
 ### Manuscript and bibliography
-- `main_research_paper.tex` — the manuscript (1,673 lines, 48 labels, all references resolve). **Do not hand-edit**: it is regenerated wholesale by `build/assemble.py`.
-- `main_research_paper.pdf` — compiled paper (30 pp, 0 LaTeX errors in the documented local harness).
+- `build/manuscript_body.tex` — **canonical repaired body**; source-fragment edits belong here.
+- `main_research_paper.tex` — generated manuscript (1,829 lines, 54 unique labels, 28 bibliography entries; references resolve). **Do not hand-edit**: regenerate it with `build/assemble.py`.
+- `examples/phaseA/phaseA_section.tex` — generated Phase A table fragment inserted by the assembler.
+- `main_research_paper.pdf` and `submission/main_research_paper.pdf` — preserved historical 30-page reference PDFs, **not** the final Phase A-Fix PDF.
 - `build/bib.tex` — the 28 `\bibitem` entries of the manuscript bibliography.
 - `VERIFIED_REFERENCES.bib` — verified reference database (BibTeX).
 - `build/intro.tex`, `build/conclusion.tex` — source fragments used by the build.
 
 ### Build system
-- `build/assemble.py` — canonical assembler for the manuscript.  The core retains historical Sections 2–3 draft text; the assembler applies the audited Phase 5/9 replacements and Phase 10 regression guards, then prints the label/ref/cite inventory.  Run `python3 build/assemble.py` from the repo root; do not hand-edit the generated manuscript.
-- Compile recipe (no TeX Live installed in the sandbox; uses the bundled JS toolchain): copy `main_research_paper.tex` and `source_paper/elsarticle.cls` into `build/compile/` (insert `\RequirePackage{ae}` before `\RequirePackage[T1]{fontenc}` in the local cls copy), copy `source_paper/elsarticle-num.bst` and `toolchain/texlivejs/t1cmr.fd`, then run `node toolchain/texlivejs/harness.js build/compile main_research_paper.tex` three times. `build/compile/` is gitignored. The Phase 13 assembler fix resolves input/output paths relative to `build/assemble.py`, so reproduction also works from another working directory or a relocated checkout.
+- `build/assemble.py` — canonical assembler. It reads `build/manuscript_body.tex`, inserts `examples/phaseA/phaseA_section.tex`, preserves the journal class geometry, and prints label/ref/cite inventories. Run `python3 -B build/assemble.py` from any working directory; do not hand-edit `main_research_paper.tex`.
+- Regeneration order: `python3 -B examples/phaseA/phaseA_verify.py`, then `python3 -B examples/phaseA/phaseA_make_tables.py`, then `python3 -B build/assemble.py`. Repeating the generator/assembler sequence produced byte-identical TeX, table fragment, CSV, and verification log (SHA-256 checked).
+- The journal class width is unchanged; the assembler uses 3 em emergency stretch. The first display uses a local `multline` break, and the second theorem has a local font group outside its protected body. No theorem/proposition/lemma/proof/remark/example body was reworded.
+- For a standard clean build, use the flat-source ZIP and `submission/build_manuscript.sh` with TeX Live/Poppler on CI. The local JavaScript harness requires the full public `manuels/texlive.js` tree outside Git and the documented AE/font workaround in a temporary class copy; the two tracked harness files alone are not a complete TeX installation.
+- `PACKAGE_MANIFEST.txt` records the canonical build, true inventories, printed/verified case counts, and the single final package asset. The final ZIP's exact run tag, download URL, and hashes are reported by the packaging workflow.
 
 ### Verification programs (all self-contained, Python 3, no dependencies)
 - `verify_all.py` — consolidated deterministic suite, **36/36 PASS**; exact finite checks are not universal proofs.  The current Phase 10 output is in `examples/phase10/PHASE10_VERIFICATION.txt`.
@@ -65,17 +74,16 @@ This repository contains the complete research record, the manuscript (LaTeX sou
 - `AI_POLICY_COMPLIANCE_STATUS.md` — generative-AI declaration applied in the manuscript before the reference list (RESOLVED: APPLIED).
 - `JOURNAL_REQUIREMENTS_CHECKLIST.md`, `COMPETING_INTERESTS_DECLARATION.md`, `CREDIT_AUTHOR_CONTRIBUTIONS.md` (placeholder roles for author input), `SUBMISSION_READINESS_REPORT.md`, `AUTHOR_CONFIRMATION_ITEMS.md`, `highlights.txt` (5 bullets, each ≤85 characters).
 
-### Complete package
-- `submission/latex_source_flat.zip` — current flat editable LaTeX source archive (manuscript, Elsevier class, and bibliography style at one folder level).
-- `submission/main_research_paper.pdf` — separately tested 30-page PDF for upload; the clean ZIP compilation limitation is documented in `submission/FINAL_SUBMISSION_STATUS.md`.
+### Complete package and author-input records
+- `PACKAGE_MANIFEST.txt` — current canonical-build metadata and the single final release asset, `skew_twist_paper_package.zip`.
+- The final `current-paper-package` release contains exactly one asset, `skew_twist_paper_package.zip`; its run-specific tag and direct download URL are reported by the workflow. The ZIP contains the PDF compiled from the exact fix commit, not either historical reference PDF.
+- `submission/latex_source_flat.zip` — historical flat editable LaTeX source archive; it is not regenerated by this fix.
 - `submission/AUTHOR_CONFIRMATION_FORM.md` — Phase 15 fill-in form covering all 14 outstanding items with **AUTHOR TO CONFIRM** markers.
 - `submission/author_confirmation_register.md` — the original Phase 14 register; every open item remains marked **AUTHOR INPUT REQUIRED**.
-- `examples/phase15/PHASE15_FINALIZATION_REPORT.md` — Phase 15 verification, artifact, repository, and remaining-author-action record.
-- `examples/phase16/PHASE16_AUTHOR_REVIEW_STATUS.md` — Phase 16 status of all 14 author-input items.
-- `examples/phase16/PHASE16_FINAL_AUTHOR_REVIEW.md` — Phase 16 technical review and final submission-gate verdict.
-- `submission/declarations.md` — formal declaration draft; the official declarations-tool Word document remains an author action.
+- `examples/phase15/PHASE15_FINALIZATION_REPORT.md`, `examples/phase16/PHASE16_AUTHOR_REVIEW_STATUS.md`, and `examples/phase16/PHASE16_FINAL_AUTHOR_REVIEW.md` — historical review records, not current approval.
+- `submission/declarations.md` — formal declaration draft retaining **AUTHOR INPUT REQUIRED**; the official declarations-tool Word document remains an author action.
 - `submission/title_page.tex` — revised standalone one-page title-page source; full postal addresses and corresponding-author confirmation remain open.
-- `Skew-Twist-final-package.zip` — historical archive retained for provenance; it has not been regenerated for the Phase 10 manuscript and is not a current submission package.
+- `Skew-Twist-final-package.zip` — historical archive retained for provenance; it is not a current submission package.
 
 ### Toolchain
 - `toolchain/texlivejs/harness.js`, `toolchain/texlivejs/t1cmr.fd` — the tracked compile harness and font override.  The full TeX tree is restored locally from the public `manuels/texlive.js` source and is gitignored; it is not part of the paper package archive.
@@ -86,7 +94,9 @@ This repository contains the complete research record, the manuscript (LaTeX sou
 python3 -B verify_all.py     # deterministic finite checks; expect 36/36 PASS
 python3 -B phase52/verify52.py  # independent F₂₇ audit; exit 0 (known non-QT NONE diagnostic)
 python3 -B examples/phase10/phase10_conversion_quotient_check.py  # 23-subspace conversion check
-python3 build/assemble.py    # regenerate main_research_paper.tex and check inventories
+python3 -B examples/phaseA/phaseA_verify.py  # 35 rows; expect ROWS_PASS=35, ROWS_FAIL=0
+python3 -B examples/phaseA/phaseA_make_tables.py  # 16 main + 9 printed supplementary rows
+python3 -B build/assemble.py    # regenerate main_research_paper.tex and check inventories
 ```
 
 Repository: `github.com/arunyadav0307-stack/Skew-Twist`, branch `arena/fbca6d70-skew-twist`.

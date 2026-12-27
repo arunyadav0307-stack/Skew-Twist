@@ -27,12 +27,15 @@ CATALOG_BY_ID = {case["id"]: case for case in CATALOG["cases"]}
 MAIN_IDS = ["M01", "M02", "M03a", "M03b", "M04", "M05", "M06"] + [
     f"N{i:02d}" for i in range(1, 10)
 ]
-SUPPLEMENTARY_IDS = [f"M{i:02d}" for i in range(7, 16)] + [
-    f"A{i:02d}" for i in range(1, 11)
-]
+SCRIPT_ONLY_IDS = [f"M{i:02d}" for i in range(7, 16)]
+AUDIT_IDS = [f"A{i:02d}" for i in range(1, 11)]
+SUPPLEMENTARY_IDS = SCRIPT_ONLY_IDS + AUDIT_IDS
+PRINTED_SUPPLEMENTARY_IDS = SCRIPT_ONLY_IDS
 assert len(ROWS) == 35 and len(BY_ID) == 35
 assert set(BY_ID) == set(CATALOG_BY_ID)
 assert len(MAIN_IDS) == 16 and len(SUPPLEMENTARY_IDS) == 19
+assert len(SCRIPT_ONLY_IDS) == 9 and len(AUDIT_IDS) == 10
+assert len(PRINTED_SUPPLEMENTARY_IDS) == 9
 assert not (set(MAIN_IDS) & set(SUPPLEMENTARY_IDS))
 assert set(MAIN_IDS + SUPPLEMENTARY_IDS) == set(BY_ID)
 
@@ -187,7 +190,9 @@ def generator_table(items, caption: str, label: str) -> str:
 
 def build_section() -> str:
     main = [BY_ID[identifier] for identifier in MAIN_IDS]
-    supplementary = [BY_ID[identifier] for identifier in SUPPLEMENTARY_IDS]
+    # Audit rows remain in ROWS/CSV/verification, but only the nine distinct
+    # script-only witnesses are printed as supplementary manuscript cases.
+    supplementary = [BY_ID[identifier] for identifier in PRINTED_SUPPLEMENTARY_IDS]
     # The notation is deliberately elementwise: code 3 is t, code 4 is 1+t,
     # and a genuine lambda=1 remains 1.  In particular no F9 row is assigned
     # a different mathematical lambda merely to make its spelling uniform.
@@ -221,21 +226,21 @@ def build_section() -> str:
         ),
         r"Each generator is written \((u\mid d^{0}\mid d^{1})\) in the power basis of \(S\); multiple generators are stacked in one cell.  The element notation is the polynomial notation defined above, not a new numerical parameter convention.",
         "",
-        r"\noindent The full verified register contains 35 cases.  The 16 main rows comprise seven existing manuscript pairing cases and nine additional computed examples.  The other 19 are nine script-only existing witnesses, M07--M15, and ten fixed audit samples, A01--A10.  Tables~\ref{tab:supplementary-classical-parameters} and~\ref{tab:supplementary-quantum-parameters} list those 19 cases, and Table~\ref{tab:supplementary-generators} supplies their raw generators; they are not promoted to additional manuscript examples.  The audit duplicates A01/A06 and A03/A10 remain visible as verified cases but are not counted as distinct canonical codes.",
+        r"\noindent The full verified register contains 35 cases.  The printed manuscript tables contain 25 cases: the 16 main rows comprise seven existing manuscript pairing cases and nine additional computed examples, and the supplementary tables add M07--M15.  The remaining ten audit-only cases stay in the CSV and verification output, not in these printed tables.  Duplicate audit codes remain visible in those audit outputs but are not counted as distinct canonical codes.",
         "",
         classical_table(
             supplementary,
-            "Supplementary classical parameters: script-only M07--M15 and audit A01--A10.",
+            "Supplementary classical parameters for script-only M07--M15.",
             "tab:supplementary-classical-parameters",
         ),
         quantum_table(
             supplementary,
-            "Supplementary Euclidean quantum-conversion parameters for the 19 omitted cases.",
+            "Supplementary Euclidean quantum-conversion parameters for the 9 supplementary cases.",
             "tab:supplementary-quantum-parameters",
         ),
         generator_table(
             supplementary,
-            "Raw generators for the 19 supplementary cases.",
+            "Raw generators for the 9 supplementary cases.",
             "tab:supplementary-generators",
         ),
         r"These supplementary rows use the same regime, stacked-rank, distance, and quantum conventions as the main tables.  They are finite exact computations on explicit objects, not claims of literature novelty, records, or optimality.",
@@ -249,9 +254,11 @@ def main() -> None:
     assert r"\tiny" not in section
     assert "nine new constructions" not in section
     assert section.count(r"\label{tab:consolidated-code-parameters}") == 1
+    for identifier in AUDIT_IDS:
+        assert f"\\texttt{{{identifier}}}" not in section
     (HERE / "phaseA_section.tex").write_text(section)
     print(f"Wrote {HERE / 'phaseA_section.tex'}")
-    print("Main rows: 16; supplementary rows: 19; total: 35")
+    print("Main rows: 16; printed supplementary rows: 9; printed cases: 25; verification rows: 35")
     print("Layout: footnotesize; narrow parameter tables; top-aligned generator appendix")
 
 

@@ -132,12 +132,12 @@ $M$ exactly as $T_{\lambda}$ does.
 
 Define three forms on $\F^{3n}$, each additive in both slots, $\F$-linear in
 the left slot and $\sigma$-semilinear in the right slot:
-\begin{equation}\label{eq:forms}
-\varphi_{1}(x,y)=\langle x^{1},y^{1}\rangle_{\sigma},\qquad
+\begin{multline}\label{eq:forms}
+\varphi_{1}(x,y)=\langle x^{1},y^{1}\rangle_{\sigma},\\
 \varphi_{2}(x,y)=\langle x^{2},y^{2}\rangle_{\sigma},\qquad
 \varphi_{3}(x,y)=\langle x^{2},y^{3}\rangle_{\sigma}
 +\langle x^{3},y^{2}\rangle_{\sigma}.
-\end{equation}
+\end{multline}
 The form $\varphi_{3}$ is the \emph{coupling form}.  For $u,v\in M$ we write
 $\varphi_{i}(u,v)$ as a shorthand for $\varphi_{i}(\Phi u,\Phi v)$ whenever the
 arguments are elements of $M$.
@@ -340,6 +340,9 @@ shows.
 
 \subsection{Hull as radical; dimension; generators}
 
+% Local layout only: the group is outside the protected theorem body.
+\begingroup
+\footnotesize
 \begin{theorem}[hull equals radical; total isotropy]\label{thm:radical}
 For every $\F$-linear $C\subseteq M$,
 \begin{equation}\label{eq:radical}
@@ -352,6 +355,7 @@ where $\operatorname{Rad}\Phi C
 $h_{\kappa}(C)$ is $\F$-linear and totally $\kappa$-isotropic:
 $\langle x,y\rangle_{\kappa}=0$ for all $x,y\in h_{\kappa}(C)$.
 \end{theorem}
+\endgroup
 
 \begin{proof}
 By Lemma~\ref{lem:expansion}, $y\in C^{\perp_{\kappa}}$ if and only if

@@ -134,12 +134,12 @@ jobs:
           pdf, audit_dir = Path(sys.argv[1]), Path(sys.argv[2])
           text = (audit_dir / "main_research_paper.txt").read_text(errors="replace")
           assert "??" not in text, "unresolved reference marker in extracted PDF text"
-          # The main table has seven pairing cases and N01-N09; the Phase A
-          # supplementary tables explicitly include M07-M15 and A01-A10.
+          # The printed manuscript contains 25 cases: seven pairing cases and
+          # N01-N09, plus M07-M15.  A01-A10 remain only in the CSV/verification
+          # audit outputs and are not required in the PDF text.
           identifiers = (["M01", "M02", "M03a", "M03b", "M04", "M05", "M06"]
                          + [f"N{i:02d}" for i in range(1, 10)]
-                         + [f"M{i:02d}" for i in range(7, 16)]
-                         + [f"A{i:02d}" for i in range(1, 11)])
+                         + [f"M{i:02d}" for i in range(7, 16)])
           missing = [identifier for identifier in identifiers if identifier not in text]
           assert not missing, f"missing example identifiers in PDF text: {missing}"
           metadata = json.loads((audit_dir / "automated_audit.json").read_text())
