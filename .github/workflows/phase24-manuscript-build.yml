@@ -143,6 +143,14 @@ jobs:
           print("PDF_GLOBAL_FLAGS=" + json.dumps(metadata["global_flags"], sort_keys=True))
           print("VISUAL_INSPECTION=NOT_PERFORMED; human review remains required")
           PY
+          # Page-image heuristics do not catch every overfull table or box.
+          # Expose TeX layout warnings as annotations for human review too.
+          if compgen -G "$RUNNER_TEMP/phase24-output/pass*.tex.log" > /dev/null; then
+            grep -hE 'Overfull \\[hv]box' "$RUNNER_TEMP/phase24-output"/pass*.tex.log | \
+              while IFS= read -r line; do
+                printf '::warning::PHASE24_TEX_LAYOUT: %s\n' "$line"
+              done || true
+          fi
 
       - name: Upload Phase 24 source, PDF, logs, and audit evidence
         if: always()

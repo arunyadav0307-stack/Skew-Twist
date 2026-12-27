@@ -5,7 +5,7 @@
   "ci_head_sha": "a158cc47be9e024db2ea7eaa9d1fe1efbddd19bc",
   "ci_url": "https://github.com/arunyadav0307-stack/Skew-Twist/actions/runs/52058465233",
   "ci_conclusion": "success",
-  "evidence_scope": "latest source-affecting build; later documentation-only commits do not change the manuscript or this source hash",
+  "evidence_scope": "Latest source-affecting build; later documentation-only commits do not change the manuscript or this source hash",
   "manuscript_sha256": "e14de7ca8fb569e94b1360f1cdc708e60e20d8ebd8f0bb373c8cb3112ed1ddae",
   "source_packaging": "temporary flat ZIP containing main_research_paper.tex, elsarticle.cls, and elsarticle-num.bst; archived bytes matched the canonical sources and the marked Phase 24 section matched phase24_section.tex",
   "build": "clean extraction; three or more pdflatex passes; no undefined citations/references, missing glyphs, or unresolved ?? markers",
