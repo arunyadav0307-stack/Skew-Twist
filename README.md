@@ -4,7 +4,11 @@
 
 This repository contains the complete research record, the manuscript (LaTeX source + compiled PDF), the bibliography, the build script, and all verification programs and audit documents for the project on κ-Galois hulls of λ-quasi-twisted (λ-QT) codes over the mixed alphabet 𝔄 = 𝔽 × D, D = 𝔽[v]/⟨v²⟩, with applications to entanglement-assisted quantum error-correcting codes (EAQECCs).
 
-## Current status (Phase 16 final author review and submission gate)
+## Current status (Phase 21 author confirmation and submission readiness)
+
+- See `AUTHOR_ACTION_REQUIRED.md` and `examples/phase21/PHASE21_AUTHOR_CONFIRMATION_AND_READINESS.md`. The Phase 18 hosted clean build passed, and the exact original artifact was recovered remotely with matching SHA-256 metadata. All 14 author-input items and independent page-by-page visual review remain open. No journal submission has been made; PR #1 remains open and unmerged.
+
+## Historical status (Phase 16 final author review and submission gate)
 
 - **Branch:** `arena/fbca6d70-skew-twist`; the Phase 16 review is recorded in `examples/phase16/PHASE16_FINAL_AUTHOR_REVIEW.md`, with the item-by-item register in `examples/phase16/PHASE16_AUTHOR_REVIEW_STATUS.md`. The package verdict is **HOLD — TECHNICAL ISSUE** because clean standard-TeX-Live compilation remains unresolved. No journal submission has been made and PR #1 remains open and unmerged.
 - **Phase 16 author/declaration review:** all 14 author-input items remain **AUTHOR INPUT REQUIRED**. The Phase 15 form retains **AUTHOR TO CONFIRM** markers and fill-in fields; the existing declaration draft and register retain **AUTHOR INPUT REQUIRED**. The official declarations-tool Word document remains pending. Full postal addresses and corresponding-author confirmation remain open. The current generated TeX has **1,673 lines**, **48 labels**, and **28 bibliography entries**.

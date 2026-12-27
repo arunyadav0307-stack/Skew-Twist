@@ -1,5 +1,7 @@
 # Phase 16 final submission status
 
+> **Phase 21 current status:** See `../examples/phase21/PHASE21_AUTHOR_CONFIRMATION_AND_READINESS.md` and `../AUTHOR_ACTION_REQUIRED.md`. The Phase 18 hosted clean build passed and the exact original artifact was recovered remotely with matching SHA-256 metadata. Independent visual review and all 14 author-input items remain open. The Phase 16 verdict below is retained as historical; no journal submission has occurred.
+
 **Submission readiness verdict: HOLD — TECHNICAL ISSUE.**  Phase 16 is a final author-input and submission-gate review, not journal submission.  Clean standard-TeX-Live compilation remains unresolved.  No manuscript has been submitted to the journal and PR #1 has not been merged.
 
 The fill-in form is [`AUTHOR_CONFIRMATION_FORM.md`](AUTHOR_CONFIRMATION_FORM.md).  The Phase 16 author status is [`examples/phase16/PHASE16_AUTHOR_REVIEW_STATUS.md`](../examples/phase16/PHASE16_AUTHOR_REVIEW_STATUS.md), and the complete gate report is [`examples/phase16/PHASE16_FINAL_AUTHOR_REVIEW.md`](../examples/phase16/PHASE16_FINAL_AUTHOR_REVIEW.md).

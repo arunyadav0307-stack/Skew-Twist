@@ -1,5 +1,7 @@
 # Phase 16 submission checklist
 
+> **Phase 21 status pointer:** This Phase 16 checklist is retained as historical provenance. Current status is in `../examples/phase21/PHASE21_AUTHOR_CONFIRMATION_AND_READINESS.md`; the Phase 18 hosted build passed, while author confirmations and independent visual review remain open. Do not treat the historical unresolved-compilation row as the current build verdict.
+
 **Submission readiness verdict: HOLD — TECHNICAL ISSUE.**  No manuscript has been submitted to the journal and PR #1 has not been merged.  Clean standard-TeX-Live compilation remains unresolved.  The fill-in author form is [`AUTHOR_CONFIRMATION_FORM.md`](AUTHOR_CONFIRMATION_FORM.md); the Phase 16 author status is [`examples/phase16/PHASE16_AUTHOR_REVIEW_STATUS.md`](../examples/phase16/PHASE16_AUTHOR_REVIEW_STATUS.md), and the full gate report is [`examples/phase16/PHASE16_FINAL_AUTHOR_REVIEW.md`](../examples/phase16/PHASE16_FINAL_AUTHOR_REVIEW.md).
 
 ## Official sources consulted
