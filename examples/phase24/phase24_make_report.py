@@ -179,8 +179,8 @@ Generators below are written in the power basis of $S$ as
 $(u\mid d^{0}\mid d^{1})$; the field encoding is $a+bt\mapsto a+3b$ for
 $\F_{9}$ and $\alpha$ for $\F_{4}$.  Canonical RREF bases, all Gram matrices,
 hull bases, and distance witnesses are given in
-\texttt{examples/phase24/phase24\_gram\_data.csv} and
-\texttt{examples/phase24/phase24\_results.json}.
+\path{examples/phase24/phase24_gram_data.csv} and
+\path{examples/phase24/phase24_results.json}.
 
 \textbf{Existing manuscript codes.}
 """ + generator_paragraphs(old) + "\n\n\\textbf{Script-only witnesses.}\n" + generator_paragraphs(script) + "\n\n\\textbf{New codes.}\n" + generator_paragraphs(new) + r"""
