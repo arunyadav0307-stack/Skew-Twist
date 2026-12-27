@@ -172,10 +172,15 @@ jobs:
           import json
           import sys
           metadata = json.load(open(sys.argv[1]))
-          print("PHASE24_PDF_SHA256=" + metadata["pdf"]["sha256"])
-          print("PHASE24_PDF_PAGES=" + str(metadata["pdfinfo"]["pages"]))
-          print("PHASE24_AUTOMATED_FLAGGED_PAGES=" + str(metadata["automated_flagged_pages"]))
-          print("PHASE24_VISUAL_REVIEW=PENDING_HUMAN")
+          print("::notice::PHASE24_PDF_SHA256=" + metadata["pdf"]["sha256"])
+          print("::notice::PHASE24_PDF_PAGES=" + str(metadata["pdfinfo"]["pages"]))
+          print("::notice::PHASE24_AUTOMATED_FLAGGED_PAGES=" + str(metadata["automated_flagged_pages"]))
+          for flag in metadata["global_flags"]:
+              print("::warning::PHASE24_PDF_GLOBAL_FLAG: " + str(flag))
+          for row in metadata["pages"]:
+              if row["automated_flags"] != "none":
+                  print("::warning::PHASE24_PDF_PAGE_{}: {}; visual review pending".format(row["page"], row["automated_flags"]))
+          print("::notice::PHASE24_VISUAL_REVIEW=PENDING_HUMAN")
           PY
           fi
           echo 'Phase 24 is not merged or submitted by this workflow; PR #1 remains open.'
