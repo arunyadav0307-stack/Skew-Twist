@@ -128,83 +128,89 @@ def generator_paragraphs(items):
     return "\n".join(out)
 
 
+def consolidated_generator_cell(r: dict) -> str:
+    chunks = []
+    for g in r["raw_generators"]:
+        chunks.append(
+            r"\bigl("
+            + r"\mid".join(vec_tex(r["field"], block) for block in g)
+            + r"\bigr)"
+        )
+    if len(chunks) == 1:
+        return r"\(" + chunks[0] + r"\)"
+    return (
+        r"\(\begin{gathered}"
+        + r"\\[1pt]".join(chunks)
+        + r"\end{gathered}\)"
+    )
+
+
+def consolidated_table_tex(items) -> str:
+    headers = [
+        r"ID", r"$\F_q$", r"$n$", r"$\lambda$", r"$\kappa$", r"$k$",
+        r"Generators", r"$\dim h_\kappa$", r"$\rank\Gamma$", r"$\dim h_E$",
+        r"$d_{\mathfrak A}$", r"$d_{\mathrm{Gray}}$", r"$c$", r"$d_Q$",
+        r"EAQECC",
+    ]
+    rows = []
+    for r in items:
+        ident_tex = r"\texttt{" + r["id"] + r"}"
+        if r["id"] in ("M03a", "M03b"):
+            ident_tex += r"$^{\dagger}$"
+        qtex = r"$\F_{" + str(r["q"]) + "}$"
+        if r["kappa"] == 0:
+            qt = r["quantum"]
+            assert qt is not None
+            assert qt["c"] == r["c_entanglement"] == r["rank_Gram_E"]
+            assert qt["dim_h_E"] == r["dim_h_E"]
+            assert qt["K"] == r["K"]
+            h_e = str(r["dim_h_E"])
+            c = str(r["c_entanglement"])
+            dq = "--" if qt["d_Q"] is None else str(qt["d_Q"])
+            final = "$K=0$" if qt["K"] == 0 else r"\(" + qt["eaqecc"] + r"\)"
+        else:
+            assert r["quantum"] is None
+            assert r.get("dim_h_E") is None
+            assert r.get("c_entanglement") is None
+            assert r.get("K") is None
+            h_e = c = dq = final = "--"
+        row = [
+            ident_tex, qtex, str(r["n"]), str(r["lambda"]), str(r["kappa"]),
+            str(r["k"]), consolidated_generator_cell(r), str(r["dim_h_kappa"]),
+            str(r["rank_Gamma"]), h_e, str(r["d_block_alphabet"]),
+            str(r["d_gray_profile"]), c, dq, final,
+        ]
+        assert len(row) == 15
+        rows.append(row)
+    lines = [
+        r"\begin{table}[htbp]",
+        r"\centering",
+        r"\caption{Consolidated code parameters for the seven manuscript pairing cases and nine new constructions.}",
+        r"\label{tab:consolidated-code-parameters}",
+        r"{\tiny\setlength{\tabcolsep}{1pt}",
+        r"\begin{tabular}{@{}lccccc p{110pt} ccccccc l@{}}",
+        r"\hline",
+        " & ".join(headers) + r" \\",
+        r"\hline",
+    ]
+    lines += [" & ".join(row) + r" \\" for row in rows]
+    lines += [
+        r"\hline",
+        r"\end{tabular}}",
+        r"{\tiny",
+        r"\par\noindent Generator cells list the $S$-module generators $(u\mid d^{0}\mid d^{1})$ in the power basis of $S$; coefficients use $a+bt$ over $\F_{9}$ and $a+b\alpha$ over $\F_{4}$. $\rank\Gamma$ is the combined Gram-matrix rank. $\dagger$ M03a and M03b share a profile code but have different $\kappa$. For $\kappa=0$, $c=\rank\Gamma_{E}$ and $K=N-2k+c$; $K=0$ makes $d_{Q}$ undefined, and $\kappa\ne0$ gives no quantum conversion. For a profile vector, $d_{\mathfrak A}$ minimizes $\wt(u)+\#\{i:(d^{0}_{i},d^{1}_{i})\ne(0,0)\}$, while $d_{\mathrm{Gray}}$ minimizes ordinary Hamming weight in $\F^{3n}$.",
+        r"}",
+        r"\end{table}",
+    ]
+    return "\n".join(lines)
+
+
 def build_section():
     old = [r for r in CASES if r["role"] == "existing" and r.get("inventory", "manuscript") != "script"]
-    script = [r for r in CASES if r["role"] == "existing" and r.get("inventory") == "script"]
     new = [r for r in CASES if r["role"] == "new"]
-    core = old + new
-    parts = [r"""\section{Consolidated examples and parameter tables}\label{sec:consolidated-examples}
-
-The two numbered examples and the explicitly instantiated codes in
-Proposition~\ref{prop:naive}, Proposition~\ref{prop:sharp},
-Proposition~\ref{prop:strict}, Proposition~\ref{prop:criteria},
-Proposition~\ref{prop:purev}, and Remark~\ref{rem:criteria-status} are
-collected here.  Explicit script-only
-witnesses supporting the existential and closed-form statements are listed in
-a separate supplement.  The code $C_{1}$ in Proposition~\ref{prop:sharp}(a) and
-Candidate~B are the same code and are counted once.  The two rows M03a and
-M03b are the same profile code with different pairing parameters.  The
-numerical rows M01 and M02 are representatives of statements whose general
-parameters are arbitrary; they are not additional new examples.
-
-For a profile vector $(u\mid d^{0}\mid d^{1})$, this table uses the explicitly
-stated block-alphabet weight
-$\wt(u)+\#\{i:(d^{0}_{i},d^{1}_{i})\ne(0,0)\}$ and denotes its minimum by
-$d_{\mathfrak A}$.  The Gray/profile distance $d_{\mathrm{Gray}}$ is instead
-the minimum ordinary Hamming weight in $\F^{3n}$.  These two classical metrics
-are not identified with quantum distance.  The regime is computed directly
-from $x^{n}-\lambda$; no historical regime label is imported.
-
-For $\kappa=0$, put $E=\Phi(C)$ and let $\Gamma_{E}$ be the ordinary Euclidean
-Gram matrix.  The entanglement is $c=\rank\Gamma_{E}$, and
-$K=N-2k_{E}+c$; neither $c$ nor $d_{Q}$ is computed from $\Omega$ or from the
-classical hull.  If $K=0$, $d_{Q}$ is undefined.  No quantum parameters are
-asserted for $\kappa\ne0$.  The current setting permits $m\ge1$, so the prime
-fields in the new rows are within the manuscript's scope.  Values from
-superseded historical \(\Omega\)-based registers are not carried forward;
-in particular, Candidate~A is \([[6,4,2]]_{9}\) with \(c=0\), and
-Candidate~B is \([[6,5,1;1]]_{9}\) with \(c=1\), as in the current
-Euclidean verification.
-
-"""]
-    parts.append(tex_summary(old, "Existing explicitly instantiated manuscript codes and pairing cases.", "tab:phase24-existing"))
-    parts.append(tex_summary(new, "Nine new Phase 24 constructions. All distances are exact finite computations.", "tab:phase24-new"))
-    parts.append(tex_quantum(core))
-    parts.append("\\subsection*{Script-only witnesses}\nThe following explicit constructions occur in the verification/audit material supporting the manuscript's existential and closed-form statements; they are not counted as additional numbered manuscript examples or as new Phase 24 examples. Full Gram data, quantum parameters, and distance certificates are in the accompanying CSV/JSON files.\n")
-    parts.append(tex_summary(script, "Explicit script-only witnesses and regression constructions.", "tab:phase24-script"))
-    parts.append(tex_quantum(script, "Quantum parameters for the $\\kappa=0$ script-only witnesses; $K=0$ has no defined $d_Q$.", "tab:phase24-script-quantum"))
-    parts.append("Regression rows are retained for audit only; in particular, M13's Euclidean tuple does not validate the rejected old \\(\\Omega\\)-dual argument. The ten fixed Regime-A samples in \\texttt{verify\\_all.py} section F are retained as audit benchmarks in \\texttt{phase24\\_audit\\_table.csv}; A01/A06 and A03/A10 are duplicate canonical codes and are not counted as distinct examples.\n")
-    parts.append(r"""\subsection*{Profile generators}
-Generators below are written in the power basis of $S$ as
-$(u\mid d^{0}\mid d^{1})$; the field encoding is $a+bt\mapsto a+3b$ for
-$\F_{9}$ and $\alpha$ for $\F_{4}$.  Canonical RREF bases, all Gram matrices,
-hull bases, and distance witnesses are given in
-\path{examples/phase24/phase24_gram_data.csv} and
-\path{examples/phase24/phase24_results.json}.
-
-\textbf{Existing manuscript codes.}
-""" + generator_paragraphs(old) + "\n\n\\textbf{Script-only witnesses.}\n" + generator_paragraphs(script) + "\n\n\\textbf{New codes.}\n" + generator_paragraphs(new) + r"""
-
-\subsection*{Verification and scope}
-The deterministic primary script enumerates the full ordinary Euclidean dual
-for every $\kappa=0$ row.  An independent script reconstructs the codes by
-explicit $S$-polynomial multiples and certifies distance by increasing-weight
-search.  For example, N09 excludes all $18$ weight-one and all $144$
-weight-two vectors from $E^{\perp}\setminus E$ before exhibiting a weight-three
-witness.  The six symbolic Regime-A $R$-closed forms, the trivial $0,V$
-families, and the pure-$v$ family in the theorem statements are general
-families rather than additional finite examples; the accompanying inventory
-report lists them separately.  An independent inventory audit compared the
-nine new codes with 43 structured old records (387 pairwise checks) using
-\((q,n,\lambda)\) and canonical RREF bases; no structured old duplicate was
-found.  Unstructured census/stress tests and different-framework examples
-are limitations, not a literature-wide novelty proof.  Rejected or
-non-unique candidates and the limits of the computations are recorded in
-\texttt{examples/phase24/PHASE24\_REPORT.md}.  No optimality, record, or
-universal finite-computation claim is made.
-""")
-    return "\n".join(parts)
-
+    assert [r["id"] for r in old] == ["M01", "M02", "M03a", "M03b", "M04", "M05", "M06"]
+    assert [r["id"] for r in new] == [f"N{i:02d}" for i in range(1, 10)]
+    return consolidated_table_tex(old + new)
 
 def build_report():
     old = [r for r in CASES if r["role"] == "existing" and r.get("inventory", "manuscript") != "script"]
