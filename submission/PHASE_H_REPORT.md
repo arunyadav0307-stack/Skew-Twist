@@ -1,12 +1,12 @@
 # Phase H audit and reproducibility report
 
-**Status:** report-only audit of the evidence available in this continuation. No manuscript, bibliography, build script, CI workflow, PDF, or archive was edited in this continuation. No commit, release, pull-request merge, or journal submission was made. **Visual inspection: `NOT_PERFORMED`.** This is not a submission-readiness claim.
+**Status:** report-only audit of the evidence available in this continuation. No manuscript, bibliography, build script, CI workflow, PDF, or archive was edited by the audit. No release, pull-request merge, or journal submission was made. The audit report was added through documentation-only commit(s) to the existing PR branch. **Visual inspection: `NOT_PERFORMED`.** This is not a submission-readiness claim.
 
 - Audit clone: `/tmp/skew-twist-phaseH.AxXZFk/skew-twist-phaseH`
 - Branch: `arena/fbca6d70-skew-twist`
-- HEAD: `1af96417a12cd7136b88000413e66f68acbf7e01`
+- Audited source revision: `1af96417a12cd7136b88000413e66f68acbf7e01` (the report is a later documentation-only commit on the same branch)
 - PR #1 base: `5997b155680d6f3e2751cee69094fa14dfea2c8e`
-- PR #1: open, non-draft, and unmerged. The API reports `mergeable=true` but `mergeable_state=unstable`; a separate `build` check remains failed (Section 8).
+- PR #1: open, non-draft, and unmerged at the audit. At the audited source revision, the API reported `mergeable=true` but `mergeable_state=unstable`, and a separate `build` check was failed (Section 8). CI triggered by later documentation-only commits is separate from that audit-time evidence.
 - The old dirty workspace `/home/user/Skew-Twist` was preserved; it was not reset, cleaned, or used as the audit destination.
 
 ## 1. Evidence hierarchy
@@ -182,7 +182,7 @@ The independent Phase A checker also passed: 6 tables, 25 rows, 75 row instances
 
 ## 8. Hosted CI and release evidence
 
-GitHub metadata reports runs `52102431006` and `52102431033` successful at HEAD `1af9641`; jobs `161106272734` (`package`) and `161106273008` (`build-and-audit`) succeeded. This does **not** mean every check passed.
+GitHub metadata reports runs `52102431006` and `52102431033` successful at audited source revision `1af9641`; jobs `161106272734` (`package`) and `161106273008` (`build-and-audit`) succeeded. This does **not** mean every check passed.
 
 - Check-run `161106285217` (`build`) is **failed**. Its annotation says expected ZIP SHA-256 `584db6b93de18a2b06949e9c560b4d9f0f454d2f3e3470c01c7af803d4f7e023`, but actual `0bf3624a26a60138d8d332cec12d07d3b18ca3a8ae2e6bbbbe7691fbefec9c15`.
 - The successful `build-and-audit` job annotated `PHASE24_PDF_PAGES=36`, `PHASE24_PDF_SHA256=fb5731cc39e3b77dacf53e1de6f1f6fd3410d3afb4d528822f0a1696d962f218`, `PHASE24_AUTOMATED_FLAGGED_PAGES=0`, and `PHASE24_VISUAL_REVIEW=PENDING_HUMAN`.
@@ -208,7 +208,7 @@ The current flat source ZIP and the old backup ZIP contain no PDF members. Histo
 
 ## 10. Final reproduction and repository checks
 
-From the clean audit clone at HEAD:
+From the clean audit clone at audited source revision `1af9641`, before the report-only delivery commits:
 
 ```bash
 python3 -B reproduce_all.py
