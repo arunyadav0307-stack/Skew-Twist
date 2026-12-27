@@ -11,6 +11,8 @@ on:
       - .github/workflows/phase24-manuscript-build.yml
       - main_research_paper.tex
       - examples/phase24/**
+      - examples/phaseA/**
+      - build/**
       - submission/build_manuscript.sh
       - examples/phase22/pdf_audit.py
   workflow_dispatch:
@@ -71,15 +73,15 @@ jobs:
                   assert stream.read(name) == source.read_bytes(), name
 
           tex = members["main_research_paper.tex"].read_text()
-          section = (root / "examples/phase24/phase24_section.tex").read_text().rstrip()
-          begin = "% BEGIN PHASE 24 CONSOLIDATED EXAMPLES"
-          end = "% END PHASE 24 CONSOLIDATED EXAMPLES"
+          section = (root / "examples/phaseA/phaseA_section.tex").read_text().rstrip()
+          begin = "% BEGIN PHASE A CONSOLIDATED TABLES"
+          end = "% END PHASE A CONSOLIDATED TABLES"
           assert tex.count(begin) == 1 and tex.count(end) == 1
           start = tex.index(begin) + len(begin) + 1
           stop = tex.index(end, start)
           assert tex[start:stop].strip() == section.strip()
           print("FLAT_SOURCE_MATCH=PASS")
-          print("PHASE24_MARKER_MATCH=PASS")
+          print("PHASE_A_MARKER_MATCH=PASS")
           print("ZIP_SHA256=" + hashlib.sha256(archive.read_bytes()).hexdigest())
           print("TEX_SHA256=" + hashlib.sha256(members["main_research_paper.tex"].read_bytes()).hexdigest())
           PY
@@ -132,9 +134,12 @@ jobs:
           pdf, audit_dir = Path(sys.argv[1]), Path(sys.argv[2])
           text = (audit_dir / "main_research_paper.txt").read_text(errors="replace")
           assert "??" not in text, "unresolved reference marker in extracted PDF text"
-          # The manuscript now contains only the seven pairing cases and N01-N09;
-          # script-only M07-M15 remain in the supplementary inventory files.
-          identifiers = ["M01", "M02", "M03a", "M03b", "M04", "M05", "M06"] + [f"N{i:02d}" for i in range(1, 10)]
+          # The main table has seven pairing cases and N01-N09; the Phase A
+          # supplementary tables explicitly include M07-M15 and A01-A10.
+          identifiers = (["M01", "M02", "M03a", "M03b", "M04", "M05", "M06"]
+                         + [f"N{i:02d}" for i in range(1, 10)]
+                         + [f"M{i:02d}" for i in range(7, 16)]
+                         + [f"A{i:02d}" for i in range(1, 11)])
           missing = [identifier for identifier in identifiers if identifier not in text]
           assert not missing, f"missing example identifiers in PDF text: {missing}"
           metadata = json.loads((audit_dir / "automated_audit.json").read_text())
