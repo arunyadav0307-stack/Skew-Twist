@@ -2,52 +2,41 @@
 
 ## Scope and starting state
 
-Phase 18 prepared a reproducible standard-LaTeX build route for the exact
-`submission/latex_source_flat.zip`. It did not modify theorem statements or proof
-bodies, replace either reference PDF, submit the manuscript, or merge PR #1.
+Phase 18 prepared and executed a reproducible standard-LaTeX build route for the
+exact `submission/latex_source_flat.zip`. It did not modify theorem statements or
+proof bodies, replace either reference PDF, submit the manuscript, or merge PR #1.
 
 - Branch: `arena/fbca6d70-skew-twist`.
 - Starting commit: `0be46b35d5b130de0030b3555c82bc52183b0d26`.
-- PR #1 was **OPEN**, with `mergedAt: null`, at the start and end of this phase.
+- PR #1 was **OPEN**, with `mergedAt: null`, at the start of Phase 18.
 - The worktree was clean at the start.
 - The Phase 17 report was read and its source/ZIP/PDF hashes were confirmed.
 - The final report commit hash is recorded by Git rather than embedded here,
   because embedding it would change the commit being described.
 
-## Build route selected
+## Build route and files
 
 The primary route is a standard Linux machine with a complete TeX Live
-installation. The optional repository route is a narrowly scoped GitHub Actions
-workflow using an `ubuntu-24.04` hosted runner and Ubuntu's standard TeX Live and
-Poppler packages.
+installation. The executed repository route uses a GitHub Actions `pull_request`
+trigger restricted by the job to PR #1, an `ubuntu-24.04` hosted runner, and
+Ubuntu's standard TeX Live and Poppler packages. A `workflow_dispatch` trigger is
+also present for use after an authorized maintainer registers the workflow on the
+default branch. There is no `push` trigger, journal-submission step, or merge
+step.
 
-The workflow has:
-
-- a `pull_request` trigger for `opened`, `synchronize`, and `reopened`, with a job
-  condition restricting execution to PR #1;
-- a `workflow_dispatch` trigger for use after an authorized maintainer registers
-  the workflow on the default branch;
-- no `push` trigger;
-- artifact upload only for the generated PDF and logs;
-- no journal-submission step and no PR merge step.
-
-GitHub's documentation states that `workflow_dispatch` requires the workflow file
-on the default branch. This task does not authorize pushing to `main`, so the
-branch-only manual-dispatch route was not treated as available. The PR-scoped
-trigger was added as an alternative that does not require changing `main`.
-
-## Files created or changed
+Files created or changed:
 
 | File | Purpose |
 |---|---|
 | `submission/REPRODUCIBLE_BUILD.md` | Installation, clean extraction, exact commands, pass order, checks, log preservation, warning classification, and CI instructions |
 | `submission/build_manuscript.sh` | Executable clean-ZIP build script with fatal-error handling, complete logs, PDF checks, page-count comparison, and reference-PDF protection |
-| `.github/workflows/manuscript-build.yml` | PR #1-scoped/manual hosted build with artifact upload |
+| `.github/workflows/manuscript-build.yml` | PR #1-scoped/manual hosted build, artifact upload, and validation-metadata annotations |
 | `examples/phase18/PHASE18_REPRODUCIBLE_BUILD_REPORT.md` | This Phase 18 record |
 
-The build-script commit was `a93504759260966730cbca340e561d4d19cabbe8`.
-The PR-scoped workflow revision was `efce600d8df3620d174fda4eb5b9295f56bcd1fb`.
-Both commits were pushed only to `arena/fbca6d70-skew-twist`.
+The initial build files were committed as `a93504759260966730cbca340e561d4d19cabbe8`.
+Subsequent commits fixed CI scoping, shell error handling, rerun detection, and
+validation reporting. All changes were pushed only to
+`arena/fbca6d70-skew-twist`; `main` was not modified.
 
 ## Source and reference identity confirmed
 
@@ -69,7 +58,7 @@ The ZIP contains exactly `main_research_paper.tex`, `elsarticle.cls`, and
 `elsarticle-num.bst` as flat members. `unzip -t` and Python CRC/structure checks
 passed. No generated log, local font override, or temporary file was added.
 
-Both preserved PDFs remain byte-identical and unchanged:
+Both preserved reference PDFs remain byte-identical and unchanged:
 
 ```text
 main_research_paper.pdf and submission/main_research_paper.pdf
@@ -77,50 +66,52 @@ main_research_paper.pdf and submission/main_research_paper.pdf
 SHA-256: 00bf6f7698e24b944531bf57db4ace43bf34840ccf32f14c0365c201a1bcd98a
 ```
 
-## Automated build script
+## Reproducible build procedure
 
-Run on a machine with the required tools:
+On a machine with full TeX Live and Poppler installed, run:
 
 ```bash
 submission/build_manuscript.sh /path/to/an/empty/output-directory
 ```
 
-The script uses paths derived from its own location, not hard-coded machine
-paths. It creates a fresh temporary extraction and a separate empty output
-directory. It refuses to use the repository root or `submission/` as the output
-directory and checks that the output PDF does not resolve to either reference
-PDF.
+The script derives paths from its own location rather than using hard-coded
+machine-specific paths. It creates a fresh temporary extraction and a separate
+empty output directory. It refuses to use the repository root or `submission/`
+as the output directory and checks that the output PDF does not resolve to
+either reference PDF.
 
-The script performs the following operations:
+The procedure is:
 
-1. Checks the expected ZIP SHA-256, CRC/integrity, and exact member list.
-2. Extracts into a new temporary directory and verifies all three members.
-3. Checks `pdflatex`, `kpsewhich`, Poppler tools, and required TeX Live files,
+1. Verify the expected ZIP SHA-256, CRC/integrity, and exact three-member list.
+2. Extract into a new temporary directory and verify all three members.
+3. Check `pdflatex`, `kpsewhich`, Poppler tools, and required TeX Live files,
    including T1/EC support through `ecrm1200.tfm`.
-4. Runs three `pdflatex` passes, with up to two additional passes only if TeX
-   requests a rerun.
-5. Saves `passN.console.log` and `passN.tex.log` for every pass, plus a combined
+4. Run three `pdflatex` passes, with up to two additional passes only for actual
+   rerun/undefined-reference warnings.
+5. Save `passN.console.log` and `passN.tex.log` for every pass, plus a combined
    `build.log`.
-6. Rejects nonzero engine exits, `!`/`Fatal error`/`Emergency stop` diagnostics,
+6. Reject nonzero engine exits, `!`/`Fatal error`/`Emergency stop` diagnostics,
    missing PDFs, final undefined citations/references, missing glyphs, and
    unresolved `??` markers.
-7. Copies the generated PDF only to the separate output directory as
-   `main_research_paper.pdf`; it never writes to either reference-PDF path.
-8. Validates the result with `pdfinfo`, `pdftotext`, and `pdffonts`, records its
-   page count/page size, and compares the page count with the 30-page reference.
-   A page-count mismatch fails by default; `ALLOW_PAGE_COUNT_MISMATCH=1` is an
-   explicit exception requiring manual layout review.
-9. Rechecks both reference-PDF hashes before reporting `STATUS=PASS`.
-
-The expected output is:
-
-```text
-<empty-output-directory>/main_research_paper.pdf
-```
+7. Copy the generated PDF only to the separate output directory as
+   `main_research_paper.pdf`; never write to either reference-PDF path.
+8. Validate the result with `pdfinfo`, `pdftotext`, and `pdffonts`, record its
+   page count/page size, and compare the page count with the 30-page reference.
+   A mismatch fails by default; `ALLOW_PAGE_COUNT_MISMATCH=1` is an explicit
+   exception requiring manual layout review.
+9. Recheck both reference-PDF hashes before reporting `STATUS=PASS`.
 
 The bibliography is inline, so no BibTeX pass is required. The complete operator
-instructions and manual command sequence are in
-`submission/REPRODUCIBLE_BUILD.md`.
+instructions, manual commands, required packages, and fatal-versus-nonfatal
+warning guidance are in `submission/REPRODUCIBLE_BUILD.md`.
+
+The script also handles two diagnostics found during hosted testing:
+
+- an empty Bash array under `set -u` is no longer expanded unsafely when TeX does
+  not create a log;
+- the rerun detector no longer mistakes the package path
+  `rerunfilecheck.sty` for an actual rerun request. It now looks for specific
+  rerun and undefined-reference warnings.
 
 ## Local verification results
 
@@ -130,7 +121,7 @@ instructions and manual command sequence are in
 | Script mode | **755**, executable |
 | Hard-coded home-path scan | **PASS**: no `/home`, `/Users`, or checkout-specific path |
 | Negative script test without `pdflatex` | Expected exit **1**: `required command is unavailable: pdflatex`; status file recorded `STATUS=FAIL`; both reference hashes unchanged |
-| Workflow YAML parse with PyYAML 6.0.2 | **PASS** |
+| Workflow YAML parse and all `run` block shell syntax checks with PyYAML 6.0.2 | **PASS** |
 | Workflow trigger/scope scan | **PASS**: PR #1 condition and manual trigger present; no push, merge, or journal-submission step |
 | `python3 -B verify_all.py` | **PASS: 36/36 checks** |
 | ZIP CRC and structure | **PASS**: three expected flat members; `testzip() = None` |
@@ -141,75 +132,98 @@ instructions and manual command sequence are in
 The negative script test was only a missing-tool check. It was **not** a LaTeX
 compilation and produced no manuscript PDF.
 
-## External build status
+## Hosted execution history
 
-### Manual dispatch attempt
-
-The following command was attempted once after the initial workflow commit:
+GitHub requires a `workflow_dispatch` workflow file to be on the default branch.
+The initial branch-only manual command returned HTTP 404:
 
 ```bash
 gh workflow run manuscript-build.yml --ref arena/fbca6d70-skew-twist
 ```
 
-It returned:
+The PR-scoped trigger was therefore added without pushing to `main`. Early PR
+runs failed during the build step. Diagnostic annotations identified the false
+rerun match described above; the shell error-handling issue was also corrected.
+The final workflow includes read-only validation annotations for the build
+status, generated PDF hash, page count, page size, and completed pass count.
+
+The successful hosted runs are:
+
+| Run | Commit | Conclusion | Result |
+|---|---|---|---|
+| `52039549912` | `e7d2db420887aa783c35335e9ddcbbd65166ccfb` | **SUCCESS** | Clean build and artifact upload completed |
+| `52039780293` | `293e01eacf672bf34bcc0e494ac8e41b6ea6d100` | **SUCCESS** | Clean build, artifact upload, and validation annotations completed |
+
+Run `52039780293` is:
 
 ```text
-HTTP 404: Not Found
-https://api.github.com/repos/arunyadav0307-stack/Skew-Twist/actions/workflows/manuscript-build.yml
+URL: https://github.com/arunyadav0307-stack/Skew-Twist/actions/runs/52039780293
+Event: pull_request
+Job: build (ID 160905559948)
+Conclusion: success
+Completed passes: 3
+Build status: PASS
+Artifact: manuscript-phase18-build (ID 17948355882, 434584 bytes)
 ```
 
-The remote workflow file existed in the branch tree, but the Actions workflow
-list returned `total_count: 0`. GitHub's documented default-branch requirement
-for `workflow_dispatch` explains why a branch-only manual workflow cannot be
-assumed to be registered. No run ID was created.
+The successful run predates the final documentation-only updates; those updates
+do not change the source ZIP, build script, or workflow inputs. The final PR
+synchronization is checked separately after the documentation is pushed.
 
-### PR-scoped trigger attempt
+## Generated PDF validation
 
-After adding the PR #1-scoped `pull_request` trigger and pushing `efce600`, the
-following checks were made:
+The validation annotations from run `52039780293` report:
 
 ```text
-gh pr checks 1
-=> no checks reported on the 'arena/fbca6d70-skew-twist' branch
-
-gh pr view 1 --json statusCheckRollup
-=> {"statusCheckRollup":[]}
-
-gh api repos/arunyadav0307-stack/Skew-Twist/actions/runs?event=pull_request
-=> total_count: 0
-
-gh api repos/arunyadav0307-stack/Skew-Twist/actions/workflows
-=> total_count: 0
+STATUS=PASS
+COMPLETED_PASSES=3
+GENERATED_PAGES=30
+REFERENCE_PAGES=30
+GENERATED_PAGE_SIZE=612 x 792 pts (letter)
+REFERENCE_PAGE_SIZE=612 x 792 pts (letter)
+Generated PDF size: 386018 bytes
+Generated PDF SHA-256: e1ba8e21d0cacdb2f2e78eb2f47a2fdd28cba16f846cda8f86d93d433802ca3d
 ```
 
-The repository Actions-permissions endpoint also returned HTTP 403,
-`Resource not accessible by integration`. No approval-required run appeared, and
-no workflow was executed. No further dispatch or download attempts were made.
+Thus the hosted standard build completed three passes, produced a nonempty PDF,
+passed the script's `pdfinfo`/`pdftotext`/`pdffonts` checks, had no detected fatal
+errors or unresolved final citations/references/missing glyphs/`??` markers, and
+matched the reference page count and page size. The reference PDFs remained
+unchanged.
 
-### Result
+### Independent inspection limitation
 
-**The build workflow is prepared but not executed.** There is no external run ID,
-no CI-generated PDF, no CI build log, and no artifact to inspect. The local YAML
-parse is not a substitute for GitHub registration or execution. No external
-standard compilation success is claimed.
+The sandbox could not download the earlier successful artifact because the
+external artifact host returned `EOF`; the GitHub API artifact endpoint redirected
+to the same inaccessible host. The latest artifact was therefore not independently
+downloaded for a second visual review. No claim of an independent visual inspection
+of the newly generated PDF is made. The successful hosted build and its automated
+checks are reported separately from that remaining manual review.
 
 ## Remaining requirements
 
-1. Use a standard Linux machine with full TeX Live and run:
+1. On a network-enabled machine, download the artifact and inspect every rendered
+   page, including the title, tables, equations, references, fonts/glyphs, and
+   page layout:
+
+   ```bash
+   gh run download 52039780293 --name manuscript-phase18-build --dir <empty-directory>
+   ```
+
+   The artifact contains the generated PDF and complete logs. Record any manual
+   visual findings separately; do not overwrite the preserved reference PDFs.
+2. For an independent standard-Linux build, run:
 
    ```bash
    submission/build_manuscript.sh /path/to/an/empty/output-directory
    ```
 
-   Alternatively, an authorized maintainer must make the Actions workflow
-   executable and approve any approval-required PR run. After a real run exists,
-   inspect it with:
+3. For future hosted runs, inspect the actual PR run and approval state:
 
    ```bash
    gh pr checks 1
    gh run list --workflow manuscript-build.yml --branch arena/fbca6d70-skew-twist
    gh run view <actual-run-id> --log
-   gh run download <actual-run-id> --name manuscript-phase18-build
    ```
 
    A manual dispatch can be used only after an authorized maintainer registers
@@ -219,25 +233,19 @@ standard compilation success is claimed.
    gh workflow run manuscript-build.yml --ref arena/fbca6d70-skew-twist
    ```
 
-2. Preserve every pass log and the uploaded artifact. Inspect the complete final
-   log for fatal errors, undefined citations/references, missing glyphs, rerun
-   requests, and typographic warnings.
-3. Validate the generated PDF with `pdfinfo`, `pdftotext`, and `pdffonts`; render
-   every page and inspect layout, fonts, citations, labels, and references.
-   Record the actual page count and SHA-256. Do not require the new PDF hash to
-   equal the preserved reference hash, and do not overwrite either reference.
-4. Investigate the preserved reference's Letter media boxes versus the class's
-   `a4paper` declaration in the actual standard build. The reference PDF is not
-   evidence of a clean standard-TeX-Live compilation.
+4. Preserve every pass log and artifact. Investigate any future fatal error,
+   undefined citation/reference, missing glyph, rerun request, page-count change,
+   or visual layout difference before using the output.
 5. The Phase 16 author-input items remain open. This phase does not clear those
    items or authorize journal submission.
 
 ## Final verdict
 
-**BLOCKED — BUILD CONFIGURATION ERROR**
+**EXTERNAL STANDARD BUILD PASS**
 
-The reproducible script and workflow are prepared, but the external CI route could
-not be registered or executed with the available configuration: manual dispatch
-returned 404 under GitHub's default-branch rule, the PR-scoped push produced no
-checks or runs, and the Actions-permissions endpoint returned 403. The standard
-Linux route remains documented but was not executed in this isolated environment.
+This verdict is based on actual successful GitHub Actions runs, including run
+`52039780293`, whose clean build completed with `STATUS=PASS`, three passes, a
+30-page PDF, matching page size, and the generated PDF hash recorded above. The
+independent artifact download/visual review remains a documented follow-up and is
+not represented as completed. The manuscript was not submitted and PR #1 was not
+merged.

@@ -10,8 +10,10 @@ The Phase 18 build route is a standard Linux machine with a complete TeX Live
 installation. A GitHub Actions workflow is also supplied for a hosted Ubuntu
 runner. It has a pull-request trigger restricted by the job to PR #1, plus a
 manual-dispatch trigger for use after default-branch registration. There is no
-push trigger. The workflow is **prepared, not executed by merely committing it**;
-its actual run and approval status must be checked before claiming a build.
+push trigger. A workflow file's presence is not an execution result. Phase 18
+subsequently observed successful run `52039780293` with `STATUS=PASS`; see
+`examples/phase18/PHASE18_REPRODUCIBLE_BUILD_REPORT.md` for the exact PDF metadata
+and the remaining independent artifact-visual-inspection limitation.
 
 ## Exact source identity
 
