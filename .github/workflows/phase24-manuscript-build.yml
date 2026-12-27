@@ -104,6 +104,14 @@ jobs:
             if [[ -f "$output_dir/build-status.txt" ]]; then
               cat "$output_dir/build-status.txt"
             fi
+            # Artifact downloads can be unavailable in the sandbox; expose the
+            # useful TeX diagnostics directly in the CI log as well.
+            if compgen -G "$output_dir/pass*.console.log" > /dev/null; then
+              tail -n 100 "$output_dir"/pass*.console.log
+            fi
+            if compgen -G "$output_dir/pass*.tex.log" > /dev/null; then
+              tail -n 100 "$output_dir"/pass*.tex.log
+            fi
             exit "$rc"
           fi
 

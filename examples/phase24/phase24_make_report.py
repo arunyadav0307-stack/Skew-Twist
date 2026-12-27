@@ -73,7 +73,7 @@ def summary_rows(items):
 
 
 def tex_summary(items, caption, label):
-    headers = ["ID", "q", "n", "\\lambda", "\\kappa", "k", "Reg", "r_{\\tilde\\Gamma}", "\\dim h_\\kappa", "\\dim\\operatorname{rad}_\\Omega", "d_{\\mathfrak A}", "d_{\\mathrm{Gray}}"]
+    headers = ["ID", "q", "n", "$\\lambda$", "$\\kappa$", "$k$", "Reg", "$r_{\\tilde\\Gamma}$", "$\\dim h_\\kappa$", "$\\dim\\operatorname{rad}_\\Omega$", "$d_{\\mathfrak A}$", "$d_{\\mathrm{Gray}}$"]
     body = []
     for r in items:
         body.append([
@@ -95,7 +95,7 @@ def tex_summary(items, caption, label):
 
 
 def tex_quantum(items, caption="Quantum parameters for the $\\kappa=0$ cases. The entanglement $c$ is $\\rank\\Gamma_E$, using the ordinary Euclidean Gram matrix; $\\Omega$ is not substituted.", label="tab:phase24-quantum"):
-    headers = ["ID", "N", "k", "c", "\\dim h_E", "K", "d_Q", "EAQECC"]
+    headers = ["ID", "$N$", "$k$", "$c$", "$\\dim h_E$", "$K$", "$d_Q$", "EAQECC"]
     body = []
     for r in items:
         qt = r["quantum"]
