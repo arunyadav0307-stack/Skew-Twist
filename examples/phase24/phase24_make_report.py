@@ -22,6 +22,7 @@ R = json.loads((HERE / "phase24_results.json").read_text())
 CASES = R["cases"]
 CAT = json.loads((HERE / "phase24_catalog.json").read_text())
 INVENTORY_AUDIT = json.loads((HERE / "phase24_inventory_audit.json").read_text())
+BUILD_AUDIT = json.loads((HERE / "phase24_build_audit.json").read_text())
 
 
 def q(s):
@@ -214,7 +215,7 @@ def build_report():
     lines = [
         "# Phase 24 — consolidated example inventory and verification",
         "",
-        "**Status:** computational construction and independent verification complete; manuscript integration and hosted compilation are tracked separately below.",
+        "**Status:** computational construction and independent verification complete; the marked manuscript section is inserted; hosted clean compilation and automated PDF audit passed. Human visual review remains pending.",
         "",
         "## Scope and conventions",
         "",
@@ -333,7 +334,14 @@ def build_report():
         "",
         "## Manuscript/build status",
         "",
-        "The consolidated section is generated in `phase24_section.tex`; insertion into the marked manuscript block is reproducible with `phase24_make_report.py --insert-manuscript`. Hosted compilation and PDF audit status is recorded after the CI run; no local LaTeX compilation is claimed unless actually executed.",
+        "The consolidated section is generated in `phase24_section.tex`; insertion into the marked manuscript block is reproducible with `phase24_make_report.py --insert-manuscript`. The hosted Phase 24 build used a temporary flat source ZIP made from the canonical files, leaving the preserved Phase 18/23 ZIP and reference PDFs unchanged.",
+        "",
+        f"- Hosted run: [`{BUILD_AUDIT['ci_run_id']}`]({BUILD_AUDIT['ci_url']}), job `{BUILD_AUDIT['ci_job_id']}`, CI head `{BUILD_AUDIT['ci_head_sha']}`; conclusion **{BUILD_AUDIT['ci_conclusion']}**.",
+        f"- Canonical manuscript SHA-256: `{BUILD_AUDIT['manuscript_sha256']}`.",
+        f"- Generated PDF SHA-256: `{BUILD_AUDIT['pdf_sha256']}`; **{BUILD_AUDIT['pdf_pages']} pages**, **{BUILD_AUDIT['rendered_pages']} rendered pages**.",
+        f"- Automated audit: **{BUILD_AUDIT['automated_flagged_pages']} flagged pages** and **{len(BUILD_AUDIT['global_flags'])} global flags**. Extracted text contains M01--M15 and N01--N09 and no unresolved `??` markers.",
+        "- Visual inspection: **NOT PERFORMED / PENDING_HUMAN**. Automated metrics are not a visual pass; table spacing, math alignment, glyph rendering, page breaks, and references still require human review.",
+        "- The generated PDF and rendered page images are CI artifacts, not committed repository files. Artifact blob downloads were blocked in this sandbox; the values above were read from the successful run's GitHub check-run annotations and are recorded in `phase24_build_audit.json`.",
         "",
     ]
     return "\n".join(lines)

@@ -1,6 +1,6 @@
 # Phase 24 — consolidated example inventory and verification
 
-**Status:** computational construction and independent verification complete; manuscript integration and hosted compilation are tracked separately below.
+**Status:** computational construction and independent verification complete; the marked manuscript section is inserted; hosted clean compilation and automated PDF audit passed. Human visual review remains pending.
 
 ## Scope and conventions
 
@@ -432,4 +432,11 @@ Catalog SHA-256: `3f126e5e53a7dcd3a4b8af2d1f63fa08a4d6f0d1378843b76f2448d824f970
 
 ## Manuscript/build status
 
-The consolidated section is generated in `phase24_section.tex`; insertion into the marked manuscript block is reproducible with `phase24_make_report.py --insert-manuscript`. Hosted compilation and PDF audit status is recorded after the CI run; no local LaTeX compilation is claimed unless actually executed.
+The consolidated section is generated in `phase24_section.tex`; insertion into the marked manuscript block is reproducible with `phase24_make_report.py --insert-manuscript`. The hosted Phase 24 build used a temporary flat source ZIP made from the canonical files, leaving the preserved Phase 18/23 ZIP and reference PDFs unchanged.
+
+- Hosted run: [`52058197994`](https://github.com/arunyadav0307-stack/Skew-Twist/actions/runs/52058197994), job `160964831172`, CI head `2471d62d9272aa71de3ade132973651ff206cb23`; conclusion **success**.
+- Canonical manuscript SHA-256: `e14de7ca8fb569e94b1360f1cdc708e60e20d8ebd8f0bb373c8cb3112ed1ddae`.
+- Generated PDF SHA-256: `5e52c7c6b1c9c2899aefa4625b83465e1be9b0759312dd1b928bbefd09adf5bd`; **34 pages**, **34 rendered pages**.
+- Automated audit: **0 flagged pages** and **0 global flags**. Extracted text contains M01--M15 and N01--N09 and no unresolved `??` markers.
+- Visual inspection: **NOT PERFORMED / PENDING_HUMAN**. Automated metrics are not a visual pass; table spacing, math alignment, glyph rendering, page breaks, and references still require human review.
+- The generated PDF and rendered page images are CI artifacts, not committed repository files. Artifact blob downloads were blocked in this sandbox; the values above were read from the successful run's GitHub check-run annotations and are recorded in `phase24_build_audit.json`.

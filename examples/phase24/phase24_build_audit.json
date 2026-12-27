@@ -1,0 +1,22 @@
+{
+  "schema": "phase24-build-audit-v1",
+  "ci_run_id": 52058197994,
+  "ci_job_id": 160964831172,
+  "ci_head_sha": "2471d62d9272aa71de3ade132973651ff206cb23",
+  "ci_url": "https://github.com/arunyadav0307-stack/Skew-Twist/actions/runs/52058197994",
+  "ci_conclusion": "success",
+  "manuscript_sha256": "e14de7ca8fb569e94b1360f1cdc708e60e20d8ebd8f0bb373c8cb3112ed1ddae",
+  "source_packaging": "temporary flat ZIP containing main_research_paper.tex, elsarticle.cls, and elsarticle-num.bst; archived bytes matched the canonical sources and the marked Phase 24 section matched phase24_section.tex",
+  "build": "clean extraction; three or more pdflatex passes; no undefined citations/references, missing glyphs, or unresolved ?? markers",
+  "pdf_sha256": "5e52c7c6b1c9c2899aefa4625b83465e1be9b0759312dd1b928bbefd09adf5bd",
+  "pdf_pages": 34,
+  "rendered_pages": 34,
+  "automated_flagged_pages": 0,
+  "global_flags": [],
+  "text_identifiers": "M01-M15 and N01-N09 present in extracted PDF text",
+  "visual_inspection": "NOT_PERFORMED",
+  "visual_review_status": "PENDING_HUMAN; automated metrics are not a visual pass",
+  "artifact_access_note": "CI artifact/log blob downloads were blocked by the sandbox network policy; the successful run and audit values were read from GitHub check-run annotations.",
+  "reference_artifacts_modified": false,
+  "generated_pdf_committed": false
+}
