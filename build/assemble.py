@@ -36,7 +36,10 @@ preamble = r"""\documentclass[preprint,12pt]{elsarticle}
   pdfsubject={Coding theory}
 }
 \urlstyle{same}
-\setlength{\emergencystretch}{1em}
+% Layout-only adjustment: keep older displays within the printable measure
+% without changing any theorem, proposition, lemma, or proof text.
+\addtolength{\textwidth}{48pt}
+\setlength{\emergencystretch}{6em}
 
 % Notation macros (following the style of the source manuscript)
 \newcommand{\F}{\mathbb{F}}
