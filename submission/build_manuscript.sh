@@ -13,6 +13,7 @@ REFERENCE_ROOT_PDF="$REPO_ROOT/main_research_paper.pdf"
 REFERENCE_SUBMISSION_PDF="$REPO_ROOT/submission/main_research_paper.pdf"
 EXPECTED_ZIP_SHA256="6a15b82c329573b89645b5b9ea7ffa3adaa50fb42a9485283c8df92e54ac5aca"
 EXPECTED_MEMBERS=$'elsarticle-num.bst\nelsarticle.cls\nmain_research_paper.tex'
+RERUN_PATTERN='Rerun to get|Label\(s\) may have changed|There were undefined references|Citation .* undefined|Reference .* undefined'
 
 if (( $# > 1 )); then
   printf 'Usage: %s [empty-output-directory]\n' "$0" >&2
@@ -177,14 +178,14 @@ completed_passes=0
 for pass in 1 2 3 4 5; do
   run_pass "$pass"
   completed_passes="$pass"
-  if (( pass >= 3 )) && ! grep -Eiq 'rerun|re-run' "$OUTPUT_DIR/pass${pass}.console.log"; then
+  if (( pass >= 3 )) && ! grep -Eiq "$RERUN_PATTERN" "$OUTPUT_DIR/pass${pass}.console.log"; then
     break
   fi
 done
 (( completed_passes >= 3 )) || fail "fewer than three compilation passes completed"
 
-if grep -Eiq 'rerun|re-run' "$OUTPUT_DIR/pass${completed_passes}.console.log"; then
-  rerun_details="$(grep -iE 'rerun|re-run' "$OUTPUT_DIR/pass${completed_passes}.console.log" | head -n 3 | tr '\n' '|' || true)"
+if grep -Eiq "$RERUN_PATTERN" "$OUTPUT_DIR/pass${completed_passes}.console.log"; then
+  rerun_details="$(grep -iE "$RERUN_PATTERN" "$OUTPUT_DIR/pass${completed_passes}.console.log" | head -n 3 | tr '\n' '|' || true)"
   fail "cross-references did not stabilize after $completed_passes passes: $rerun_details"
 fi
 
