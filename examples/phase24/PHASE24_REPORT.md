@@ -434,9 +434,10 @@ Catalog SHA-256: `3f126e5e53a7dcd3a4b8af2d1f63fa08a4d6f0d1378843b76f2448d824f970
 
 The consolidated section is generated in `phase24_section.tex`; insertion into the marked manuscript block is reproducible with `phase24_make_report.py --insert-manuscript`. The hosted Phase 24 build used a temporary flat source ZIP made from the canonical files, leaving the preserved Phase 18/23 ZIP and reference PDFs unchanged.
 
-- Hosted run: [`52058465233`](https://github.com/arunyadav0307-stack/Skew-Twist/actions/runs/52058465233), job `160965700346`, CI head `a158cc47be9e024db2ea7eaa9d1fe1efbddd19bc`; conclusion **success**.
-- Canonical manuscript SHA-256: `e14de7ca8fb569e94b1360f1cdc708e60e20d8ebd8f0bb373c8cb3112ed1ddae`. Latest source-affecting build; later documentation-only commits do not change the manuscript or this source hash.
-- Generated PDF SHA-256: `500754c7bc65609ba7ab89dbbd84b78a3ea6530920637e4db0bd796760c1bd32`; **34 pages**, **34 rendered pages**.
+- Hosted run: [`52059201311`](https://github.com/arunyadav0307-stack/Skew-Twist/actions/runs/52059201311), job `160968035511`, CI head `83e32b8cbfbde164109f4532dc9250b525e876d2`; conclusion **success**.
+- Canonical manuscript SHA-256: `746a977ce8c9b00fc6c53114c03683990dee7477750ed89bd283db6da20db3ea`. Latest source-affecting build; later documentation-only commits do not change the manuscript or this source hash.
+- Generated PDF SHA-256: `d37b2baf918a6679132f7f461b7050f4294fb94c552bc3eab0f149f774047807`; **34 pages**, **34 rendered pages**.
 - Automated audit: **0 flagged pages** and **0 global flags**. Extracted text contains M01--M15 and N01--N09 and no unresolved `??` markers.
+- TeX layout annotations: no Phase 24-specific overfull-box warning remains. Three pre-existing overfull-box warnings remain at manuscript lines 344, 553, and 779--786; human visual review must still assess them.
 - Visual inspection: **NOT PERFORMED / PENDING_HUMAN**. Automated metrics are not a visual pass; table spacing, math alignment, glyph rendering, page breaks, and references still require human review.
 - The generated PDF and rendered page images are CI artifacts, not committed repository files. Artifact blob downloads were blocked in this sandbox; the values above were read from the successful run's GitHub check-run annotations and are recorded in `phase24_build_audit.json`.

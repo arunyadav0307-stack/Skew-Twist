@@ -340,6 +340,7 @@ def build_report():
         f"- Canonical manuscript SHA-256: `{BUILD_AUDIT['manuscript_sha256']}`. {BUILD_AUDIT['evidence_scope']}.",
         f"- Generated PDF SHA-256: `{BUILD_AUDIT['pdf_sha256']}`; **{BUILD_AUDIT['pdf_pages']} pages**, **{BUILD_AUDIT['rendered_pages']} rendered pages**.",
         f"- Automated audit: **{BUILD_AUDIT['automated_flagged_pages']} flagged pages** and **{len(BUILD_AUDIT['global_flags'])} global flags**. Extracted text contains M01--M15 and N01--N09 and no unresolved `??` markers.",
+        "- TeX layout annotations: no Phase 24-specific overfull-box warning remains. Three pre-existing overfull-box warnings remain at manuscript lines 344, 553, and 779--786; human visual review must still assess them.",
         "- Visual inspection: **NOT PERFORMED / PENDING_HUMAN**. Automated metrics are not a visual pass; table spacing, math alignment, glyph rendering, page breaks, and references still require human review.",
         "- The generated PDF and rendered page images are CI artifacts, not committed repository files. Artifact blob downloads were blocked in this sandbox; the values above were read from the successful run's GitHub check-run annotations and are recorded in `phase24_build_audit.json`.",
         "",
