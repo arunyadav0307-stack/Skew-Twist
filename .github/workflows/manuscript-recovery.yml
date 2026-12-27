@@ -1,0 +1,81 @@
+name: manuscript-recovery
+
+# Recovery-only route for the Phase 18 artifact that could not be downloaded.
+# This workflow runs only when this recovery workflow itself is pushed to the
+# current recovery branch. It does not run on ordinary manuscript commits.
+on:
+  push:
+    branches:
+      - arena/fbca6d70-skew-twist
+    paths:
+      - .github/workflows/manuscript-recovery.yml
+
+# A push event on this same-repository branch provides the write token needed
+# to create a draft release. The release contains only the generated PDF;
+# generated output is never committed to the repository.
+permissions:
+  contents: write
+
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the recovery branch
+        uses: actions/checkout@v4
+
+      - name: Install standard TeX Live and PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            poppler-utils \
+            unzip
+
+      - name: Build from the unchanged source ZIP
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/phase20-recovery-output"
+          mkdir -p "$output_dir"
+          if bash submission/build_manuscript.sh "$output_dir"; then
+            exit 0
+          else
+            rc=$?
+            echo "Build script exited with status $rc"
+            if [[ -f "$output_dir/build-status.txt" ]]; then
+              cat "$output_dir/build-status.txt" || true
+            fi
+            exit "$rc"
+          fi
+
+      - name: Publish generated PDF as a draft GitHub Release asset
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OUTPUT_DIR: ${{ runner.temp }}/phase20-recovery-output
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          pdf="$OUTPUT_DIR/main_research_paper.pdf"
+          test -s "$pdf"
+          tag="phase20-recovery-${RUN_ID}-${RUN_ATTEMPT}"
+          gh release create "$tag" \
+            --draft \
+            --title "Phase 20 generated manuscript recovery (run ${RUN_ID})" \
+            --notes "Actual generated PDF from the unchanged submission/latex_source_flat.zip. Recovery run: https://github.com/${GH_REPO}/actions/runs/${RUN_ID}. Generated output is not committed to the repository."
+          gh release upload "$tag" "$pdf"
+
+      - name: Upload complete recovery logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manuscript-phase20-recovery-logs
+          path: ${{ runner.temp }}/phase20-recovery-output/
+          if-no-files-found: warn
+          retention-days: 14
