@@ -1,4 +1,4 @@
-Source commit: 0fa214a16e7705504d45838527c463d1fbcff847 | Date: 2026-12-24 UTC
+Source commit: 0fa214a16e7705504d45838527c463d1fbcff847 | Date: 2026-12-27 UTC
 ==========================================================================
 verify_all.py — consolidated reproducibility script (Phase 10)
 Regenerates the finite values in its documented checks (Sections 2-4).

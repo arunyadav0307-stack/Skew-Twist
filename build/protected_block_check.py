@@ -4,10 +4,11 @@
 Usage (from the repository root or any other directory):
     python3 -B build/protected_block_check.py d001985c702125590d320f305596cf3a07aa5a95
 
-The comparison is byte-based.  The only normalization is removal of the
+The comparison is byte-based.  The only normalizations are removal of the
 optional title argument from the two designated example beginnings, ex:A and
-ex:B; every other byte in every protected block must match.  This script is
-read-only and does not regenerate the manuscript.
+ex:B, and the single exact Phase D phrase replacement inside ex:B.  Every
+other byte in every protected block must match.  This script is read-only and
+does not regenerate the manuscript.
 """
 from __future__ import annotations
 
@@ -19,6 +20,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENVIRONMENTS = ("theorem", "proposition", "lemma", "proof", "remark", "example")
+OLD_EX_B_PHRASE = rb"$\lambda=3$ (Regime B)"
+NEW_EX_B_PHRASE = (
+    rb"$\lambda=3=t$ (Regime B; elements of $\F_{9}$ are written as in "
+    rb"Proposition~\ref{prop:sharp})"
+)
 
 
 def environment_blocks(data: bytes, environment: str) -> list[bytes]:
@@ -38,6 +44,17 @@ def strip_permitted_example_title(block: bytes) -> bytes:
         block,
         count=1,
     )
+
+
+def restore_permitted_example_b_phrase(
+    baseline: bytes, current: bytes
+) -> tuple[bytes, bool]:
+    """Allow exactly one ex:B phrase edit, and no other normalization."""
+    if b"\\label{ex:B}" not in current:
+        return current, False
+    if baseline.count(OLD_EX_B_PHRASE) != 1 or current.count(NEW_EX_B_PHRASE) != 1:
+        return current, True
+    return current.replace(NEW_EX_B_PHRASE, OLD_EX_B_PHRASE, 1), False
 
 
 def first_difference(left: bytes, right: bytes) -> str:
@@ -85,6 +102,15 @@ def main() -> int:
                         passed = False
                 old = strip_permitted_example_title(old)
                 new = strip_permitted_example_title(new)
+                new, phrase_error = restore_permitted_example_b_phrase(old, new)
+                if phrase_error:
+                    mismatches.append(index)
+                    passed = False
+                    print(
+                        f"{environment} block {index}: the permitted ex:B phrase "
+                        "exception did not occur exactly once"
+                    )
+                    continue
             if old != new:
                 mismatches.append(index)
                 passed = False

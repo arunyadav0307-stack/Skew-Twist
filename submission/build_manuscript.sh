@@ -8,12 +8,12 @@ export LC_ALL=C
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
-# SOURCE_ZIP and EXPECTED_ZIP_SHA256 are optional overrides for a new phase's
-# clean build.  The default remains the exact Phase 18/23 tracked archive.
+# SOURCE_ZIP and EXPECTED_ZIP_SHA256 are optional overrides for a clean build.
+# The default is the current tracked flat archive.
 ZIP_FILE="${SOURCE_ZIP:-$REPO_ROOT/submission/latex_source_flat.zip}"
 REFERENCE_ROOT_PDF="$REPO_ROOT/main_research_paper.pdf"
 REFERENCE_SUBMISSION_PDF="$REPO_ROOT/submission/main_research_paper.pdf"
-EXPECTED_ZIP_SHA256="${EXPECTED_ZIP_SHA256-6a15b82c329573b89645b5b9ea7ffa3adaa50fb42a9485283c8df92e54ac5aca}"
+EXPECTED_ZIP_SHA256="${EXPECTED_ZIP_SHA256-584db6b93de18a2b06949e9c560b4d9f0f454d2f3e3470c01c7af803d4f7e023}"
 EXPECTED_MEMBERS=$'elsarticle-num.bst\nelsarticle.cls\nmain_research_paper.tex'
 RERUN_PATTERN='Rerun to get|Label\(s\) may have changed|There were undefined references|Citation .* undefined|Reference .* undefined'
 

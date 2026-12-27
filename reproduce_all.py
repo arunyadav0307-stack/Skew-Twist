@@ -6,16 +6,18 @@ Run from any working directory:
 
 Only the Python standard library is used.  The required order is verify_all.py,
 Phase A verification, Phase A table generation, manuscript assembly, the
-Tables 1--6 CSV check, Phase 5.2, and the Phase 10 quotient check.  Every step
-is run even after a failure so the final summary reports every script; any
-failure makes the process exit nonzero.
+Tables 1--6 CSV check, Phase 5.2, the Phase 10 quotient check, and the flat
+source ZIP TeX freshness guard.  Every step is run even after a failure so the
+final summary reports every step; any failure makes the process exit nonzero.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import subprocess
 import sys
 import time
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -29,11 +31,49 @@ STEPS = [
     ("Tables 1-6 CSV check", "examples/phaseA/phaseA_table_check.py", "tables_check"),
     ("Phase 5.2 regression", "phase52/verify52.py", "phase52"),
     ("Phase 10 quotient regression", "examples/phase10/phase10_conversion_quotient_check.py", "phase10"),
+    ("flat source ZIP TeX freshness", "submission/latex_source_flat.zip", "flat_source"),
 ]
+
+
+def flat_source_check() -> tuple[str, int]:
+    """Check the flat archive without changing any manuscript source."""
+    archive_path = ROOT / "submission/latex_source_flat.zip"
+    current_path = ROOT / "main_research_paper.tex"
+    expected_members = {
+        "main_research_paper.tex",
+        "elsarticle.cls",
+        "elsarticle-num.bst",
+    }
+    try:
+        current = current_path.read_bytes()
+        with zipfile.ZipFile(archive_path) as stream:
+            bad_member = stream.testzip()
+            names = set(stream.namelist())
+            archived = stream.read("main_research_paper.tex")
+        structure_ok = bad_member is None and names == expected_members
+        identical = archived == current
+        lines = [
+            "FLAT_SOURCE_ARCHIVE_STRUCTURE=" + ("PASS" if structure_ok else "FAIL"),
+            "FLAT_SOURCE_MEMBERS=" + ",".join(sorted(names)),
+            "FLAT_SOURCE_TEX_BYTE_IDENTITY=" + ("PASS" if identical else "FAIL"),
+            "FLAT_SOURCE_TEX_SHA256=" + hashlib.sha256(archived).hexdigest(),
+        ]
+        if not structure_ok:
+            lines.append("FLAT_SOURCE_ERROR=invalid CRC or member set")
+        if not identical:
+            lines.append("FLAT_SOURCE_ERROR=archived TeX differs from main_research_paper.tex")
+        return "\n".join(lines) + "\n", 0 if structure_ok and identical else 1
+    except (OSError, KeyError, zipfile.BadZipFile) as error:
+        return f"FLAT_SOURCE_TEX_BYTE_IDENTITY=FAIL\nFLAT_SOURCE_ERROR={error}\n", 1
 
 
 def result_detail(kind: str, output: str):
     """Return (ok, detail), independently checking the script's result markers."""
+    if kind == "flat_source":
+        structure = "FLAT_SOURCE_ARCHIVE_STRUCTURE=PASS" in output
+        identical = "FLAT_SOURCE_TEX_BYTE_IDENTITY=PASS" in output
+        ok = structure and identical
+        return ok, "archive_structure=PASS; archived_TeX_byte_identity=" + ("PASS" if identical else "FAIL")
     if kind == "verify_all":
         match = re.search(r"(?m)^\s*(\d+)/(\d+) checks PASS\s*$", output)
         if not match:
@@ -95,17 +135,20 @@ def result_detail(kind: str, output: str):
 
 
 def run_step(name: str, script: str, kind: str, verbose: bool):
-    command = [sys.executable, "-B", script]
     started = time.perf_counter()
-    try:
-        process = subprocess.run(
-            command, cwd=ROOT, text=True, capture_output=True, check=False
-        )
-        output = process.stdout + process.stderr
-        returncode = process.returncode
-    except OSError as error:
-        output = f"{type(error).__name__}: {error}"
-        returncode = 127
+    if kind == "flat_source":
+        output, returncode = flat_source_check()
+    else:
+        command = [sys.executable, "-B", script]
+        try:
+            process = subprocess.run(
+                command, cwd=ROOT, text=True, capture_output=True, check=False
+            )
+            output = process.stdout + process.stderr
+            returncode = process.returncode
+        except OSError as error:
+            output = f"{type(error).__name__}: {error}"
+            returncode = 127
     elapsed = time.perf_counter() - started
 
     marker_ok, detail = result_detail(kind, output)
