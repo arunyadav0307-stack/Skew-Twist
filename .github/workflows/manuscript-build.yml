@@ -1,7 +1,10 @@
 name: manuscript-build
 
-# Manual dispatch only: committing this workflow does not start a build.
+# No push trigger. Pull-request runs are restricted to PR #1 below;
+# manual dispatch remains available after default-branch registration.
 on:
+  pull_request:
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 permissions:
@@ -9,6 +12,7 @@ permissions:
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.number == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

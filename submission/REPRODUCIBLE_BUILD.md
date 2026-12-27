@@ -7,9 +7,11 @@ not a journal submission step and does not merge or modify PR #1. The preserved
 PDFs are reference artifacts, not build destinations.
 
 The Phase 18 build route is a standard Linux machine with a complete TeX Live
-installation. A manually dispatched GitHub Actions workflow is also supplied for
-a hosted Ubuntu runner. The workflow is **prepared, not executed by merely
-committing it**; its actual run status must be checked before claiming a build.
+installation. A GitHub Actions workflow is also supplied for a hosted Ubuntu
+runner. It has a pull-request trigger restricted by the job to PR #1, plus a
+manual-dispatch trigger for use after default-branch registration. There is no
+push trigger. The workflow is **prepared, not executed by merely committing it**;
+its actual run and approval status must be checked before claiming a build.
 
 ## Exact source identity
 
@@ -232,25 +234,42 @@ because the engine returned a zero exit status.
 | Hyperref PDF-string/bookmark warnings | Usually nonfatal; inspect metadata/bookmarks manually |
 | Other package warnings | Read the complete context; do not dismiss them solely because the exit status is zero |
 
-## Manually dispatched GitHub Actions route
+## GitHub Actions route
 
-The optional workflow is `.github/workflows/manuscript-build.yml`. It has only a
-`workflow_dispatch` trigger. It checks out the selected branch, installs the
-standard Ubuntu TeX Live/Poppler packages, runs the same clean build script, and
-uploads the generated PDF and logs as the `manuscript-phase18-build` artifact.
-It does not commit generated output, submit to a journal, or merge a PR.
+The optional workflow is `.github/workflows/manuscript-build.yml`. It checks out
+the selected branch or PR, installs the standard Ubuntu TeX Live/Poppler
+packages, runs the same clean build script, and uploads the generated PDF and
+logs as the `manuscript-phase18-build` artifact. It does not commit generated
+output, submit to a journal, or merge a PR.
 
-After the workflow is present on the branch, an authorized maintainer can run:
+GitHub requires a `workflow_dispatch` workflow file to be on the repository's
+default branch. The Phase 18 branch is not `main`, and this task does not authorize
+pushing to `main`; therefore the branch-only manual-dispatch route cannot be
+assumed to work. The workflow also has a `pull_request` trigger for
+`opened`, `synchronize`, and `reopened`, with a job condition restricting execution
+to PR #1. This allows GitHub to evaluate the workflow from the PR branch without
+changing the default branch. Events created by a repository token can be held in
+an approval-required state; an authorized maintainer must approve the actual run
+before it executes.
+
+After the workflow is present on PR #1, inspect the actual run state with:
 
 ```bash
-gh workflow run manuscript-build.yml --ref arena/fbca6d70-skew-twist
+gh pr checks 1
 gh run list --workflow manuscript-build.yml --branch arena/fbca6d70-skew-twist
 gh run view <run-id> --log
 gh run download <run-id> --name manuscript-phase18-build
 ```
 
+If the workflow is subsequently registered on the default branch by an authorized
+maintainer, the manual route is:
+
+```bash
+gh workflow run manuscript-build.yml --ref arena/fbca6d70-skew-twist
+```
+
 A workflow file's presence is not an execution result. Record the actual run ID,
-conclusion, engine version, complete log location, PDF hash, page count, and
-visual inspection before claiming an external standard build pass. If manual
-dispatch is not permitted by the repository/integration configuration, use the
-standard Linux commands above and leave the external build marked unexecuted.
+approval state, conclusion, engine version, complete log location, PDF hash, page
+count, and visual inspection before claiming an external standard build pass. If
+neither route can be executed with the available configuration, use the standard
+Linux commands above and leave the external build marked unexecuted.
