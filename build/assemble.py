@@ -85,7 +85,7 @@ preamble = r"""\documentclass[preprint,12pt]{elsarticle}
 \biboptions{numbers,sort&compress}
 
 \hypersetup{
-  pdftitle={Galois duality and hull structure for lambda-quasi-twisted codes over a mixed alphabet, with an application to entanglement-assisted quantum codes},
+  pdftitle={R-Valued Coupled Galois Pairings: Dual and Hull Formulas, Regime-A Classification, and Illustrative EAQECC Conversions},
   pdfauthor={Arun Kumar Yadav and Vipin Gupta},
   pdfsubject={Coding theory}
 }
@@ -120,9 +120,8 @@ preamble = r"""\documentclass[preprint,12pt]{elsarticle}
 \begin{document}
 
 \begin{frontmatter}
-\title{Galois duality and hull structure for
-\texorpdfstring{$\lambda$}{lambda}-quasi-twisted codes over a mixed
-alphabet, with an application to entanglement-assisted quantum codes}
+\title{R-Valued Coupled Galois Pairings: Dual and Hull Formulas,
+Regime-A Classification, and Illustrative EAQECC Conversions}
 
 \author[inst1]{Arun Kumar Yadav\corref{cor1}}
 \ead{arunyadav0307@gmail.com}
@@ -138,31 +137,17 @@ alphabet, with an application to entanglement-assisted quantum codes}
             country={India}}
 
 \begin{abstract}
-A $\lambda$-quasi-twisted ($\lambda$-QT) code is an $\F$-linear,
-$T_{\lambda}$-invariant subspace of $M=\F^{n}\times D^{n}$ over the mixed
-alphabet $\FA=\F\times D$, where $D=\F[v]/\langle v^{2}\rangle$.  Write
-$R=\FA$ and $S=\F[x]/\langle x^{n}-\lambda\rangle$.  These codes are
-$S$-submodules of $M\cong S^{3}$, but need not be $R$-submodules, free, or
-separable.  The $\FA$-valued $\kappa$-Galois pairing has two coordinate forms
-and a coupling form, and naive field-style dual transport fails.  The dual is
-described using the $R$-closure $RC$, and the hull by a right radical and a
-coupling-inclusive Gram matrix.
-
-Regime A means that $x^{n}-\lambda$ is irreducible.  In Regime A, three
-projection bits determine a coordinate dual and a two-value hull dichotomy;
-the $R$-closed profile forms and the criterion $RC=C$ are explicit.  Within
-this setting, left- and right-slot duals and hulls coincide; no general
-slot-symmetry or double-dual assertion is made.
-
-For $\kappa=0$, the standard entanglement-assisted stabilizer construction
-applied to $\Phi(C)\oplus\Phi(C)$, using the trace of the Euclidean symplectic
-form, gives entanglement-assisted quantum error-correcting codes whose
-parameters are determined by the Euclidean Gram matrix.  The classical form
-$\Omega$ is compared separately and is not the Pauli commutation form.  Two
-explicit $\F_{9}$ examples yield $[[6,4,2]]_{9}$ and $[[6,5,1;1]]_{9}$.  The
-main result is the Regime-A classification of the dual and hull, which is the
-principal structural contribution; no priority, record, or optimality claim is
-made.
+We define an $R$-valued coupled $\kappa$-Galois pairing for
+$\lambda$-quasi-twisted codes over $\FA=\F\times D$, where
+$D=\F[v]/\langle v^{2}\rangle$, and prove right-radical hull and
+coupling-inclusive Gram formulas, dual formulas, and a Regime-A classification.
+For $\kappa=0$, we prove the standard Euclidean conversion to
+entanglement-assisted quantum error-correcting codes.  Phase F finite checks
+covered 71,660 Regime-A code instances (143,064 code--$\kappa$ evaluations)
+with zero failures; a separate run checked 3,000 random codes with zero failures.
+For the $q=2,3$ rows, the fixed-$(N,K)$ comparison with the inspected EAQECC
+Codetables qubit and qutrit tables shows that they are matched or dominated by
+known codes; the $q=4$ and $q=9$ rows were not compared.
 \end{abstract}
 
 \begin{keyword}
@@ -175,6 +160,127 @@ Galois duality \sep hulls \sep quasi-twisted codes \sep mixed alphabets \sep ent
 intro = open(root + '/build/intro.tex').read()
 concl = open(root + '/build/conclusion.tex').read()
 bib = open(root + '/build/bib.tex').read()
+
+
+def replace_once(text, old, new, label):
+    """Apply one guarded Phase I prose replacement."""
+    if text.count(old) != 1:
+        raise AssertionError("Phase I replacement guard failed: " + label)
+    return text.replace(old, new, 1)
+
+
+# The Introduction and Conclusion are loaded from their historical fragments.
+# Keep those fragments untouched and apply only the authorized Part A prose
+# replacements to the strings assembled into the generated manuscript.
+intro_replacements = (
+    (
+        "introduction standard-methods sentence",
+        r"""The general $RC$-dimension formula and the Gram formula are adaptations
+of standard nondegeneracy and rank--nullity arguments, rather than new general
+duality machinery.""",
+        r"""The general $RC$-dimension formula and the Gram formula use standard
+nondegeneracy and rank--nullity arguments within the stated hypotheses.""",
+    ),
+    (
+        "introduction literature-scope sentence",
+        r"""The literature provides the necessary context without suggesting a broader
+novelty claim than the proofs support.""",
+        r"""The literature is summarized with the exact scope of the proofs in view.""",
+    ),
+    (
+        "contributions framing sentence",
+        "The contributions of the paper are stated with these distinctions.",
+        "The structural results of the paper are stated with these distinctions.",
+    ),
+    (
+        "contributions slot-symmetry verb",
+        r"""(3) Proposition~\ref{prop:slot-symmetry} records equality""",
+        r"""(3) Proposition~\ref{prop:slot-symmetry} gives equality""",
+    ),
+    (
+        "contributions structural-result sentence",
+        r"""(2) The principal structural contribution is the Regime-A classification in""",
+        r"""(2) The principal structural result is the Regime-A classification in""",
+    ),
+    (
+        "contributions scoped-formulation sentence",
+        r"""This is a new formulation at most, not a claim of literature priority.""",
+        r"""This is a scoped module formulation.""",
+    ),
+    (
+        "contributions illustrative-examples sentence",
+        r"""The conversion and its parameter bookkeeping are standard; the
+two explicit $\F_{9}$ examples are verified computations, not asserted record
+holders.""",
+        r"""The conversion and its parameter bookkeeping are standard; the
+two explicit $\F_{9}$ examples are illustrative computations.""",
+    ),
+    (
+        "introduction scope-and-limitations paragraph",
+        r"""The scope is deliberately explicit.  General results in Sections~2 and 3 are
+stated for $\F$-linear codes where the proofs permit this, while the Regime-A
+classification requires the $\lambda$-QT/$S$-submodule hypothesis and
+irreducibility of $x^{n}-\lambda$.  Regime A does not add freeness,
+separability, or $R$-closedness assumptions.  The quantum layer is restricted
+to $\kappa=0$.  No broad novelty in LCD codes, Galois duality, hulls, or
+quantum-code construction is claimed, and no first-occurrence or optimality
+claim is made for the displayed parameter tuples.  The literature comparison
+is bounded to the sources examined for this paper; it is not an exhaustive
+priority proof.""",
+        r"""\noindent\textbf{Scope and limitations.}  General results in Sections~2 and 3 are
+stated for $\F$-linear codes where the proofs permit this, while the Regime-A
+classification requires the $\lambda$-QT/$S$-submodule hypothesis and
+irreducibility of $x^{n}-\lambda$.  Regime A does not add freeness,
+separability, or $R$-closedness assumptions, and the quantum layer is restricted
+to $\kappa=0$.  Many printed rows have $d_{Q}=1$.  The closest mixed-alphabet
+Galois LCD/hull literature (Jose--Sharma, Bajalan et al., and Shukla et al.) is
+related work whose exact overlap with Theorem~\ref{thm:regimeA} was not
+established; no priority claim is made.  The literature comparison is bounded
+to the sources examined for this paper.""",
+    ),
+    (
+        "introduction section-roadmap sentence",
+        r"""Section~\ref{sec:eaqecc} treats the Euclidean quantum application and its
+examples, and Section~\ref{sec:conclusion} separates the proved consequences
+from open directions.""",
+        r"""Section~\ref{sec:eaqecc} treats the standard Euclidean conversion and its
+illustrative examples, and Section~\ref{sec:conclusion} separates the proved
+consequences from open directions.""",
+    ),
+)
+for label, old, new in intro_replacements:
+    intro = replace_once(intro, old, new, label)
+
+conclusion_replacements = (
+    (
+        "conclusion structural-result sentence",
+        r"""The principal structural contribution is the Regime-A classification.""",
+        r"""The principal structural result is the Regime-A classification.""",
+    ),
+    (
+        "conclusion standard-methods sentence",
+        r"""These general
+formulas are adaptations of standard nondegeneracy and rank--nullity methods;
+no new general duality theory is claimed for them.""",
+        r"""These general
+formulas use standard nondegeneracy and rank--nullity methods within the
+stated hypotheses.""",
+    ),
+    (
+        "conclusion scoped-formulation sentence",
+        r"""This is a
+scoped module formulation, not a proof of literature priority.""",
+        r"""This is a scoped module formulation.""",
+    ),
+    (
+        "conclusion illustrative-examples sentence",
+        r"""These are examples and proved family statements, not record
+or optimality claims.""",
+        r"""These are illustrative examples and proved family statements.""",
+    ),
+)
+for label, old, new in conclusion_replacements:
+    concl = replace_once(concl, old, new, label)
 
 # Phase G: apply only the three authorized bibliography corrections here.
 # build/bib.tex is the read-only source fragment; each guard requires exactly
