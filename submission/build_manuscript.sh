@@ -184,7 +184,8 @@ done
 (( completed_passes >= 3 )) || fail "fewer than three compilation passes completed"
 
 if grep -Eiq 'rerun|re-run' "$OUTPUT_DIR/pass${completed_passes}.console.log"; then
-  fail "cross-references did not stabilize after $completed_passes passes"
+  rerun_details="$(grep -iE 'rerun|re-run' "$OUTPUT_DIR/pass${completed_passes}.console.log" | head -n 3 | tr '\n' '|' || true)"
+  fail "cross-references did not stabilize after $completed_passes passes: $rerun_details"
 fi
 
 final_logs=("$OUTPUT_DIR/pass${completed_passes}.console.log")
