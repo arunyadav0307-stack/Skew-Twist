@@ -35,7 +35,18 @@ jobs:
         run: |
           output_dir="$RUNNER_TEMP/phase18-output"
           mkdir -p "$output_dir"
-          bash submission/build_manuscript.sh "$output_dir"
+          if bash submission/build_manuscript.sh "$output_dir"; then
+            exit 0
+          else
+            rc=$?
+            echo "Build script exited with status $rc"
+            if [[ -f "$output_dir/build-status.txt" ]]; then
+              cat "$output_dir/build-status.txt" || true
+              error_detail=$(tail -n 5 "$output_dir/build-status.txt" | tr '\r\n' '  ')
+              printf '::error::Manuscript build failed: %s\n' "$error_detail"
+            fi
+            exit "$rc"
+          fi
 
       - name: Upload generated PDF and complete build logs
         if: always()

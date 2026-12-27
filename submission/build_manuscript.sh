@@ -142,7 +142,7 @@ run_pass() {
   local console_log="$OUTPUT_DIR/pass${pass}.console.log"
   local tex_log="$OUTPUT_DIR/pass${pass}.tex.log"
   local status=0
-  local log_files=()
+  local log_files=("$console_log")
 
   log "PASS=$pass START"
   if (cd "$SOURCE_DIR" && pdflatex -interaction=nonstopmode -halt-on-error \
@@ -157,7 +157,6 @@ run_pass() {
     cp -- "$SOURCE_DIR/main_research_paper.log" "$tex_log"
     log_files+=("$tex_log")
   fi
-  log_files=("$console_log" "${log_files[@]}")
 
   if (( status != 0 )); then
     cat "$console_log"
