@@ -1,0 +1,80 @@
+Phase 24 deterministic verification: PASS
+catalog SHA-256: 3f126e5e53a7dcd3a4b8af2d1f63fa08a4d6f0d1378843b76f2448d824f9702d
+manuscript pairing cases: 7
+script-only existing cases: 9
+new examples: 9
+audit-only fixed samples: 10
+duplicate audit groups (not distinct counts): [['A01', 'A06'], ['A03', 'A10']]
+Distance conventions: block alphabet = wt(u)+nonzero D-coordinates; Gray = full profile Hamming; quantum = Euclidean dual difference.
+M01: F9 n=1 lambda=1 kappa=0 Regime A k=1 rank(Gamma)=1 rank(Gamma_tilde)=1 dim_h=0 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=1 c=1 dim_h_E=0 K=2 d_Q=1 dual_vectors=81 logical_vectors=80 tuple=[[3,2,1;1]]_9
+M02: F9 n=1 lambda=1 kappa=0 Regime A k=1 rank(Gamma)=1 rank(Gamma_tilde)=1 dim_h=0 d_block=1 d_Gray=2
+  Euclidean: rank(Gamma_E)=1 c=1 dim_h_E=0 K=2 d_Q=1 dual_vectors=81 logical_vectors=80 tuple=[[3,2,1;1]]_9
+M03a: F4 n=2 lambda=1 kappa=0 Regime C k=3 rank(Gamma)=0 rank(Gamma_tilde)=0 dim_h=3 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=0 c=0 dim_h_E=3 K=0 d_Q=None dual_vectors=64 logical_vectors=0 tuple=K=0/undefined
+M03b: F4 n=2 lambda=1 kappa=1 Regime C k=3 rank(Gamma)=0 rank(Gamma_tilde)=0 dim_h=3 d_block=2 d_Gray=2
+  Quantum conversion not applicable (kappa != 0).
+M04: F9 n=2 lambda=3 kappa=0 Regime B k=1 rank(Gamma)=0 rank(Gamma_tilde)=0 dim_h=1 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=1 c=1 dim_h_E=0 K=5 d_Q=1 dual_vectors=59049 logical_vectors=59048 tuple=[[6,5,1;1]]_9
+M05: F9 n=2 lambda=3 kappa=0 Regime B k=3 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=1 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=3 c=3 dim_h_E=0 K=3 d_Q=1 dual_vectors=729 logical_vectors=728 tuple=[[6,3,1;3]]_9
+M06: F9 n=2 lambda=1 kappa=0 Regime B k=1 rank(Gamma)=1 rank(Gamma_tilde)=1 dim_h=0 d_block=4 d_Gray=6
+  Euclidean: rank(Gamma_E)=0 c=0 dim_h_E=1 K=4 d_Q=2 dual_vectors=59049 logical_vectors=59040 tuple=[[6,4,2;0]]_9
+M07: F9 n=2 lambda=3 kappa=0 Regime B k=5 rank(Gamma)=4 rank(Gamma_tilde)=4 dim_h=1 d_block=1 d_Gray=1
+  Euclidean: rank(Gamma_E)=5 c=5 dim_h_E=0 K=1 d_Q=2 dual_vectors=9 logical_vectors=8 tuple=[[6,1,2;5]]_9
+M08: F9 n=2 lambda=3 kappa=0 Regime B k=1 rank(Gamma)=1 rank(Gamma_tilde)=1 dim_h=0 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=1 c=1 dim_h_E=0 K=5 d_Q=1 dual_vectors=59049 logical_vectors=59048 tuple=[[6,5,1;1]]_9
+M09: F9 n=2 lambda=1 kappa=0 Regime B k=2 rank(Gamma)=0 rank(Gamma_tilde)=0 dim_h=2 d_block=1 d_Gray=1
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=4 d_Q=1 dual_vectors=6561 logical_vectors=6560 tuple=[[6,4,1;2]]_9
+M10: F4 n=1 lambda=1 kappa=0 Regime A k=1 rank(Gamma)=0 rank(Gamma_tilde)=0 dim_h=1 d_block=1 d_Gray=1
+  Euclidean: rank(Gamma_E)=1 c=1 dim_h_E=0 K=2 d_Q=1 dual_vectors=16 logical_vectors=15 tuple=[[3,2,1;1]]_4
+M11: F9 n=2 lambda=3 kappa=0 Regime B k=1 rank(Gamma)=0 rank(Gamma_tilde)=0 dim_h=1 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=1 c=1 dim_h_E=0 K=5 d_Q=1 dual_vectors=59049 logical_vectors=59048 tuple=[[6,5,1;1]]_9
+M12: F4 n=2 lambda=1 kappa=0 Regime C k=1 rank(Gamma)=0 rank(Gamma_tilde)=0 dim_h=1 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=0 c=0 dim_h_E=1 K=4 d_Q=1 dual_vectors=1024 logical_vectors=1020 tuple=[[6,4,1;0]]_4
+M13: F9 n=1 lambda=1 kappa=0 Regime A k=1 rank(Gamma)=1 rank(Gamma_tilde)=1 dim_h=0 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=0 c=0 dim_h_E=1 K=1 d_Q=1 dual_vectors=81 logical_vectors=72 tuple=[[3,1,1;0]]_9
+M14: F9 n=1 lambda=1 kappa=0 Regime A k=2 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=0 d_block=1 d_Gray=1
+  Euclidean: rank(Gamma_E)=1 c=1 dim_h_E=1 K=0 d_Q=None dual_vectors=9 logical_vectors=0 tuple=K=0/undefined
+M15: F9 n=1 lambda=1 kappa=0 Regime A k=3 rank(Gamma)=3 rank(Gamma_tilde)=3 dim_h=0 d_block=1 d_Gray=1
+  Euclidean: rank(Gamma_E)=3 c=3 dim_h_E=0 K=0 d_Q=None dual_vectors=1 logical_vectors=0 tuple=K=0/undefined
+A01: F9 n=2 lambda=4 kappa=0 Regime A k=2 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=0 d_block=1 d_Gray=1
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=4 d_Q=1 dual_vectors=6561 logical_vectors=6560 tuple=[[6,4,1;2]]_9
+A02: F9 n=2 lambda=4 kappa=0 Regime A k=2 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=0 d_block=1 d_Gray=1
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=4 d_Q=1 dual_vectors=6561 logical_vectors=6560 tuple=[[6,4,1;2]]_9
+A03: F9 n=2 lambda=4 kappa=0 Regime A k=2 rank(Gamma)=0 rank(Gamma_tilde)=0 dim_h=2 d_block=1 d_Gray=1
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=4 d_Q=1 dual_vectors=6561 logical_vectors=6560 tuple=[[6,4,1;2]]_9
+A04: F9 n=2 lambda=4 kappa=0 Regime A k=2 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=0 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=4 d_Q=1 dual_vectors=6561 logical_vectors=6560 tuple=[[6,4,1;2]]_9
+A05: F9 n=2 lambda=4 kappa=0 Regime A k=2 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=0 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=4 d_Q=1 dual_vectors=6561 logical_vectors=6560 tuple=[[6,4,1;2]]_9
+A06: F9 n=2 lambda=4 kappa=0 Regime A k=2 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=0 d_block=1 d_Gray=1
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=4 d_Q=1 dual_vectors=6561 logical_vectors=6560 tuple=[[6,4,1;2]]_9
+A07: F9 n=2 lambda=4 kappa=0 Regime A k=4 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=2 d_block=1 d_Gray=1
+  Euclidean: rank(Gamma_E)=4 c=4 dim_h_E=0 K=2 d_Q=1 dual_vectors=81 logical_vectors=80 tuple=[[6,2,1;4]]_9
+A08: F9 n=2 lambda=4 kappa=0 Regime A k=2 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=0 d_block=1 d_Gray=2
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=4 d_Q=1 dual_vectors=6561 logical_vectors=6560 tuple=[[6,4,1;2]]_9
+A09: F9 n=2 lambda=4 kappa=0 Regime A k=2 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=0 d_block=2 d_Gray=3
+  Euclidean: rank(Gamma_E)=0 c=0 dim_h_E=2 K=2 d_Q=2 dual_vectors=6561 logical_vectors=6480 tuple=[[6,2,2;0]]_9
+A10: F9 n=2 lambda=4 kappa=0 Regime A k=2 rank(Gamma)=0 rank(Gamma_tilde)=0 dim_h=2 d_block=1 d_Gray=1
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=4 d_Q=1 dual_vectors=6561 logical_vectors=6560 tuple=[[6,4,1;2]]_9
+N01: F2 n=2 lambda=1 kappa=0 Regime C k=2 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=0 d_block=3 d_Gray=4
+  Euclidean: rank(Gamma_E)=0 c=0 dim_h_E=2 K=2 d_Q=2 dual_vectors=16 logical_vectors=12 tuple=[[6,2,2;0]]_2
+N02: F2 n=2 lambda=1 kappa=0 Regime C k=2 rank(Gamma)=0 rank(Gamma_tilde)=0 dim_h=2 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=4 d_Q=2 dual_vectors=16 logical_vectors=15 tuple=[[6,4,2;2]]_2
+N03: F2 n=3 lambda=1 kappa=0 Regime B k=2 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=0 d_block=4 d_Gray=6
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=7 d_Q=2 dual_vectors=128 logical_vectors=127 tuple=[[9,7,2;2]]_2
+N04: F2 n=3 lambda=1 kappa=0 Regime B k=3 rank(Gamma)=3 rank(Gamma_tilde)=3 dim_h=0 d_block=4 d_Gray=4
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=1 K=5 d_Q=2 dual_vectors=64 logical_vectors=62 tuple=[[9,5,2;2]]_2
+N05: F3 n=2 lambda=1 kappa=0 Regime B k=2 rank(Gamma)=1 rank(Gamma_tilde)=1 dim_h=1 d_block=2 d_Gray=2
+  Euclidean: rank(Gamma_E)=1 c=1 dim_h_E=1 K=3 d_Q=2 dual_vectors=81 logical_vectors=78 tuple=[[6,3,2;1]]_3
+N06: F3 n=2 lambda=2 kappa=0 Regime A k=2 rank(Gamma)=2 rank(Gamma_tilde)=2 dim_h=0 d_block=3 d_Gray=4
+  Euclidean: rank(Gamma_E)=2 c=2 dim_h_E=0 K=4 d_Q=2 dual_vectors=81 logical_vectors=80 tuple=[[6,4,2;2]]_3
+N07: F3 n=3 lambda=1 kappa=0 Regime C k=2 rank(Gamma)=1 rank(Gamma_tilde)=1 dim_h=1 d_block=4 d_Gray=6
+  Euclidean: rank(Gamma_E)=0 c=0 dim_h_E=2 K=5 d_Q=2 dual_vectors=2187 logical_vectors=2178 tuple=[[9,5,2;0]]_3
+N08: F3 n=3 lambda=2 kappa=0 Regime C k=3 rank(Gamma)=3 rank(Gamma_tilde)=3 dim_h=0 d_block=3 d_Gray=5
+  Euclidean: rank(Gamma_E)=1 c=1 dim_h_E=2 K=4 d_Q=2 dual_vectors=729 logical_vectors=720 tuple=[[9,4,2;1]]_3
+N09: F3 n=3 lambda=1 kappa=0 Regime C k=3 rank(Gamma)=3 rank(Gamma_tilde)=3 dim_h=0 d_block=4 d_Gray=5
+  Euclidean: rank(Gamma_E)=3 c=3 dim_h_E=0 K=6 d_Q=3 dual_vectors=729 logical_vectors=728 tuple=[[9,6,3;3]]_3
+All lambda-QT, Gram-rank, direct-hull, Euclidean-rank, K-identity, distance, and enumeration assertions passed.
+Limitations: finite computations certify only the listed objects; no optimality or record claim is made. K=0 has no defined d_Q; kappa!=0 has no quantum conversion.

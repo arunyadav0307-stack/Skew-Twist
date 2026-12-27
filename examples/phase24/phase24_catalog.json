@@ -1,0 +1,298 @@
+{
+  "schema": "phase24-catalog-v1",
+  "description": "Raw profile generators (u | d^0 | d^1) for the Phase 24 old/new example inventory. Prime fields use m=1; extension fields use ascending polynomial modulus coefficients.",
+  "distance_conventions": {
+    "block_alphabet": "wt(u) + #{i : (d^0_i,d^1_i) != (0,0)}; minimum over nonzero codewords",
+    "gray_profile": "ordinary Hamming weight of the full profile vector in F^(3n); minimum over nonzero codewords",
+    "quantum": "ordinary Hamming weight on E^perp \\ E for kappa=0 and K>0; undefined when K=0"
+  },
+  "fields": {
+    "F2": {"p": 2, "m": 1, "modpoly": null},
+    "F3": {"p": 3, "m": 1, "modpoly": null},
+    "F4": {"p": 2, "m": 2, "modpoly": [1, 1, 1]},
+    "F9": {"p": 3, "m": 2, "modpoly": [1, 0, 1]}
+  },
+  "cases": [
+    {
+      "id": "M01",
+      "role": "existing",
+      "source": "Proposition prop:naive (numerical F9, lambda=1, kappa=0 representative; proposition itself is for arbitrary q, lambda, kappa)",
+      "field": "F9", "n": 1, "lambda": 1, "kappa": 0,
+      "generators": [[[1], [0], [1]]]
+    },
+    {
+      "id": "M02",
+      "role": "existing",
+      "source": "Proposition prop:strict (F9, n=1; lambda=1 representative of the arbitrary nonzero lambda)",
+      "field": "F9", "n": 1, "lambda": 1, "kappa": 0,
+      "generators": [[[0], [1], [1]]]
+    },
+    {
+      "id": "M03a",
+      "role": "existing",
+      "source": "Remark rem:criteria-status, Regime-C self-dual witness, kappa=0",
+      "field": "F4", "n": 2, "lambda": 1, "kappa": 0,
+      "generators": [
+        [[1, 1], [0, 0], [0, 0]],
+        [[0, 0], [1, 1], [0, 0]],
+        [[0, 0], [0, 0], [1, 1]]
+      ]
+    },
+    {
+      "id": "M03b",
+      "role": "existing",
+      "source": "Remark rem:criteria-status, same Regime-C profile code with kappa=1; no quantum conversion is claimed",
+      "field": "F4", "n": 2, "lambda": 1, "kappa": 1,
+      "generators": [
+        [[1, 1], [0, 0], [0, 0]],
+        [[0, 0], [1, 1], [0, 0]],
+        [[0, 0], [0, 0], [1, 1]]
+      ]
+    },
+    {
+      "id": "M04",
+      "role": "existing",
+      "source": "Proposition prop:sharp(a) code C1 and Example ex:B Candidate B; duplicate source roles consolidated",
+      "field": "F9", "n": 2, "lambda": 3, "kappa": 0,
+      "generators": [[[0, 0], [0, 0], [2, 4]]]
+    },
+    {
+      "id": "M05",
+      "role": "existing",
+      "source": "Proposition prop:sharp(a) code C2",
+      "field": "F9", "n": 2, "lambda": 3, "kappa": 0,
+      "generators": [
+        [[1, 0], [0, 0], [2, 4]],
+        [[0, 0], [0, 0], [2, 8]]
+      ]
+    },
+    {
+      "id": "M06",
+      "role": "existing",
+      "source": "Example ex:A Candidate A",
+      "field": "F9", "n": 2, "lambda": 1, "kappa": 0,
+      "generators": [[[1, 1], [1, 1], [1, 1]]]
+    },
+    {
+      "id": "M07",
+      "role": "existing",
+      "inventory": "script",
+      "source": "verify_all.py F7; explicit anchor for the existential one-sided-invariance statement in prop:sharp(b) (script-only)",
+      "field": "F9", "n": 2, "lambda": 3, "kappa": 0,
+      "generators": [
+        [[1, 0], [0, 0], [0, 0]],
+        [[0, 1], [0, 0], [0, 0]],
+        [[0, 0], [1, 4], [0, 0]],
+        [[0, 0], [0, 0], [1, 0]],
+        [[0, 0], [0, 0], [0, 1]]
+      ]
+    },
+    {
+      "id": "M08",
+      "role": "existing",
+      "inventory": "script",
+      "source": "verify_all.py G1-G2; script-only spot-check of prop:criteria(d)",
+      "field": "F9", "n": 2, "lambda": 3, "kappa": 0,
+      "generators": [[[2, 4], [0, 0], [0, 0]]]
+    },
+    {
+      "id": "M09",
+      "role": "existing",
+      "inventory": "script",
+      "source": "verify_all.py C3; script-only pure-v instance V over F9 (not a numbered manuscript example)",
+      "field": "F9", "n": 2, "lambda": 1, "kappa": 0,
+      "generators": [
+        [[0, 0], [0, 0], [1, 0]],
+        [[0, 0], [0, 0], [0, 1]]
+      ]
+    },
+    {
+      "id": "M10",
+      "role": "existing",
+      "inventory": "script",
+      "source": "verify_all.py C3; script-only pure-v instance over F4",
+      "field": "F4", "n": 1, "lambda": 1, "kappa": 0,
+      "generators": [[[0], [0], [1]]]
+    },
+    {
+      "id": "M11",
+      "role": "existing",
+      "inventory": "script",
+      "source": "Historical EX-A4 and the e2 idempotent in C2; explicit pure-v sister witness (script-only)",
+      "field": "F9", "n": 2, "lambda": 3, "kappa": 0,
+      "generators": [[[0, 0], [0, 0], [2, 8]]]
+    },
+    {
+      "id": "M12",
+      "role": "existing",
+      "inventory": "script",
+      "source": "CT2_COUNTEREXAMPLES_AND_LIMITATIONS.md CT2-C4; script-only characteristic-two self-orthogonal witness",
+      "field": "F4", "n": 2, "lambda": 1, "kappa": 0,
+      "generators": [[[0, 0], [1, 1], [0, 0]]]
+    },
+    {
+      "id": "M13",
+      "role": "existing",
+      "inventory": "script",
+      "source": "verify_all.py H1; old-rule regression. The Euclidean tuple below is a separate check and does not validate the rejected old Omega-dual argument",
+      "field": "F9", "n": 1, "lambda": 1, "kappa": 0,
+      "generators": [[[3], [1], [0]]]
+    },
+    {
+      "id": "M14",
+      "role": "existing",
+      "inventory": "script",
+      "source": "verify_all.py H2; K=0 proper-boundary regression",
+      "field": "F9", "n": 1, "lambda": 1, "kappa": 0,
+      "generators": [
+        [[1], [0], [0]],
+        [[0], [1], [3]]
+      ]
+    },
+    {
+      "id": "M15",
+      "role": "existing",
+      "inventory": "script",
+      "source": "verify_all.py H3; full-space K=0 regression",
+      "field": "F9", "n": 1, "lambda": 1, "kappa": 0,
+      "generators": [
+        [[1], [0], [0]],
+        [[0], [1], [0]],
+        [[0], [0], [1]]
+      ]
+    },
+    {
+      "id": "A01",
+      "role": "audit", "inventory": "audit",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example",
+      "field": "F9", "n": 2, "lambda": 4, "kappa": 0,
+      "generators": [[[1, 0], [0, 0], [0, 0]]]
+    },
+    {
+      "id": "A02",
+      "role": "audit", "inventory": "audit",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example",
+      "field": "F9", "n": 2, "lambda": 4, "kappa": 0,
+      "generators": [[[0, 0], [1, 0], [0, 0]]]
+    },
+    {
+      "id": "A03",
+      "role": "audit", "inventory": "audit",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example",
+      "field": "F9", "n": 2, "lambda": 4, "kappa": 0,
+      "generators": [[[0, 0], [0, 0], [1, 0]]]
+    },
+    {
+      "id": "A04",
+      "role": "audit", "inventory": "audit",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example",
+      "field": "F9", "n": 2, "lambda": 4, "kappa": 0,
+      "generators": [[[1, 0], [0, 0], [0, 1]]]
+    },
+    {
+      "id": "A05",
+      "role": "audit", "inventory": "audit",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example",
+      "field": "F9", "n": 2, "lambda": 4, "kappa": 0,
+      "generators": [[[0, 1], [0, 0], [0, 1]]]
+    },
+    {
+      "id": "A06",
+      "role": "audit", "inventory": "audit",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example",
+      "field": "F9", "n": 2, "lambda": 4, "kappa": 0,
+      "generators": [[[1, 0], [0, 0], [0, 0]], [[0, 1], [0, 0], [0, 0]]]
+    },
+    {
+      "id": "A07",
+      "role": "audit", "inventory": "audit",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example",
+      "field": "F9", "n": 2, "lambda": 4, "kappa": 0,
+      "generators": [[[1, 0], [0, 0], [0, 0]], [[0, 0], [0, 0], [1, 0]]]
+    },
+    {
+      "id": "A08",
+      "role": "audit", "inventory": "audit",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example",
+      "field": "F9", "n": 2, "lambda": 4, "kappa": 0,
+      "generators": [[[0, 0], [1, 0], [1, 0]]]
+    },
+    {
+      "id": "A09",
+      "role": "audit", "inventory": "audit",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example",
+      "field": "F9", "n": 2, "lambda": 4, "kappa": 0,
+      "generators": [[[1, 0], [1, 0], [1, 0]]]
+    },
+    {
+      "id": "A10",
+      "role": "audit", "inventory": "audit",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example",
+      "field": "F9", "n": 2, "lambda": 4, "kappa": 0,
+      "generators": [[[0, 0], [0, 0], [1, 0]], [[0, 0], [0, 0], [0, 1]]]
+    },
+    {
+      "id": "N01",
+      "role": "new",
+      "source": "Phase 24 deterministic S-closure; Regime C, strict h_A < rad_Omega, c=0",
+      "field": "F2", "n": 2, "lambda": 1, "kappa": 0,
+      "generators": [[[1, 0], [0, 1], [1, 1]]]
+    },
+    {
+      "id": "N02",
+      "role": "new",
+      "source": "Phase 24 deterministic S-closure; full classical hull but trivial Euclidean hull",
+      "field": "F2", "n": 2, "lambda": 1, "kappa": 0,
+      "generators": [[[1, 1], [1, 1], [1, 0]]]
+    },
+    {
+      "id": "N03",
+      "role": "new",
+      "source": "Phase 24 deterministic S-closure; Regime B, high Gray distance and c=k",
+      "field": "F2", "n": 3, "lambda": 1, "kappa": 0,
+      "generators": [[[1, 0, 1], [1, 1, 0], [1, 1, 0]]]
+    },
+    {
+      "id": "N04",
+      "role": "new",
+      "source": "Phase 24 deterministic S-closure; Regime B, intermediate Euclidean hull and strict h_A < rad_Omega",
+      "field": "F2", "n": 3, "lambda": 1, "kappa": 0,
+      "generators": [[[1, 0, 0], [0, 0, 1], [1, 1, 0]]]
+    },
+    {
+      "id": "N05",
+      "role": "new",
+      "source": "Phase 24 deterministic S-closure; Regime B, intermediate classical and Euclidean hulls",
+      "field": "F3", "n": 2, "lambda": 1, "kappa": 0,
+      "generators": [[[1, 1], [1, 1], [1, 0]]]
+    },
+    {
+      "id": "N06",
+      "role": "new",
+      "source": "Phase 24 deterministic S-closure; Regime A, strict h_A < rad_Omega and c=k",
+      "field": "F3", "n": 2, "lambda": 2, "kappa": 0,
+      "generators": [[[0, 1], [0, 1], [1, 2]]]
+    },
+    {
+      "id": "N07",
+      "role": "new",
+      "source": "Phase 24 deterministic S-closure; Regime C, nonzero classical/Omega hull and c=0",
+      "field": "F3", "n": 3, "lambda": 1, "kappa": 0,
+      "generators": [[[2, 1, 0], [1, 2, 0], [1, 2, 0]]]
+    },
+    {
+      "id": "N08",
+      "role": "new",
+      "source": "Phase 24 deterministic S-closure; Regime C, distinct lambda and Euclidean hull dimension two",
+      "field": "F3", "n": 3, "lambda": 2, "kappa": 0,
+      "generators": [[[0, 0, 1], [1, 2, 0], [1, 2, 0]]]
+    },
+    {
+      "id": "N09",
+      "role": "new",
+      "source": "Phase 24 deterministic S-closure; Regime C, exact quantum distance three and c=k",
+      "field": "F3", "n": 3, "lambda": 1, "kappa": 0,
+      "generators": [[[0, 0, 1], [1, 0, 1], [1, 2, 0]]]
+    }
+  ]
+}

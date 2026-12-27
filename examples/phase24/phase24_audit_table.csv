@@ -1,0 +1,11 @@
+id,role,inventory,field,q,n,N,lambda,kappa,regime,k,rank_Gamma,rank_Gamma_tilde,rank_Gamma_Omega,dim_h_kappa,dim_rad_Omega,dim_h_E,c_entanglement,K,d_block_alphabet,d_gray_profile,d_Q,eaqecc,separable,R_closed,source
+A01,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,True,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A02,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,False,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A03,audit,audit,F9,9,2,6,4,0,A,2,0,0,0,2,2,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,True,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A04,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,0,2,4,2,2,1,"[[6,4,1;2]]_9",False,False,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A05,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,0,2,4,2,2,1,"[[6,4,1;2]]_9",False,False,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A06,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,True,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A07,audit,audit,F9,9,2,6,4,0,A,4,2,2,2,2,2,0,4,2,1,1,1,"[[6,2,1;4]]_9",True,True,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A08,audit,audit,F9,9,2,6,4,0,A,2,2,2,0,0,2,0,2,4,1,2,1,"[[6,4,1;2]]_9",True,False,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A09,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,2,0,2,2,3,2,"[[6,2,2;0]]_9",False,False,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A10,audit,audit,F9,9,2,6,4,0,A,2,0,0,0,2,2,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,True,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"

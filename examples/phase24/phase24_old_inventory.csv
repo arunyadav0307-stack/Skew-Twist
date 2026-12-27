@@ -1,0 +1,44 @@
+id,source,field,n,lambda,kappa,canonical_basis,status
+EX-01,examples/phase1/phase1_examples_data.json:phase1-new/EX-01,F8,2,3,1,"[[0,0,1,4,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1]]",structured historical λ-QT record; metrics are not reused
+EX-02,examples/phase1/phase1_examples_data.json:phase1-new/EX-02,F8,2,3,1,"[[1,0,0,0,0,6],[0,1,0,0,0,4],[0,0,0,0,1,4]]",structured historical λ-QT record; metrics are not reused
+EX-03,examples/phase1/phase1_examples_data.json:phase1-new/EX-03,F4,2,2,1,"[[1,0,0,0,0,0],[0,1,0,0,0,0],[0,0,1,2,0,2],[0,0,0,0,1,2]]",structured historical λ-QT record; metrics are not reused
+EX-04,examples/phase1/phase1_examples_data.json:phase1-new/EX-04,F9,2,3,1,"[[1,4,0,0,0,0],[0,0,1,8,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1]]",structured historical λ-QT record; metrics are not reused
+EX-05,examples/phase1/phase1_examples_data.json:phase1-new/EX-05,F27,3,2,1,"[[1,0,2,6,0,3,0,2,1],[0,1,1,0,6,6,0,0,2],[0,0,0,0,0,0,1,2,1]]",structured historical λ-QT record; metrics are not reused
+EX-06,examples/phase1/phase1_examples_data.json:phase1-new/EX-06,F16,2,1,1,"[[0,0,1,1,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1]]",structured historical λ-QT record; metrics are not reused
+EX-07,examples/phase1/phase1_examples_data.json:phase1-new/EX-07,F4,4,1,0,"[[1,0,0,1,3,0,0,3,3,0,2,1],[0,1,0,1,0,3,0,3,2,3,2,3],[0,0,1,1,0,0,3,3,0,2,1,3]]",structured historical λ-QT record; metrics are not reused
+EX-08,examples/phase1/phase1_examples_data.json:phase1-new/EX-08,F4,3,2,0,"[[1,0,0,1,2,1,3,3,1],[0,1,0,2,1,2,2,3,3],[0,0,1,3,2,1,1,2,3]]",structured historical λ-QT record; metrics are not reused
+EX-09,examples/phase1/phase1_examples_data.json:phase1-new/EX-09,F4,3,1,0,"[[1,0,0,1,2,2,0,0,1],[0,1,0,2,1,2,1,0,0],[0,0,1,2,2,1,0,1,0]]",structured historical λ-QT record; metrics are not reused
+EX-10,examples/phase1/phase1_examples_data.json:phase1-new/EX-10,F8,2,3,0,"[[1,0,5,5,3,6],[0,1,4,5,1,3]]",structured historical λ-QT record; metrics are not reused
+EX-11,examples/phase1/phase1_examples_data.json:phase1-new/EX-11,F8,2,3,0,"[[1,0,0,0,6,3],[0,1,0,0,5,6],[0,0,1,0,5,4],[0,0,0,1,7,5]]",structured historical λ-QT record; metrics are not reused
+EX-12,examples/phase1/phase1_examples_data.json:phase1-new/EX-12,F27,2,2,0,"[[1,0,17,2,9,18],[0,1,1,17,9,9]]",structured historical λ-QT record; metrics are not reused
+EX-13,examples/phase1/phase1_examples_data.json:phase1-new/EX-13,F16,2,1,0,"[[1,0,0,3,4,8],[0,1,0,3,7,11],[0,0,1,1,5,5]]",structured historical λ-QT record; metrics are not reused
+EX-14,examples/phase1/phase1_examples_data.json:phase1-new/EX-14,F25,2,2,0,"[[1,0,0,18,7,16],[0,1,0,7,10,8],[0,0,1,19,9,15]]",structured historical λ-QT record; metrics are not reused
+EX-15,examples/phase1/phase1_examples_data.json:phase1-new/EX-15,F4,3,1,0,"[[1,0,1,0,0,0,0,0,0],[0,1,1,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,1]]",structured historical λ-QT record; metrics are not reused
+BASE-01,examples/phase1/phase1_examples_data.json:phase1-baseline/BASE-01,F9,2,1,0,"[[1,1,1,1,1,1]]",structured historical λ-QT record; metrics are not reused
+BASE-02,examples/phase1/phase1_examples_data.json:phase1-baseline/BASE-02,F9,2,3,0,"[[0,0,0,0,1,8]]",structured historical λ-QT record; metrics are not reused
+M01,examples/phase24/phase24_results.json:M01,F9,1,1,0,"[[1,0,1]]",current existing/audit inventory; audited by phase24_verify.py
+M02,examples/phase24/phase24_results.json:M02,F9,1,1,0,"[[0,1,1]]",current existing/audit inventory; audited by phase24_verify.py
+M03a,examples/phase24/phase24_results.json:M03a,F4,2,1,0,"[[1,1,0,0,0,0],[0,0,1,1,0,0],[0,0,0,0,1,1]]",current existing/audit inventory; audited by phase24_verify.py
+M03b,examples/phase24/phase24_results.json:M03b,F4,2,1,1,"[[1,1,0,0,0,0],[0,0,1,1,0,0],[0,0,0,0,1,1]]",current existing/audit inventory; audited by phase24_verify.py
+M04,examples/phase24/phase24_results.json:M04,F9,2,3,0,"[[0,0,0,0,1,8]]",current existing/audit inventory; audited by phase24_verify.py
+M05,examples/phase24/phase24_results.json:M05,F9,2,3,0,"[[1,0,0,0,0,8],[0,1,0,0,0,1],[0,0,0,0,1,4]]",current existing/audit inventory; audited by phase24_verify.py
+M06,examples/phase24/phase24_results.json:M06,F9,2,1,0,"[[1,1,1,1,1,1]]",current existing/audit inventory; audited by phase24_verify.py
+M07,examples/phase24/phase24_results.json:M07,F9,2,3,0,"[[1,0,0,0,0,0],[0,1,0,0,0,0],[0,0,1,4,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1]]",current existing/audit inventory; audited by phase24_verify.py
+M08,examples/phase24/phase24_results.json:M08,F9,2,3,0,"[[1,8,0,0,0,0]]",current existing/audit inventory; audited by phase24_verify.py
+M09,examples/phase24/phase24_results.json:M09,F9,2,1,0,"[[0,0,0,0,1,0],[0,0,0,0,0,1]]",current existing/audit inventory; audited by phase24_verify.py
+M10,examples/phase24/phase24_results.json:M10,F4,1,1,0,"[[0,0,1]]",current existing/audit inventory; audited by phase24_verify.py
+M11,examples/phase24/phase24_results.json:M11,F9,2,3,0,"[[0,0,0,0,1,4]]",current existing/audit inventory; audited by phase24_verify.py
+M12,examples/phase24/phase24_results.json:M12,F4,2,1,0,"[[0,0,1,1,0,0]]",current existing/audit inventory; audited by phase24_verify.py
+M13,examples/phase24/phase24_results.json:M13,F9,1,1,0,"[[1,6,0]]",current existing/audit inventory; audited by phase24_verify.py
+M14,examples/phase24/phase24_results.json:M14,F9,1,1,0,"[[1,0,0],[0,1,3]]",current existing/audit inventory; audited by phase24_verify.py
+M15,examples/phase24/phase24_results.json:M15,F9,1,1,0,"[[1,0,0],[0,1,0],[0,0,1]]",current existing/audit inventory; audited by phase24_verify.py
+A01,examples/phase24/phase24_results.json:A01,F9,2,4,0,"[[1,0,0,0,0,0],[0,1,0,0,0,0]]",current existing/audit inventory; audited by phase24_verify.py
+A02,examples/phase24/phase24_results.json:A02,F9,2,4,0,"[[0,0,1,0,0,0],[0,0,0,1,0,0]]",current existing/audit inventory; audited by phase24_verify.py
+A03,examples/phase24/phase24_results.json:A03,F9,2,4,0,"[[0,0,0,0,1,0],[0,0,0,0,0,1]]",current existing/audit inventory; audited by phase24_verify.py
+A04,examples/phase24/phase24_results.json:A04,F9,2,4,0,"[[1,0,0,0,0,1],[0,1,0,0,4,0]]",current existing/audit inventory; audited by phase24_verify.py
+A05,examples/phase24/phase24_results.json:A05,F9,2,4,0,"[[1,0,0,0,1,0],[0,1,0,0,0,1]]",current existing/audit inventory; audited by phase24_verify.py
+A06,examples/phase24/phase24_results.json:A06,F9,2,4,0,"[[1,0,0,0,0,0],[0,1,0,0,0,0]]",current existing/audit inventory; audited by phase24_verify.py
+A07,examples/phase24/phase24_results.json:A07,F9,2,4,0,"[[1,0,0,0,0,0],[0,1,0,0,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1]]",current existing/audit inventory; audited by phase24_verify.py
+A08,examples/phase24/phase24_results.json:A08,F9,2,4,0,"[[0,0,1,0,1,0],[0,0,0,1,0,1]]",current existing/audit inventory; audited by phase24_verify.py
+A09,examples/phase24/phase24_results.json:A09,F9,2,4,0,"[[1,0,1,0,1,0],[0,1,0,1,0,1]]",current existing/audit inventory; audited by phase24_verify.py
+A10,examples/phase24/phase24_results.json:A10,F9,2,4,0,"[[0,0,0,0,1,0],[0,0,0,0,0,1]]",current existing/audit inventory; audited by phase24_verify.py

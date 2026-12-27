@@ -1,0 +1,173 @@
+name: phase24-manuscript-build
+
+# Phase 24 builds the current canonical manuscript in an isolated temporary
+# flat source archive.  The preserved Phase 18/23 ZIP and reference PDFs are
+# not modified.  Generated PDF/page images are CI artifacts, not Git files.
+on:
+  push:
+    branches:
+      - arena/fbca6d70-skew-twist
+    paths:
+      - .github/workflows/phase24-manuscript-build.yml
+      - main_research_paper.tex
+      - examples/phase24/**
+      - submission/build_manuscript.sh
+      - examples/phase22/pdf_audit.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the current paper branch
+        uses: actions/checkout@v4
+
+      - name: Install TeX Live and PDF audit tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            poppler-utils \
+            unzip \
+            python3 \
+            python3-pil
+
+      - name: Package and verify the current flat source
+        env:
+          SOURCE_ZIP: ${{ runner.temp }}/phase24-source/latex_source_flat.zip
+        run: |
+          set -euo pipefail
+          mkdir -p "$(dirname "$SOURCE_ZIP")"
+          python3 - "$SOURCE_ZIP" <<'PY'
+          import hashlib
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          archive = Path(sys.argv[1])
+          root = Path.cwd()
+          members = {
+              "main_research_paper.tex": root / "main_research_paper.tex",
+              "elsarticle.cls": root / "source_paper/elsarticle.cls",
+              "elsarticle-num.bst": root / "source_paper/elsarticle-num.bst",
+          }
+          with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as stream:
+              for name, source in members.items():
+                  stream.write(source, name)
+          with zipfile.ZipFile(archive) as stream:
+              assert stream.testzip() is None
+              assert set(stream.namelist()) == set(members)
+              assert all("/" not in name for name in stream.namelist())
+              for name, source in members.items():
+                  assert stream.read(name) == source.read_bytes(), name
+
+          tex = members["main_research_paper.tex"].read_text()
+          section = (root / "examples/phase24/phase24_section.tex").read_text().rstrip()
+          begin = "% BEGIN PHASE 24 CONSOLIDATED EXAMPLES"
+          end = "% END PHASE 24 CONSOLIDATED EXAMPLES"
+          assert tex.count(begin) == 1 and tex.count(end) == 1
+          start = tex.index(begin) + len(begin) + 1
+          stop = tex.index(end, start)
+          assert tex[start:stop].strip() == section.strip()
+          print("FLAT_SOURCE_MATCH=PASS")
+          print("PHASE24_MARKER_MATCH=PASS")
+          print("ZIP_SHA256=" + hashlib.sha256(archive.read_bytes()).hexdigest())
+          print("TEX_SHA256=" + hashlib.sha256(members["main_research_paper.tex"].read_bytes()).hexdigest())
+          PY
+          printf 'SOURCE_ZIP=%s\n' "$SOURCE_ZIP" >> "$GITHUB_ENV"
+          # An explicitly empty value disables the historical fixed-hash check;
+          # the build script still records and reports the actual ZIP hash.
+          printf 'EXPECTED_ZIP_SHA256=\n' >> "$GITHUB_ENV"
+          # The added section can change pagination; the automated audit below
+          # records the new page count and still requires manual visual review.
+          printf 'ALLOW_PAGE_COUNT_MISMATCH=1\n' >> "$GITHUB_ENV"
+
+      - name: Compile the current manuscript from a clean extraction
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/phase24-output"
+          mkdir -p "$output_dir"
+          if bash submission/build_manuscript.sh "$output_dir"; then
+            echo 'Phase 24 clean build completed'
+          else
+            rc=$?
+            echo "Phase 24 build script exited with status $rc"
+            if [[ -f "$output_dir/build-status.txt" ]]; then
+              cat "$output_dir/build-status.txt"
+            fi
+            exit "$rc"
+          fi
+
+      - name: Render and audit every generated PDF page
+        run: |
+          set -euo pipefail
+          pdf="$RUNNER_TEMP/phase24-output/main_research_paper.pdf"
+          audit_dir="$RUNNER_TEMP/phase24-audit"
+          pdf_hash=$(sha256sum "$pdf" | awk '{print $1}')
+          pages=$(pdfinfo "$pdf" | awk '$1 == "Pages:" {print $2; exit}')
+          python3 examples/phase22/pdf_audit.py "$pdf" "$audit_dir" \
+            --expected-sha256 "$pdf_hash" --expected-pages "$pages"
+          python3 - "$pdf" "$audit_dir" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          pdf, audit_dir = Path(sys.argv[1]), Path(sys.argv[2])
+          text = (audit_dir / "main_research_paper.txt").read_text(errors="replace")
+          assert "??" not in text, "unresolved reference marker in extracted PDF text"
+          identifiers = [f"M{i:02d}" for i in range(1, 16)] + [f"N{i:02d}" for i in range(1, 10)]
+          missing = [identifier for identifier in identifiers if identifier not in text]
+          assert not missing, f"missing example identifiers in PDF text: {missing}"
+          metadata = json.loads((audit_dir / "automated_audit.json").read_text())
+          assert metadata["render"]["rendered_pages"] == metadata["pdfinfo"]["pages"]
+          assert metadata["text"]["extracted_page_count"] == metadata["pdfinfo"]["pages"]
+          print("PDF_TEXT_IDENTIFIERS=PASS")
+          print("PDF_AUTOMATED_FLAGGED_PAGES=" + str(metadata["automated_flagged_pages"]))
+          print("PDF_GLOBAL_FLAGS=" + json.dumps(metadata["global_flags"], sort_keys=True))
+          print("VISUAL_INSPECTION=NOT_PERFORMED; human review remains required")
+          PY
+
+      - name: Upload Phase 24 source, PDF, logs, and audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase24-manuscript-build
+          path: |
+            ${{ runner.temp }}/phase24-source/
+            ${{ runner.temp }}/phase24-output/
+            ${{ runner.temp }}/phase24-audit/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Report build and review status
+        if: always()
+        run: |
+          output_dir="$RUNNER_TEMP/phase24-output"
+          audit_dir="$RUNNER_TEMP/phase24-audit"
+          if [[ -f "$output_dir/build-status.txt" ]]; then
+            grep -E '^(STATUS|COMPLETED_PASSES|GENERATED_PAGES|REFERENCE_PAGES|GENERATED_PAGE_SIZE|REFERENCE_PAGE_SIZE)=' "$output_dir/build-status.txt" || true
+          fi
+          if [[ -f "$output_dir/pdf-sha256.txt" ]]; then
+            cat "$output_dir/pdf-sha256.txt"
+          fi
+          if [[ -f "$audit_dir/automated_audit.json" ]]; then
+            python3 - "$audit_dir/automated_audit.json" <<'PY'
+          import json
+          import sys
+          metadata = json.load(open(sys.argv[1]))
+          print("PHASE24_PDF_SHA256=" + metadata["pdf"]["sha256"])
+          print("PHASE24_PDF_PAGES=" + str(metadata["pdfinfo"]["pages"]))
+          print("PHASE24_AUTOMATED_FLAGGED_PAGES=" + str(metadata["automated_flagged_pages"]))
+          print("PHASE24_VISUAL_REVIEW=PENDING_HUMAN")
+          PY
+          fi
+          echo 'Phase 24 is not merged or submitted by this workflow; PR #1 remains open.'

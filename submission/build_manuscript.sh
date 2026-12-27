@@ -8,10 +8,12 @@ export LC_ALL=C
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
-ZIP_FILE="$REPO_ROOT/submission/latex_source_flat.zip"
+# SOURCE_ZIP and EXPECTED_ZIP_SHA256 are optional overrides for a new phase's
+# clean build.  The default remains the exact Phase 18/23 tracked archive.
+ZIP_FILE="${SOURCE_ZIP:-$REPO_ROOT/submission/latex_source_flat.zip}"
 REFERENCE_ROOT_PDF="$REPO_ROOT/main_research_paper.pdf"
 REFERENCE_SUBMISSION_PDF="$REPO_ROOT/submission/main_research_paper.pdf"
-EXPECTED_ZIP_SHA256="6a15b82c329573b89645b5b9ea7ffa3adaa50fb42a9485283c8df92e54ac5aca"
+EXPECTED_ZIP_SHA256="${EXPECTED_ZIP_SHA256-6a15b82c329573b89645b5b9ea7ffa3adaa50fb42a9485283c8df92e54ac5aca}"
 EXPECTED_MEMBERS=$'elsarticle-num.bst\nelsarticle.cls\nmain_research_paper.tex'
 RERUN_PATTERN='Rerun to get|Label\(s\) may have changed|There were undefined references|Citation .* undefined|Reference .* undefined'
 
@@ -76,8 +78,12 @@ done
 [[ -f "$REFERENCE_SUBMISSION_PDF" ]] || fail "reference PDF not found: $REFERENCE_SUBMISSION_PDF"
 
 actual_zip_hash="$(sha256sum "$ZIP_FILE" | awk '{print $1}')"
-[[ "$actual_zip_hash" == "$EXPECTED_ZIP_SHA256" ]] || \
-  fail "ZIP SHA-256 mismatch: expected $EXPECTED_ZIP_SHA256, got $actual_zip_hash"
+if [[ -n "$EXPECTED_ZIP_SHA256" ]]; then
+  [[ "$actual_zip_hash" == "$EXPECTED_ZIP_SHA256" ]] || \
+    fail "ZIP SHA-256 mismatch: expected $EXPECTED_ZIP_SHA256, got $actual_zip_hash"
+else
+  log "SOURCE_ZIP override: SHA-256=$actual_zip_hash (no fixed hash requested)"
+fi
 
 if ! unzip -t "$ZIP_FILE" > "$OUTPUT_DIR/zip-test.log" 2>&1; then
   cat "$OUTPUT_DIR/zip-test.log"

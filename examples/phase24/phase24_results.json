@@ -1,0 +1,8649 @@
+{
+  "cases": [
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          2
+        ]
+      ],
+      "K": 2,
+      "N": 3,
+      "R_closed": false,
+      "R_closure_dimension": 2,
+      "block_alphabet_witness": [
+        1,
+        0,
+        1
+      ],
+      "c_entanglement": 1,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 9,
+      "codewords_shift_checked": 9,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F9",
+      "gray_witness": [
+        1,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "M01",
+      "inventory": "manuscript",
+      "k": 1,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "projection_dimensions": [
+        1,
+        1
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 2,
+        "BDH_regime": true,
+        "BDH_rhs": 4,
+        "K": 2,
+        "c": 1,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 2,
+        "dual_vectors_enumerated": 81,
+        "eaqecc": "[[3,2,1;1]]_9",
+        "logical_vectors": 80,
+        "logical_weight_distribution": {
+          "1": 8,
+          "2": 8,
+          "3": 64
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          1,
+          0
+        ]
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 1,
+      "rank_Gamma_Omega": 1,
+      "rank_Gamma_tilde": 1,
+      "rank_Gram_E": 1,
+      "raw_generators": [
+        [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "existing",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Proposition prop:naive (numerical F9, lambda=1, kappa=0 representative; proposition itself is for arbitrary q, lambda, kappa)"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "Gamma1": [
+        [
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          1
+        ]
+      ],
+      "Gamma3": [
+        [
+          2
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "Gram_E": [
+        [
+          2
+        ]
+      ],
+      "K": 2,
+      "N": 3,
+      "R_closed": false,
+      "R_closure_dimension": 2,
+      "block_alphabet_witness": [
+        0,
+        1,
+        1
+      ],
+      "c_entanglement": 1,
+      "canonical_basis": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "codeword_count": 9,
+      "codewords_shift_checked": 9,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 2,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 1,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        1,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "M02",
+      "inventory": "manuscript",
+      "k": 1,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "projection_dimensions": [
+        0,
+        1
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 2,
+        "BDH_regime": true,
+        "BDH_rhs": 4,
+        "K": 2,
+        "c": 1,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 2,
+        "dual_vectors_enumerated": 81,
+        "eaqecc": "[[3,2,1;1]]_9",
+        "logical_vectors": 80,
+        "logical_weight_distribution": {
+          "1": 8,
+          "2": 8,
+          "3": 64
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "rank_Gamma": 1,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 1,
+      "rank_Gram_E": 1,
+      "raw_generators": [
+        [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Proposition prop:strict (F9, n=1; lambda=1 representative of the arbitrary nonzero lambda)"
+    },
+    {
+      "Euclidean_hull_basis": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "Gamma": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "K": 0,
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 3,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "c_entanglement": 0,
+      "canonical_basis": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "codeword_count": 64,
+      "codewords_shift_checked": 64,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 3,
+      "dim_h_kappa": 3,
+      "dim_rad_Omega": 3,
+      "field": "F4",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "id": "M03a",
+      "inventory": "manuscript",
+      "k": 3,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 2,
+      "projection_dimensions": [
+        1,
+        2
+      ],
+      "q": 4,
+      "quantum": {
+        "K": 0,
+        "c": 0,
+        "d_Q": null,
+        "dim_h_E": 3,
+        "dual_dimension": 3,
+        "dual_vectors_enumerated": 64,
+        "eaqecc": null,
+        "logical_vectors": 0,
+        "logical_weight_distribution": {},
+        "method": "full Euclidean-dual enumeration; empty difference",
+        "status": "K=0: no nontrivial logical operators; d_Q undefined",
+        "witness": null
+      },
+      "rad_Omega_basis": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "rank_Gamma": 0,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 0,
+      "rank_Gram_E": 0,
+      "raw_generators": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "regime": "C",
+      "regime_reason": "repeated factor (gcd(f,f') nonconstant)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Remark rem:criteria-status, Regime-C self-dual witness, kappa=0"
+    },
+    {
+      "Gamma": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 3,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_basis": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "codeword_count": 64,
+      "codewords_shift_checked": 64,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_kappa": 3,
+      "field": "F4",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "hull_basis": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "id": "M03b",
+      "inventory": "manuscript",
+      "k": 3,
+      "kappa": 1,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 2,
+      "projection_dimensions": [
+        1,
+        2
+      ],
+      "q": 4,
+      "quantum": null,
+      "quantum_status": "not applicable: kappa != 0; no EAQECC parameters are asserted",
+      "rank_Gamma": 0,
+      "rank_Gamma_tilde": 0,
+      "rank_Gram_E": 0,
+      "raw_generators": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "regime": "C",
+      "regime_reason": "repeated factor (gcd(f,f') nonconstant)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Remark rem:criteria-status, same Regime-C profile code with kappa=1; no quantum conversion is claimed"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          7
+        ]
+      ],
+      "K": 5,
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 1,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        8
+      ],
+      "c_entanglement": 1,
+      "canonical_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          8
+        ]
+      ],
+      "codeword_count": 9,
+      "codewords_shift_checked": 9,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 0,
+      "dim_h_kappa": 1,
+      "dim_rad_Omega": 1,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        8
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          8
+        ]
+      ],
+      "id": "M04",
+      "inventory": "manuscript",
+      "k": 1,
+      "kappa": 0,
+      "lambda": 3,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        0,
+        1
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 5,
+        "BDH_regime": true,
+        "BDH_rhs": 7,
+        "K": 5,
+        "c": 1,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 5,
+        "dual_vectors_enumerated": 59049,
+        "eaqecc": "[[6,5,1;1]]_9",
+        "logical_vectors": 59048,
+        "logical_weight_distribution": {
+          "1": 32,
+          "2": 392,
+          "3": 2304,
+          "4": 7168,
+          "5": 16384,
+          "6": 32768
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          8
+        ]
+      ],
+      "rank_Gamma": 0,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 0,
+      "rank_Gram_E": 1,
+      "raw_generators": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      ],
+      "regime": "B",
+      "regime_reason": "squarefree reducible (gcd(f,f')=1)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Proposition prop:sharp(a) code C1 and Example ex:B Candidate B; duplicate source roles consolidated"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          7,
+          8,
+          3
+        ],
+        [
+          8,
+          2,
+          4
+        ],
+        [
+          3,
+          4,
+          7
+        ]
+      ],
+      "K": 3,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 4,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        4
+      ],
+      "c_entanglement": 3,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          8
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ]
+      ],
+      "codeword_count": 729,
+      "codewords_shift_checked": 729,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 0,
+      "dim_h_kappa": 1,
+      "dim_rad_Omega": 1,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        4
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ]
+      ],
+      "id": "M05",
+      "inventory": "manuscript",
+      "k": 3,
+      "kappa": 0,
+      "lambda": 3,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        2,
+        2
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 3,
+        "BDH_regime": true,
+        "BDH_rhs": 9,
+        "K": 3,
+        "c": 3,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 3,
+        "dual_vectors_enumerated": 729,
+        "eaqecc": "[[6,3,1;3]]_9",
+        "logical_vectors": 728,
+        "logical_weight_distribution": {
+          "1": 16,
+          "2": 64,
+          "4": 8,
+          "5": 128,
+          "6": 512
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ]
+      ],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 2,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 3,
+      "raw_generators": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            8
+          ]
+        ]
+      ],
+      "regime": "B",
+      "regime_reason": "squarefree reducible (gcd(f,f')=1)",
+      "role": "existing",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Proposition prop:sharp(a) code C2"
+    },
+    {
+      "Euclidean_hull_basis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "Gamma": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "Gamma1": [
+        [
+          2
+        ]
+      ],
+      "Gamma2": [
+        [
+          2
+        ]
+      ],
+      "Gamma3": [
+        [
+          1
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          2
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "Gram_E": [
+        [
+          0
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 3,
+      "block_alphabet_witness": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "c_entanglement": 0,
+      "canonical_basis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "codeword_count": 9,
+      "codewords_shift_checked": 9,
+      "d_block_alphabet": 4,
+      "d_gray_profile": 6,
+      "dim_h_E": 1,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F9",
+      "gray_witness": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "M06",
+      "inventory": "manuscript",
+      "k": 1,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        1,
+        1
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 6,
+        "BDH_regime": true,
+        "BDH_rhs": 6,
+        "K": 4,
+        "c": 0,
+        "d_Q": 2,
+        "dim_h_E": 1,
+        "dual_dimension": 5,
+        "dual_vectors_enumerated": 59049,
+        "eaqecc": "[[6,4,2;0]]_9",
+        "logical_vectors": 59040,
+        "logical_weight_distribution": {
+          "2": 120,
+          "3": 1120,
+          "4": 6840,
+          "5": 21840,
+          "6": 29120
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 1,
+      "rank_Gamma_Omega": 1,
+      "rank_Gamma_tilde": 1,
+      "rank_Gram_E": 0,
+      "raw_generators": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "regime": "B",
+      "regime_reason": "squarefree reducible (gcd(f,f')=1)",
+      "role": "existing",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Example ex:A Candidate A"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "K": 1,
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 5,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "c_entanglement": 5,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 59049,
+      "codewords_shift_checked": 5,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 1,
+      "dim_h_E": 0,
+      "dim_h_kappa": 1,
+      "dim_rad_Omega": 1,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          7
+        ]
+      ],
+      "id": "M07",
+      "inventory": "script",
+      "k": 5,
+      "kappa": 0,
+      "lambda": 3,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        2,
+        3
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 3,
+        "BDH_regime": true,
+        "BDH_rhs": 11,
+        "K": 1,
+        "c": 5,
+        "d_Q": 2,
+        "dim_h_E": 0,
+        "dual_dimension": 1,
+        "dual_vectors_enumerated": 9,
+        "eaqecc": "[[6,1,2;5]]_9",
+        "logical_vectors": 8,
+        "logical_weight_distribution": {
+          "2": 8
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          8,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          7
+        ]
+      ],
+      "rank_Gamma": 4,
+      "rank_Gamma_Omega": 4,
+      "rank_Gamma_tilde": 4,
+      "rank_Gram_E": 5,
+      "raw_generators": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "regime": "B",
+      "regime_reason": "squarefree reducible (gcd(f,f')=1)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "both shift directions on a basis (exact by linearity and invertibility)",
+      "source": "verify_all.py F7; explicit anchor for the existential one-sided-invariance statement in prop:sharp(b) (script-only)"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          7,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          7
+        ]
+      ],
+      "Gamma2": [
+        [
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          7
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          7,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          7
+        ]
+      ],
+      "K": 5,
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 1,
+      "block_alphabet_witness": [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "c_entanglement": 1,
+      "canonical_basis": [
+        [
+          1,
+          8,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "codeword_count": 9,
+      "codewords_shift_checked": 9,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F9",
+      "gray_witness": [
+        1,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "M08",
+      "inventory": "script",
+      "k": 1,
+      "kappa": 0,
+      "lambda": 3,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        1,
+        0
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 5,
+        "BDH_regime": true,
+        "BDH_rhs": 7,
+        "K": 5,
+        "c": 1,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 5,
+        "dual_vectors_enumerated": 59049,
+        "eaqecc": "[[6,5,1;1]]_9",
+        "logical_vectors": 59048,
+        "logical_weight_distribution": {
+          "1": 32,
+          "2": 392,
+          "3": 2304,
+          "4": 7168,
+          "5": 16384,
+          "6": 32768
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 1,
+      "rank_Gamma_Omega": 1,
+      "rank_Gamma_tilde": 1,
+      "rank_Gram_E": 1,
+      "raw_generators": [
+        [
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "regime": "B",
+      "regime_reason": "squarefree reducible (gcd(f,f')=1)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py G1-G2; script-only spot-check of prop:criteria(d)"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 2,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 81,
+      "codewords_shift_checked": 81,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 1,
+      "dim_h_E": 0,
+      "dim_h_kappa": 2,
+      "dim_rad_Omega": 2,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "id": "M09",
+      "inventory": "script",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        0,
+        2
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 8,
+        "K": 4,
+        "c": 2,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 6561,
+        "eaqecc": "[[6,4,1;2]]_9",
+        "logical_vectors": 6560,
+        "logical_weight_distribution": {
+          "1": 32,
+          "2": 384,
+          "3": 2048,
+          "4": 4096
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "rank_Gamma": 0,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 0,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "regime": "B",
+      "regime_reason": "squarefree reducible (gcd(f,f')=1)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py C3; script-only pure-v instance V over F9 (not a numbered manuscript example)"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          1
+        ]
+      ],
+      "K": 2,
+      "N": 3,
+      "R_closed": true,
+      "R_closure_dimension": 1,
+      "block_alphabet_witness": [
+        0,
+        0,
+        1
+      ],
+      "c_entanglement": 1,
+      "canonical_basis": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 4,
+      "codewords_shift_checked": 4,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 1,
+      "dim_h_E": 0,
+      "dim_h_kappa": 1,
+      "dim_rad_Omega": 1,
+      "field": "F4",
+      "gray_witness": [
+        0,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "id": "M10",
+      "inventory": "script",
+      "k": 1,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 1,
+      "p": 2,
+      "projection_dimensions": [
+        0,
+        1
+      ],
+      "q": 4,
+      "quantum": {
+        "BDH_lhs": 2,
+        "BDH_regime": true,
+        "BDH_rhs": 4,
+        "K": 2,
+        "c": 1,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 2,
+        "dual_vectors_enumerated": 16,
+        "eaqecc": "[[3,2,1;1]]_4",
+        "logical_vectors": 15,
+        "logical_weight_distribution": {
+          "1": 6,
+          "2": 9
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          1,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "rank_Gamma": 0,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 0,
+      "rank_Gram_E": 1,
+      "raw_generators": [
+        [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py C3; script-only pure-v instance over F4"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          7
+        ]
+      ],
+      "K": 5,
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 1,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        4
+      ],
+      "c_entanglement": 1,
+      "canonical_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ]
+      ],
+      "codeword_count": 9,
+      "codewords_shift_checked": 9,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 0,
+      "dim_h_kappa": 1,
+      "dim_rad_Omega": 1,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        4
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ]
+      ],
+      "id": "M11",
+      "inventory": "script",
+      "k": 1,
+      "kappa": 0,
+      "lambda": 3,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        0,
+        1
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 5,
+        "BDH_regime": true,
+        "BDH_rhs": 7,
+        "K": 5,
+        "c": 1,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 5,
+        "dual_vectors_enumerated": 59049,
+        "eaqecc": "[[6,5,1;1]]_9",
+        "logical_vectors": 59048,
+        "logical_weight_distribution": {
+          "1": 32,
+          "2": 392,
+          "3": 2304,
+          "4": 7168,
+          "5": 16384,
+          "6": 32768
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          4
+        ]
+      ],
+      "rank_Gamma": 0,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 0,
+      "rank_Gram_E": 1,
+      "raw_generators": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            8
+          ]
+        ]
+      ],
+      "regime": "B",
+      "regime_reason": "squarefree reducible (gcd(f,f')=1)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Historical EX-A4 and the e2 idempotent in C2; explicit pure-v sister witness (script-only)"
+    },
+    {
+      "Euclidean_hull_basis": [
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "Gamma": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          0
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 2,
+      "block_alphabet_witness": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "c_entanglement": 0,
+      "canonical_basis": [
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "codeword_count": 4,
+      "codewords_shift_checked": 4,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 1,
+      "dim_h_kappa": 1,
+      "dim_rad_Omega": 1,
+      "field": "F4",
+      "gray_witness": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "id": "M12",
+      "inventory": "script",
+      "k": 1,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 2,
+      "projection_dimensions": [
+        0,
+        1
+      ],
+      "q": 4,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 6,
+        "K": 4,
+        "c": 0,
+        "d_Q": 1,
+        "dim_h_E": 1,
+        "dual_dimension": 5,
+        "dual_vectors_enumerated": 1024,
+        "eaqecc": "[[6,4,1;0]]_4",
+        "logical_vectors": 1020,
+        "logical_weight_distribution": {
+          "1": 12,
+          "2": 54,
+          "3": 144,
+          "4": 243,
+          "5": 324,
+          "6": 243
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "rank_Gamma": 0,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 0,
+      "rank_Gram_E": 0,
+      "raw_generators": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "regime": "C",
+      "regime_reason": "repeated factor (gcd(f,f') nonconstant)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "CT2_COUNTEREXAMPLES_AND_LIMITATIONS.md CT2-C4; script-only characteristic-two self-orthogonal witness"
+    },
+    {
+      "Euclidean_hull_basis": [
+        [
+          1,
+          6,
+          0
+        ]
+      ],
+      "Gamma": [
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          2
+        ]
+      ],
+      "Gamma3": [
+        [
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          0
+        ]
+      ],
+      "K": 1,
+      "N": 3,
+      "R_closed": false,
+      "R_closure_dimension": 3,
+      "block_alphabet_witness": [
+        1,
+        6,
+        0
+      ],
+      "c_entanglement": 0,
+      "canonical_basis": [
+        [
+          1,
+          6,
+          0
+        ]
+      ],
+      "codeword_count": 9,
+      "codewords_shift_checked": 9,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 1,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 1,
+      "field": "F9",
+      "gray_witness": [
+        1,
+        6,
+        0
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "M13",
+      "inventory": "script",
+      "k": 1,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "projection_dimensions": [
+        1,
+        1
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 1,
+        "BDH_regime": true,
+        "BDH_rhs": 3,
+        "K": 1,
+        "c": 0,
+        "d_Q": 1,
+        "dim_h_E": 1,
+        "dual_dimension": 2,
+        "dual_vectors_enumerated": 81,
+        "eaqecc": "[[3,1,1;0]]_9",
+        "logical_vectors": 72,
+        "logical_weight_distribution": {
+          "1": 8,
+          "3": 64
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          1
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          1,
+          6,
+          0
+        ]
+      ],
+      "rank_Gamma": 1,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 1,
+      "rank_Gram_E": 0,
+      "raw_generators": [
+        [
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "existing",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py H1; old-rule regression. The Euclidean tuple below is a separate check and does not validate the rejected old Omega-dual argument"
+    },
+    {
+      "Euclidean_hull_basis": [
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          6
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          6
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "K": 0,
+      "N": 3,
+      "R_closed": false,
+      "R_closure_dimension": 3,
+      "block_alphabet_witness": [
+        0,
+        1,
+        3
+      ],
+      "c_entanglement": 1,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "codeword_count": 81,
+      "codewords_shift_checked": 81,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 1,
+      "dim_h_E": 1,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F9",
+      "gray_witness": [
+        1,
+        0,
+        0
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "M14",
+      "inventory": "script",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "projection_dimensions": [
+        1,
+        1
+      ],
+      "q": 9,
+      "quantum": {
+        "K": 0,
+        "c": 1,
+        "d_Q": null,
+        "dim_h_E": 1,
+        "dual_dimension": 1,
+        "dual_vectors_enumerated": 9,
+        "eaqecc": null,
+        "logical_vectors": 0,
+        "logical_weight_distribution": {},
+        "method": "full Euclidean-dual enumeration; empty difference",
+        "status": "K=0: no nontrivial logical operators; d_Q undefined",
+        "witness": null
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 2,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 1,
+      "raw_generators": [
+        [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py H2; K=0 proper-boundary regression"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "K": 0,
+      "N": 3,
+      "R_closed": true,
+      "R_closure_dimension": 3,
+      "block_alphabet_witness": [
+        0,
+        0,
+        1
+      ],
+      "c_entanglement": 3,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 729,
+      "codewords_shift_checked": 729,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 1,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "M15",
+      "inventory": "script",
+      "k": 3,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 1,
+      "p": 3,
+      "projection_dimensions": [
+        1,
+        2
+      ],
+      "q": 9,
+      "quantum": {
+        "K": 0,
+        "c": 3,
+        "d_Q": null,
+        "dim_h_E": 0,
+        "dual_dimension": 0,
+        "dual_vectors_enumerated": 1,
+        "eaqecc": null,
+        "logical_vectors": 0,
+        "logical_weight_distribution": {},
+        "method": "full Euclidean-dual enumeration; empty difference",
+        "status": "K=0: no nontrivial logical operators; d_Q undefined",
+        "witness": null
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 3,
+      "rank_Gamma_Omega": 3,
+      "rank_Gamma_tilde": 3,
+      "rank_Gram_E": 3,
+      "raw_generators": [
+        [
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "existing",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py H3; full-space K=0 regression"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 2,
+      "block_alphabet_witness": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "codeword_count": 81,
+      "codewords_shift_checked": 81,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 1,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "A01",
+      "inventory": "audit",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 4,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        2,
+        0
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 8,
+        "K": 4,
+        "c": 2,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 6561,
+        "eaqecc": "[[6,4,1;2]]_9",
+        "logical_vectors": 6560,
+        "logical_weight_distribution": {
+          "1": 32,
+          "2": 384,
+          "3": 2048,
+          "4": 4096
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 2,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "audit",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 4,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "codeword_count": 81,
+      "codewords_shift_checked": 81,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 1,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "A02",
+      "inventory": "audit",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 4,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        0,
+        2
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 8,
+        "K": 4,
+        "c": 2,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 6561,
+        "eaqecc": "[[6,4,1;2]]_9",
+        "logical_vectors": 6560,
+        "logical_weight_distribution": {
+          "1": 32,
+          "2": 384,
+          "3": 2048,
+          "4": 4096
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 2,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "audit",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 2,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 81,
+      "codewords_shift_checked": 81,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 1,
+      "dim_h_E": 0,
+      "dim_h_kappa": 2,
+      "dim_rad_Omega": 2,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "id": "A03",
+      "inventory": "audit",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 4,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        0,
+        2
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 8,
+        "K": 4,
+        "c": 2,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 6561,
+        "eaqecc": "[[6,4,1;2]]_9",
+        "logical_vectors": 6560,
+        "logical_weight_distribution": {
+          "1": 32,
+          "2": 384,
+          "3": 2048,
+          "4": 4096
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "rank_Gamma": 0,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 0,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "audit",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 4,
+      "block_alphabet_witness": [
+        0,
+        1,
+        0,
+        0,
+        4,
+        0
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          4,
+          0
+        ]
+      ],
+      "codeword_count": 81,
+      "codewords_shift_checked": 81,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        1,
+        0,
+        0,
+        4,
+        0
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "A04",
+      "inventory": "audit",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 4,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        2,
+        2
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 8,
+        "K": 4,
+        "c": 2,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 6561,
+        "eaqecc": "[[6,4,1;2]]_9",
+        "logical_vectors": 6560,
+        "logical_weight_distribution": {
+          "1": 16,
+          "2": 80,
+          "3": 256,
+          "4": 1088,
+          "5": 1024,
+          "6": 4096
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 2,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "audit",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 4,
+      "block_alphabet_witness": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 81,
+      "codewords_shift_checked": 81,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "A05",
+      "inventory": "audit",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 4,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        2,
+        2
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 8,
+        "K": 4,
+        "c": 2,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 6561,
+        "eaqecc": "[[6,4,1;2]]_9",
+        "logical_vectors": 6560,
+        "logical_weight_distribution": {
+          "1": 16,
+          "2": 80,
+          "3": 256,
+          "4": 1088,
+          "5": 1024,
+          "6": 4096
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 2,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "audit",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 2,
+      "block_alphabet_witness": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "codeword_count": 81,
+      "codewords_shift_checked": 81,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 1,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "A06",
+      "inventory": "audit",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 4,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        2,
+        0
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 8,
+        "K": 4,
+        "c": 2,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 6561,
+        "eaqecc": "[[6,4,1;2]]_9",
+        "logical_vectors": 6560,
+        "logical_weight_distribution": {
+          "1": 32,
+          "2": 384,
+          "3": 2048,
+          "4": 4096
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 2,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "audit",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "K": 2,
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 4,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "c_entanglement": 4,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 6561,
+      "codewords_shift_checked": 4,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 1,
+      "dim_h_E": 0,
+      "dim_h_kappa": 2,
+      "dim_rad_Omega": 2,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "id": "A07",
+      "inventory": "audit",
+      "k": 4,
+      "kappa": 0,
+      "lambda": 4,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        2,
+        2
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 2,
+        "BDH_regime": true,
+        "BDH_rhs": 10,
+        "K": 2,
+        "c": 4,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 2,
+        "dual_vectors_enumerated": 81,
+        "eaqecc": "[[6,2,1;4]]_9",
+        "logical_vectors": 80,
+        "logical_weight_distribution": {
+          "1": 16,
+          "2": 64
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 2,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 4,
+      "raw_generators": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "audit",
+      "separable": true,
+      "shift_check_scope": "both shift directions on a basis (exact by linearity and invertibility)",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          0,
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "Gamma1": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma3": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "Gram_E": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 4,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 81,
+      "codewords_shift_checked": 81,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 2,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 2,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "A08",
+      "inventory": "audit",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 4,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        0,
+        2
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 8,
+        "K": 4,
+        "c": 2,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 6561,
+        "eaqecc": "[[6,4,1;2]]_9",
+        "logical_vectors": 6560,
+        "logical_weight_distribution": {
+          "1": 16,
+          "2": 80,
+          "3": 256,
+          "4": 1088,
+          "5": 1024,
+          "6": 4096
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "audit",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+    },
+    {
+      "Euclidean_hull_basis": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "Gamma": [
+        [
+          1,
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma3": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "Gram_E": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "K": 2,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 6,
+      "block_alphabet_witness": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "c_entanglement": 0,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 81,
+      "codewords_shift_checked": 81,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 3,
+      "dim_h_E": 2,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "A09",
+      "inventory": "audit",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 4,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        2,
+        2
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 6,
+        "K": 2,
+        "c": 0,
+        "d_Q": 2,
+        "dim_h_E": 2,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 6561,
+        "eaqecc": "[[6,2,2;0]]_9",
+        "logical_vectors": 6480,
+        "logical_weight_distribution": {
+          "2": 48,
+          "3": 96,
+          "4": 576,
+          "5": 2688,
+          "6": 3072
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 2,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 0,
+      "raw_generators": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "audit",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": true,
+      "R_closure_dimension": 2,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 81,
+      "codewords_shift_checked": 81,
+      "d_block_alphabet": 1,
+      "d_gray_profile": 1,
+      "dim_h_E": 0,
+      "dim_h_kappa": 2,
+      "dim_rad_Omega": 2,
+      "field": "F9",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "id": "A10",
+      "inventory": "audit",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 4,
+      "lambda_QT_invariant": true,
+      "m": 2,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        0,
+        2
+      ],
+      "q": 9,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 8,
+        "K": 4,
+        "c": 2,
+        "d_Q": 1,
+        "dim_h_E": 0,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 6561,
+        "eaqecc": "[[6,4,1;2]]_9",
+        "logical_vectors": 6560,
+        "logical_weight_distribution": {
+          "1": 32,
+          "2": 384,
+          "3": 2048,
+          "4": 4096
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "rank_Gamma": 0,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 0,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "audit",
+      "separable": true,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+    },
+    {
+      "Euclidean_hull_basis": [
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "Gamma": [
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "K": 2,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 6,
+      "block_alphabet_witness": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "c_entanglement": 0,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "codeword_count": 4,
+      "codewords_shift_checked": 4,
+      "d_block_alphabet": 3,
+      "d_gray_profile": 4,
+      "dim_h_E": 2,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 2,
+      "field": "F2",
+      "gray_witness": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "N01",
+      "inventory": "new",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 1,
+      "n": 2,
+      "p": 2,
+      "projection_dimensions": [
+        2,
+        2
+      ],
+      "q": 2,
+      "quantum": {
+        "BDH_lhs": 4,
+        "BDH_regime": true,
+        "BDH_rhs": 6,
+        "K": 2,
+        "c": 0,
+        "d_Q": 2,
+        "dim_h_E": 2,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 16,
+        "eaqecc": "[[6,2,2;0]]_2",
+        "logical_vectors": 12,
+        "logical_weight_distribution": {
+          "2": 3,
+          "3": 8,
+          "6": 1
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 0,
+      "raw_generators": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "regime": "C",
+      "regime_reason": "repeated factor (gcd(f,f') nonconstant)",
+      "role": "new",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Phase 24 deterministic S-closure; Regime C, strict h_A < rad_Omega, c=0"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 3,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "codeword_count": 4,
+      "codewords_shift_checked": 4,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 0,
+      "dim_h_kappa": 2,
+      "dim_rad_Omega": 2,
+      "field": "F2",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "id": "N02",
+      "inventory": "new",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 1,
+      "n": 2,
+      "p": 2,
+      "projection_dimensions": [
+        1,
+        2
+      ],
+      "q": 2,
+      "quantum": {
+        "BDH_lhs": 6,
+        "BDH_regime": true,
+        "BDH_rhs": 8,
+        "K": 4,
+        "c": 2,
+        "d_Q": 2,
+        "dim_h_E": 0,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 16,
+        "eaqecc": "[[6,4,2;2]]_2",
+        "logical_vectors": 15,
+        "logical_weight_distribution": {
+          "2": 6,
+          "3": 4,
+          "4": 1,
+          "5": 4
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "rank_Gamma": 0,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 0,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "regime": "C",
+      "regime_reason": "repeated factor (gcd(f,f') nonconstant)",
+      "role": "new",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Phase 24 deterministic S-closure; full classical hull but trivial Euclidean hull"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "K": 7,
+      "N": 9,
+      "R_closed": false,
+      "R_closure_dimension": 6,
+      "block_alphabet_witness": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 4,
+      "codewords_shift_checked": 4,
+      "d_block_alphabet": 4,
+      "d_gray_profile": 6,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 2,
+      "field": "F2",
+      "gray_witness": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "N03",
+      "inventory": "new",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 1,
+      "n": 3,
+      "p": 2,
+      "projection_dimensions": [
+        2,
+        2
+      ],
+      "q": 2,
+      "quantum": {
+        "BDH_lhs": 9,
+        "BDH_regime": true,
+        "BDH_rhs": 11,
+        "K": 7,
+        "c": 2,
+        "d_Q": 2,
+        "dim_h_E": 0,
+        "dual_dimension": 7,
+        "dual_vectors_enumerated": 128,
+        "eaqecc": "[[9,7,2;2]]_2",
+        "logical_vectors": 127,
+        "logical_weight_distribution": {
+          "2": 9,
+          "3": 27,
+          "4": 27,
+          "5": 27,
+          "6": 27,
+          "7": 9,
+          "9": 1
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ],
+      "regime": "B",
+      "regime_reason": "squarefree reducible (gcd(f,f')=1)",
+      "role": "new",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Phase 24 deterministic S-closure; Regime B, high Gray distance and c=k"
+    },
+    {
+      "Euclidean_hull_basis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "Gamma3": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "K": 5,
+      "N": 9,
+      "R_closed": false,
+      "R_closure_dimension": 9,
+      "block_alphabet_witness": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "codeword_count": 8,
+      "codewords_shift_checked": 8,
+      "d_block_alphabet": 4,
+      "d_gray_profile": 4,
+      "dim_h_E": 1,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 3,
+      "field": "F2",
+      "gray_witness": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "N04",
+      "inventory": "new",
+      "k": 3,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 1,
+      "n": 3,
+      "p": 2,
+      "projection_dimensions": [
+        3,
+        3
+      ],
+      "q": 2,
+      "quantum": {
+        "BDH_lhs": 7,
+        "BDH_regime": true,
+        "BDH_rhs": 11,
+        "K": 5,
+        "c": 2,
+        "d_Q": 2,
+        "dim_h_E": 1,
+        "dual_dimension": 6,
+        "dual_vectors_enumerated": 64,
+        "eaqecc": "[[9,5,2;2]]_2",
+        "logical_vectors": 62,
+        "logical_weight_distribution": {
+          "2": 3,
+          "3": 13,
+          "4": 15,
+          "5": 15,
+          "6": 12,
+          "7": 3,
+          "9": 1
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "rank_Gamma": 3,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 3,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ],
+      "regime": "B",
+      "regime_reason": "squarefree reducible (gcd(f,f')=1)",
+      "role": "new",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Phase 24 deterministic S-closure; Regime B, intermediate Euclidean hull and strict h_A < rad_Omega"
+    },
+    {
+      "Euclidean_hull_basis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "Gamma": [
+        [
+          2,
+          0,
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma1": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma2": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma3": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          2,
+          0,
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gram_E": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "K": 3,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 4,
+      "block_alphabet_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "c_entanglement": 1,
+      "canonical_basis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ]
+      ],
+      "codeword_count": 9,
+      "codewords_shift_checked": 9,
+      "d_block_alphabet": 2,
+      "d_gray_profile": 2,
+      "dim_h_E": 1,
+      "dim_h_kappa": 1,
+      "dim_rad_Omega": 2,
+      "field": "F3",
+      "gray_witness": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ]
+      ],
+      "id": "N05",
+      "inventory": "new",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 1,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        1,
+        2
+      ],
+      "q": 3,
+      "quantum": {
+        "BDH_lhs": 5,
+        "BDH_regime": true,
+        "BDH_rhs": 7,
+        "K": 3,
+        "c": 1,
+        "d_Q": 2,
+        "dim_h_E": 1,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 81,
+        "eaqecc": "[[6,3,2;1]]_3",
+        "logical_vectors": 78,
+        "logical_weight_distribution": {
+          "2": 12,
+          "3": 16,
+          "4": 18,
+          "5": 24,
+          "6": 8
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ]
+      ],
+      "rank_Gamma": 1,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 1,
+      "rank_Gram_E": 1,
+      "raw_generators": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "regime": "B",
+      "regime_reason": "squarefree reducible (gcd(f,f')=1)",
+      "role": "new",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Phase 24 deterministic S-closure; Regime B, intermediate classical and Euclidean hulls"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma3": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "Gram_E": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "K": 4,
+      "N": 6,
+      "R_closed": false,
+      "R_closure_dimension": 6,
+      "block_alphabet_witness": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        2
+      ],
+      "c_entanglement": 2,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          1,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          2
+        ]
+      ],
+      "codeword_count": 9,
+      "codewords_shift_checked": 9,
+      "d_block_alphabet": 3,
+      "d_gray_profile": 4,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 2,
+      "field": "F3",
+      "gray_witness": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        2
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "N06",
+      "inventory": "new",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 2,
+      "lambda_QT_invariant": true,
+      "m": 1,
+      "n": 2,
+      "p": 3,
+      "projection_dimensions": [
+        2,
+        2
+      ],
+      "q": 3,
+      "quantum": {
+        "BDH_lhs": 6,
+        "BDH_regime": true,
+        "BDH_rhs": 8,
+        "K": 4,
+        "c": 2,
+        "d_Q": 2,
+        "dim_h_E": 0,
+        "dual_dimension": 4,
+        "dual_vectors_enumerated": 81,
+        "eaqecc": "[[6,4,2;2]]_3",
+        "logical_vectors": 80,
+        "logical_weight_distribution": {
+          "2": 4,
+          "3": 24,
+          "4": 24,
+          "5": 20,
+          "6": 8
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          1,
+          0,
+          1,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          2
+        ]
+      ],
+      "rank_Gamma": 2,
+      "rank_Gamma_Omega": 0,
+      "rank_Gamma_tilde": 2,
+      "rank_Gram_E": 2,
+      "raw_generators": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "regime": "A",
+      "regime_reason": "x^n-lambda is irreducible (trial division)",
+      "role": "new",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Phase 24 deterministic S-closure; Regime A, strict h_A < rad_Omega and c=k"
+    },
+    {
+      "Euclidean_hull_basis": [
+        [
+          1,
+          0,
+          2,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1
+        ]
+      ],
+      "Gamma": [
+        [
+          2,
+          1,
+          2,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1,
+          2,
+          2,
+          1
+        ]
+      ],
+      "Gamma1": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "Gamma2": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "Gamma3": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          2,
+          1,
+          2,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1,
+          2,
+          2,
+          1
+        ]
+      ],
+      "Gram_E": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "K": 5,
+      "N": 9,
+      "R_closed": false,
+      "R_closure_dimension": 6,
+      "block_alphabet_witness": [
+        0,
+        1,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "c_entanglement": 0,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          2,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1
+        ]
+      ],
+      "codeword_count": 9,
+      "codewords_shift_checked": 9,
+      "d_block_alphabet": 4,
+      "d_gray_profile": 6,
+      "dim_h_E": 2,
+      "dim_h_kappa": 1,
+      "dim_rad_Omega": 1,
+      "field": "F3",
+      "gray_witness": [
+        0,
+        1,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "id": "N07",
+      "inventory": "new",
+      "k": 2,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 1,
+      "n": 3,
+      "p": 3,
+      "projection_dimensions": [
+        2,
+        2
+      ],
+      "q": 3,
+      "quantum": {
+        "BDH_lhs": 7,
+        "BDH_regime": true,
+        "BDH_rhs": 9,
+        "K": 5,
+        "c": 0,
+        "d_Q": 2,
+        "dim_h_E": 2,
+        "dual_dimension": 7,
+        "dual_vectors_enumerated": 2187,
+        "eaqecc": "[[9,5,2;0]]_3",
+        "logical_vectors": 2178,
+        "logical_weight_distribution": {
+          "2": 18,
+          "3": 60,
+          "4": 270,
+          "5": 396,
+          "6": 600,
+          "7": 540,
+          "8": 234,
+          "9": 60
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "rad_Omega_basis": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "rank_Gamma": 1,
+      "rank_Gamma_Omega": 1,
+      "rank_Gamma_tilde": 1,
+      "rank_Gram_E": 0,
+      "raw_generators": [
+        [
+          [
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ]
+      ],
+      "regime": "C",
+      "regime_reason": "repeated factor (gcd(f,f') nonconstant)",
+      "role": "new",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Phase 24 deterministic S-closure; Regime C, nonzero classical/Omega hull and c=0"
+    },
+    {
+      "Euclidean_hull_basis": [
+        [
+          1,
+          0,
+          2,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          2,
+          2,
+          0,
+          2,
+          2
+        ]
+      ],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "Gamma3": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "Gram_E": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "K": 4,
+      "N": 9,
+      "R_closed": false,
+      "R_closure_dimension": 9,
+      "block_alphabet_witness": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      "c_entanglement": 1,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0,
+          2,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0
+        ]
+      ],
+      "codeword_count": 27,
+      "codewords_shift_checked": 27,
+      "d_block_alphabet": 3,
+      "d_gray_profile": 5,
+      "dim_h_E": 2,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F3",
+      "gray_witness": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "N08",
+      "inventory": "new",
+      "k": 3,
+      "kappa": 0,
+      "lambda": 2,
+      "lambda_QT_invariant": true,
+      "m": 1,
+      "n": 3,
+      "p": 3,
+      "projection_dimensions": [
+        3,
+        3
+      ],
+      "q": 3,
+      "quantum": {
+        "BDH_lhs": 6,
+        "BDH_regime": true,
+        "BDH_rhs": 10,
+        "K": 4,
+        "c": 1,
+        "d_Q": 2,
+        "dim_h_E": 2,
+        "dual_dimension": 6,
+        "dual_vectors_enumerated": 729,
+        "eaqecc": "[[9,4,2;1]]_3",
+        "logical_vectors": 720,
+        "logical_weight_distribution": {
+          "2": 6,
+          "3": 12,
+          "4": 90,
+          "5": 168,
+          "6": 156,
+          "7": 180,
+          "8": 96,
+          "9": 12
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2
+        ]
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 3,
+      "rank_Gamma_Omega": 3,
+      "rank_Gamma_tilde": 3,
+      "rank_Gram_E": 1,
+      "raw_generators": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ]
+      ],
+      "regime": "C",
+      "regime_reason": "repeated factor (gcd(f,f') nonconstant)",
+      "role": "new",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Phase 24 deterministic S-closure; Regime C, distinct lambda and Euclidean hull dimension two"
+    },
+    {
+      "Euclidean_hull_basis": [],
+      "Gamma": [
+        [
+          1,
+          0,
+          0,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "Gamma1": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "Gamma2": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "Gamma3": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "Gamma_Omega": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "Gamma_tilde": [
+        [
+          1,
+          0,
+          0,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "Gram_E": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "K": 6,
+      "N": 9,
+      "R_closed": false,
+      "R_closure_dimension": 9,
+      "block_alphabet_witness": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "c_entanglement": 3,
+      "canonical_basis": [
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          2,
+          0
+        ]
+      ],
+      "codeword_count": 27,
+      "codewords_shift_checked": 27,
+      "d_block_alphabet": 4,
+      "d_gray_profile": 5,
+      "dim_h_E": 0,
+      "dim_h_kappa": 0,
+      "dim_rad_Omega": 0,
+      "field": "F3",
+      "gray_witness": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "h_A_subset_rad_Omega": true,
+      "hull_basis": [],
+      "id": "N09",
+      "inventory": "new",
+      "k": 3,
+      "kappa": 0,
+      "lambda": 1,
+      "lambda_QT_invariant": true,
+      "m": 1,
+      "n": 3,
+      "p": 3,
+      "projection_dimensions": [
+        3,
+        3
+      ],
+      "q": 3,
+      "quantum": {
+        "BDH_lhs": 10,
+        "BDH_regime": true,
+        "BDH_rhs": 12,
+        "K": 6,
+        "c": 3,
+        "d_Q": 3,
+        "dim_h_E": 0,
+        "dual_dimension": 6,
+        "dual_vectors_enumerated": 729,
+        "eaqecc": "[[9,6,3;3]]_3",
+        "logical_vectors": 728,
+        "logical_weight_distribution": {
+          "3": 32,
+          "4": 78,
+          "5": 138,
+          "6": 212,
+          "7": 156,
+          "8": 96,
+          "9": 16
+        },
+        "method": "full Euclidean-dual enumeration over F_q^(N-k)",
+        "status": "exact; ordinary Euclidean Gram and Euclidean dual",
+        "witness": [
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "rad_Omega_basis": [],
+      "rank_Gamma": 3,
+      "rank_Gamma_Omega": 3,
+      "rank_Gamma_tilde": 3,
+      "rank_Gram_E": 3,
+      "raw_generators": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ]
+      ],
+      "regime": "C",
+      "regime_reason": "repeated factor (gcd(f,f') nonconstant)",
+      "role": "new",
+      "separable": false,
+      "shift_check_scope": "all codewords in both directions",
+      "source": "Phase 24 deterministic S-closure; Regime C, exact quantum distance three and c=k"
+    }
+  ],
+  "catalog_sha256": "3f126e5e53a7dcd3a4b8af2d1f63fa08a4d6f0d1378843b76f2448d824f9702d",
+  "counts": {
+    "audit_cases": 10,
+    "distinct_audit_canonical_codes": 8,
+    "distinct_existing_canonical_codes": 15,
+    "distinct_new_canonical_codes": 9,
+    "duplicate_audit_groups": [
+      [
+        "A01",
+        "A06"
+      ],
+      [
+        "A03",
+        "A10"
+      ]
+    ],
+    "existing_pairing_cases": 16,
+    "manuscript_cases": 7,
+    "new_examples": 9,
+    "script_only_cases": 9
+  },
+  "distance_conventions": {
+    "block_alphabet": "wt(u) + #{i : (d^0_i,d^1_i) != (0,0)}; minimum over nonzero codewords",
+    "gray_profile": "ordinary Hamming weight of the full profile vector in F^(3n); minimum over nonzero codewords",
+    "quantum": "ordinary Hamming weight on E^perp \\ E for kappa=0 and K>0; undefined when K=0"
+  },
+  "schema": "phase24-results-v1"
+}
