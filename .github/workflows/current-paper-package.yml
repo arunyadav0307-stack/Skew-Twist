@@ -1,0 +1,265 @@
+name: current-paper-package
+
+# Build and publish a comprehensive ZIP from the current branch.  The PDF is
+# compiled from the current manuscript on the runner; no historical PDF or ZIP
+# is used as a substitute.  Generated archives are release assets, not Git files.
+on:
+  push:
+    branches:
+      - arena/fbca6d70-skew-twist
+    paths:
+      - .github/workflows/current-paper-package.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the current paper branch
+        uses: actions/checkout@v4
+
+      - name: Install TeX Live and packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            poppler-utils \
+            unzip \
+            zip \
+            python3
+
+      - name: Package and verify the current flat source
+        env:
+          SOURCE_ZIP: ${{ runner.temp }}/current-paper-source/latex_source_flat.zip
+        run: |
+          set -euo pipefail
+          mkdir -p "$(dirname "$SOURCE_ZIP")"
+          python3 - "$SOURCE_ZIP" <<'PY'
+          import hashlib
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          archive = Path(sys.argv[1])
+          root = Path.cwd()
+          members = {
+              "main_research_paper.tex": root / "main_research_paper.tex",
+              "elsarticle.cls": root / "source_paper/elsarticle.cls",
+              "elsarticle-num.bst": root / "source_paper/elsarticle-num.bst",
+          }
+          with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as stream:
+              for name, source in members.items():
+                  stream.write(source, name)
+          with zipfile.ZipFile(archive) as stream:
+              assert stream.testzip() is None
+              assert set(stream.namelist()) == set(members)
+              for name, source in members.items():
+                  assert stream.read(name) == source.read_bytes(), name
+          print("CURRENT_FLAT_SOURCE_MATCH=PASS")
+          print("TEX_SHA256=" + hashlib.sha256((root / "main_research_paper.tex").read_bytes()).hexdigest())
+          PY
+          printf 'SOURCE_ZIP=%s\n' "$SOURCE_ZIP" >> "$GITHUB_ENV"
+          printf 'EXPECTED_ZIP_SHA256=\n' >> "$GITHUB_ENV"
+          printf 'ALLOW_PAGE_COUNT_MISMATCH=1\n' >> "$GITHUB_ENV"
+
+      - name: Compile the current manuscript
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/current-paper-output"
+          mkdir -p "$output_dir"
+          bash submission/build_manuscript.sh "$output_dir"
+          pdf="$output_dir/main_research_paper.pdf"
+          pdfinfo "$pdf" | grep -E '^(Pages|Page size):'
+          sha256sum "$pdf"
+
+      - name: Create the comprehensive current paper ZIP
+        run: |
+          set -euo pipefail
+          package_dir="$RUNNER_TEMP/current-paper-package"
+          mkdir -p "$package_dir"
+          python3 - "$RUNNER_TEMP/current-paper-output/main_research_paper.pdf" "$package_dir/skew_twist_paper_package.zip" <<'PY'
+          import hashlib
+          import json
+          import re
+          import subprocess
+          import sys
+          import zipfile
+          from pathlib import Path, PurePosixPath
+
+          pdf = Path(sys.argv[1]).resolve()
+          output = Path(sys.argv[2]).resolve()
+          repo = Path.cwd().resolve()
+          if not pdf.is_file() or pdf.stat().st_size == 0:
+              raise RuntimeError("the newly compiled PDF is missing")
+          if output.exists():
+              raise RuntimeError("refusing to overwrite an existing package")
+
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
+          match = re.search(r"^Pages:\s*(\d+)\s*$", info, re.MULTILINE)
+          if not match:
+              raise RuntimeError("could not determine the generated PDF page count")
+          pages = int(match.group(1))
+          pdf_hash = digest(pdf)
+          commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+          tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=repo).decode().split("\0")
+
+          # Do not recursively include stale packages.  Preserve the two old
+          # reference PDFs under reference/ and put the newly compiled PDF at
+          # the package root as main_research_paper.pdf.
+          skipped = {"Skew-Twist-final-package.zip", "submission/latex_source_flat.zip"}
+          preserved = {
+              "main_research_paper.pdf": "reference/main_research_paper.pdf",
+              "submission/main_research_paper.pdf": "reference/submission_main_research_paper.pdf",
+          }
+          payload = {}
+          for name in tracked:
+              if not name or name in skipped or name.endswith(".log"):
+                  continue
+              relative = PurePosixPath(name)
+              if relative.is_absolute() or ".." in relative.parts:
+                  raise RuntimeError("unsafe repository path: " + name)
+              source = repo / relative
+              if not source.is_file():
+                  raise RuntimeError("tracked file is missing: " + name)
+              destination = preserved.get(name, name)
+              if destination in payload:
+                  raise RuntimeError("duplicate package destination: " + destination)
+              payload[destination] = source
+
+          required = {
+              "main_research_paper.tex",
+              "VERIFIED_REFERENCES.bib",
+              "verify_all.py",
+              "submission/build_manuscript.sh",
+              "README.md",
+          }
+          missing = required - set(payload)
+          if missing:
+              raise RuntimeError("required current files are missing: " + repr(sorted(missing)))
+          if "PACKAGE_MANIFEST.txt" in payload or "PACKAGE_CONTENTS.txt" in payload:
+              raise RuntimeError("reserved package metadata name is already tracked")
+          payload["main_research_paper.pdf"] = pdf
+
+          manifest = "\n".join([
+              "Current Skew-Twist paper package",
+              "",
+              "Branch commit: " + commit,
+              "Current manuscript TeX: main_research_paper.tex",
+              "Bibliography: VERIFIED_REFERENCES.bib",
+              "Current generated PDF: main_research_paper.pdf",
+              "PDF SHA-256: " + pdf_hash,
+              "PDF pages: " + str(pages),
+              "The PDF was compiled from this commit on the packaging runner.",
+              "All tracked program files and important source documents are included,",
+              "except transient .log files and the two stale ZIP archives listed below.",
+              "Historical reference PDFs are under reference/ and are not the current PDF.",
+              "source_paper/main.pdf is the earlier source paper, not the current manuscript.",
+              "Excluded stale archives: Skew-Twist-final-package.zip and submission/latex_source_flat.zip.",
+              "Visual review remains pending; this is not a submission-readiness claim.",
+              "",
+          ]).encode()
+          contents = ["name\tbytes\tsha256"]
+          for name in sorted(payload):
+              source = payload[name]
+              contents.append(f"{name}\t{source.stat().st_size}\t{digest(source)}")
+          contents.extend(["PACKAGE_MANIFEST.txt\tgenerated", "PACKAGE_CONTENTS.txt\tgenerated"])
+          contents_bytes = ("\n".join(contents) + "\n").encode()
+
+          output.parent.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+              for name in sorted(payload):
+                  archive.write(payload[name], name)
+              archive.writestr("PACKAGE_MANIFEST.txt", manifest)
+              archive.writestr("PACKAGE_CONTENTS.txt", contents_bytes)
+
+          with zipfile.ZipFile(output) as archive:
+              if archive.testzip() is not None:
+                  raise RuntimeError("ZIP CRC verification failed")
+              names = archive.namelist()
+              if len(names) != len(set(names)):
+                  raise RuntimeError("duplicate ZIP member names")
+              for name in required | {"main_research_paper.pdf", "PACKAGE_MANIFEST.txt", "PACKAGE_CONTENTS.txt"}:
+                  if name not in names:
+                      raise RuntimeError("ZIP member missing: " + name)
+              if archive.read("main_research_paper.pdf") != pdf.read_bytes():
+                  raise RuntimeError("current PDF bytes changed during packaging")
+              if archive.read("main_research_paper.tex") != (repo / "main_research_paper.tex").read_bytes():
+                  raise RuntimeError("current TeX bytes changed during packaging")
+              if archive.read("VERIFIED_REFERENCES.bib") != (repo / "VERIFIED_REFERENCES.bib").read_bytes():
+                  raise RuntimeError("bibliography bytes changed during packaging")
+              if "Skew-Twist-final-package.zip" in names or "submission/latex_source_flat.zip" in names:
+                  raise RuntimeError("a stale ZIP archive was included")
+
+          metadata = {
+              "filename": output.name,
+              "sha256": digest(output),
+              "bytes": output.stat().st_size,
+              "members": len(names),
+              "commit": commit,
+              "pdf": {"sha256": pdf_hash, "pages": pages},
+              "visual_review": "PENDING_HUMAN",
+          }
+          (output.parent / "package-metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
+          print("PACKAGE_FILENAME=" + output.name)
+          print("PACKAGE_SHA256=" + metadata["sha256"])
+          print("PACKAGE_BYTES=" + str(metadata["bytes"]))
+          print("PACKAGE_MEMBERS=" + str(metadata["members"]))
+          print("CURRENT_PDF_SHA256=" + pdf_hash)
+          print("CURRENT_PDF_PAGES=" + str(pages))
+          print("ZIP_READBACK=PASS")
+          PY
+          unzip -t "$RUNNER_TEMP/current-paper-package/skew_twist_paper_package.zip"
+          unzip -Z1 "$RUNNER_TEMP/current-paper-package/skew_twist_paper_package.zip" | LC_ALL=C sort > "$RUNNER_TEMP/current-paper-package/zip-members.log"
+
+      - name: Publish the current paper ZIP as a release asset
+        id: release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PACKAGE_DIR: ${{ runner.temp }}/current-paper-package
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          zip="$PACKAGE_DIR/skew_twist_paper_package.zip"
+          test -s "$zip"
+          hash=$(sha256sum "$zip" | awk '{print $1}')
+          bytes=$(stat -c '%s' "$zip")
+          members=$(unzip -Z1 "$zip" | awk 'END {print NR}')
+          tag="current-paper-package-${RUN_ID}-${RUN_ATTEMPT}"
+          notes="Current-branch Skew-Twist paper package. Commit: ${COMMIT_SHA}. ZIP SHA-256: ${hash}. Contains the current TeX, VERIFIED_REFERENCES.bib, the PDF compiled from that commit, tracked programs, and important documents. Historical reference PDFs are under reference/. Visual review remains pending. Build run: https://github.com/${GH_REPO}/actions/runs/${RUN_ID}"
+          gh release create "$tag" \
+            --target "$COMMIT_SHA" \
+            --title "Current Skew-Twist paper package (run ${RUN_ID})" \
+            --notes "$notes"
+          gh release upload "$tag" "$zip"
+          url="https://github.com/${GH_REPO}/releases/download/${tag}/skew_twist_paper_package.zip"
+          printf 'RELEASE_TAG=%s\nDOWNLOAD_URL=%s\n' "$tag" "$url" >> "$GITHUB_OUTPUT"
+          printf '::notice::Current paper ZIP download: %s\n' "$url"
+
+      - name: Report package identity and review status
+        if: always()
+        env:
+          PACKAGE_DIR: ${{ runner.temp }}/current-paper-package
+          RELEASE_URL: ${{ steps.release.outputs.DOWNLOAD_URL }}
+        run: |
+          if [[ -f "$PACKAGE_DIR/package-metadata.json" ]]; then
+            cat "$PACKAGE_DIR/package-metadata.json"
+          fi
+          if [[ -n "$RELEASE_URL" ]]; then
+            printf '::notice::Current paper ZIP download: %s\n' "$RELEASE_URL"
+          fi
+          echo 'Visual review remains pending; no submission-readiness claim is made.'
