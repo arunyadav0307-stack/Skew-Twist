@@ -146,6 +146,7 @@ jobs:
               "verify_all.py",
               "submission/build_manuscript.sh",
               "README.md",
+              "PACKAGE_MANIFEST.txt",
           }
           missing = required - set(payload)
           if missing:
@@ -241,6 +242,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PACKAGE_DIR: ${{ runner.temp }}/current-paper-package
+          PDF_FILE: ${{ runner.temp }}/current-paper-output/main_research_paper.pdf
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
           COMMIT_SHA: ${{ github.sha }}
@@ -251,8 +253,11 @@ jobs:
           hash=$(sha256sum "$zip" | awk '{print $1}')
           bytes=$(stat -c '%s' "$zip")
           members=$(unzip -Z1 "$zip" | awk 'END {print NR}')
+          pdf_hash=$(sha256sum "$PDF_FILE" | awk '{print $1}')
+          pdf_pages=$(pdfinfo "$PDF_FILE" | awk '$1 == "Pages:" {print $2; exit}')
+          test -n "$pdf_hash" && test -n "$pdf_pages"
           tag="current-paper-package-${RUN_ID}-${RUN_ATTEMPT}"
-          notes="Current-branch Skew-Twist paper package. Commit: ${COMMIT_SHA}. ZIP SHA-256: ${hash}. Contains the current TeX, VERIFIED_REFERENCES.bib, the PDF compiled from that commit, tracked programs, and important documents. Historical reference PDFs are under reference/. Visual review remains pending. Build run: https://github.com/${GH_REPO}/actions/runs/${RUN_ID}"
+          notes="Current-branch Skew-Twist paper package. Commit: ${COMMIT_SHA}. ZIP SHA-256: ${hash}. PDF SHA-256: ${pdf_hash}. PDF pages: ${pdf_pages}. Contains the current TeX, VERIFIED_REFERENCES.bib, the PDF compiled from that commit, tracked programs, and important documents. Historical reference PDFs are under reference/. Visual review remains pending. Build run: https://github.com/${GH_REPO}/actions/runs/${RUN_ID}"
           gh release create "$tag" \
             --target "$COMMIT_SHA" \
             --title "Current Skew-Twist paper package (run ${RUN_ID})" \

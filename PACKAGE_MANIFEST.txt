@@ -72,4 +72,6 @@ Required workflow reconciliation
 .github/workflows/phase24-manuscript-build.yml now checks the 25 printed case
 identifiers instead of requiring the removed audit rows in PDF text.
 .github/workflows/current-paper-package.yml now appends run-specific metadata to
-the tracked PACKAGE_MANIFEST.txt once, avoiding a duplicate ZIP member.
+the tracked PACKAGE_MANIFEST.txt once, avoiding a duplicate ZIP member. Phase 24
+also asserts that normalized extracted PDF text has no author-input marker, and
+the package release notes record the exact PDF SHA-256 and page count.

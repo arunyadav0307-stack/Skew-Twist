@@ -134,6 +134,8 @@ jobs:
           pdf, audit_dir = Path(sys.argv[1]), Path(sys.argv[2])
           text = (audit_dir / "main_research_paper.txt").read_text(errors="replace")
           assert "??" not in text, "unresolved reference marker in extracted PDF text"
+          normalized_text = " ".join(text.split())
+          assert "AUTHOR INPUT REQUIRED" not in normalized_text, "author-input marker in extracted PDF text"
           # The printed manuscript contains 25 cases: seven pairing cases and
           # N01-N09, plus M07-M15.  A01-A10 remain only in the CSV/verification
           # audit outputs and are not required in the PDF text.
@@ -146,6 +148,7 @@ jobs:
           assert metadata["render"]["rendered_pages"] == metadata["pdfinfo"]["pages"]
           assert metadata["text"]["extracted_page_count"] == metadata["pdfinfo"]["pages"]
           print("PDF_TEXT_IDENTIFIERS=PASS")
+          print("PDF_AUTHOR_INPUT_MARKERS=ABSENT")
           print("PDF_AUTOMATED_FLAGGED_PAGES=" + str(metadata["automated_flagged_pages"]))
           print("PDF_GLOBAL_FLAGS=" + json.dumps(metadata["global_flags"], sort_keys=True))
           print("VISUAL_INSPECTION=NOT_PERFORMED; human review remains required")
