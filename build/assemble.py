@@ -28,6 +28,7 @@ def guard_declarations(tex, pdf_text=None):
     assert "https://github.com/arunyadav0307-stack/Skew-Twist" in tex
     assert r"verify\_all.py" in tex
     assert r"examples/phaseA/phaseA\_verify.py" in tex
+    assert r"reproduce\_all.py" in tex
 
     if pdf_text is None:
         return
@@ -43,7 +44,7 @@ def guard_declarations(tex, pdf_text=None):
         assert phrase in pdf_lower, "missing declaration in PDF text: " + phrase
     assert "author input required" not in pdf_lower, \
         "author-input marker found in PDF text"
-    for fragment in ("verify_all.py", "phaseA_verify.py"):
+    for fragment in ("verify_all.py", "phaseA_verify.py", "reproduce_all.py"):
         assert fragment in normalized_pdf, "missing verification script in PDF text: " + fragment
 
 
@@ -186,7 +187,7 @@ decls = r"""\section*{Declarations}
 \medskip
 \noindent\textbf{Data and code availability:} The deterministic verification code supporting the finite computations reported in this article is publicly available at\\
 \url{https://github.com/arunyadav0307-stack/Skew-Twist}\\
-in the files \texttt{verify\_all.py} and \texttt{examples/phaseA/phaseA\_verify.py} of the accompanying repository snapshot; the verification scripts and audit records are included in the repository.
+in the files \texttt{verify\_all.py}, \texttt{examples/phaseA/phaseA\_verify.py} and \texttt{reproduce\_all.py} of the accompanying repository snapshot; the verification scripts and audit records are included in the repository.
 
 """
 

@@ -4,16 +4,19 @@
 
 This repository contains the complete research record, the manuscript (LaTeX source + compiled PDF), the bibliography, the build script, and all verification programs and audit documents for the project on κ-Galois hulls of λ-quasi-twisted (λ-QT) codes over the mixed alphabet 𝔄 = 𝔽 × D, D = 𝔽[v]/⟨v²⟩, with applications to entanglement-assisted quantum error-correcting codes (EAQECCs).
 
-## Current status (Phase A-Fix)
+## Current status (Phase B reproducibility)
 
 - **Branch/PR:** `arena/fbca6d70-skew-twist`; PR #1 remains open and unmerged. No portal or declarations-tool action and no journal submission were performed. This is not a submission-readiness or visual-inspection claim.
 - **Canonical source:** `build/manuscript_body.tex` is the canonical repaired body. `build/assemble.py` inserts the generated `examples/phaseA/phaseA_section.tex` and writes `main_research_paper.tex`; never hand-edit the generated manuscript.
-- **Current generated inventory:** 1,829 lines, 54 unique labels, and 28 bibliography entries. The local three-pass AE/font harness produced 34 pages with zero TeX errors and zero overfull annotations. The final CI-built PDF identity is recorded in the final release metadata; historical repository PDFs are not substitutes.
+- **Current generated inventory:** 1,847 lines, 54 unique labels, and 28 bibliography entries. The local three-pass AE/font diagnostic produced 35 pages with zero TeX errors. The final CI-built PDF identity is recorded in the final release metadata; historical repository PDFs are not substitutes.
+- **Reproduction entry point:** `python3 -B reproduce_all.py` uses only the Python standard library, prints the Python version and per-script PASS/FAIL results, and exits nonzero on any failure. A representative measured run on Python 3.11.2 took **14.514 seconds** total.
+- **Current check counts:** `verify_all.py` **36/36**; Phase A verifier **35/35 rows**; table generator **25 printed cases**; Tables 1–6 checker **6/6 tables**, **25 distinct cases**, **525 data cells**, and **216 generator coefficients**; Phase 5.2 **PASS** (script-level); Phase 10 quotient check **23/23 subspaces**.
 - **Printed cases:** 25 cases are printed (16 main rows plus M07–M15). All 35 verification rows, including audit-only A01–A10, remain in `examples/phaseA/phaseA_recomputed.csv` and `phaseA_verification.txt`; the ten audit rows are not printed as supplementary manuscript cases.
-- **Declaration markers:** commit `aa0a590` added five marker-bearing lines in the former assembler `decls`/`ai_decl` blocks (baseline assembler lines 124, 127, 130, 135, and 141; six occurrences), propagated to baseline generated lines 1705, 1708, 1711, 1716, and 1721. The final assembler omits that unconfirmed draft; generated TeX and extracted PDF text contain no `AUTHOR INPUT REQUIRED` text. Unconfirmed items remain marked in `submission/declarations.md` and the author-input registers; no declaration or approval was invented.
+- **Declaration status:** the generated manuscript retains the Declarations section, and the Data/code file list now also names `reproduce_all.py`. Generated TeX and extracted PDF text contain no `AUTHOR INPUT REQUIRED` text. Unconfirmed items remain marked in `submission/declarations.md` and the author-input registers; no declaration or approval was invented.
+- **Historical outputs:** superseded early-phase logs are in `archive/`; `archive/README.md` explains that they are historical and not current evidence.
 - The Phase 21/22 author/readiness records are retained below for provenance, not as current approval.
 
-## Historical status (retained for provenance; superseded by Phase A-Fix)
+## Historical status (retained for provenance; superseded by Phase B)
 
 - **Branch:** `arena/fbca6d70-skew-twist`; the Phase 16 review is recorded in `examples/phase16/PHASE16_FINAL_AUTHOR_REVIEW.md`, with the item-by-item register in `examples/phase16/PHASE16_AUTHOR_REVIEW_STATUS.md`. The package verdict is **HOLD — TECHNICAL ISSUE** because clean standard-TeX-Live compilation remains unresolved. No journal submission has been made and PR #1 remains open and unmerged.
 - **Phase 16 author/declaration review (historical):** all 14 author-input items remain **AUTHOR INPUT REQUIRED**. The Phase 15 form retains **AUTHOR TO CONFIRM** markers and fill-in fields; the existing declaration draft and register retain **AUTHOR INPUT REQUIRED**. The official declarations-tool Word document remains pending. Full postal addresses and corresponding-author confirmation remain open. The **1,673-line/48-label** inventory quoted here is historical; the current generated inventory is given above.
@@ -30,26 +33,28 @@ This repository contains the complete research record, the manuscript (LaTeX sou
 
 ### Manuscript and bibliography
 - `build/manuscript_body.tex` — **canonical repaired body**; source-fragment edits belong here.
-- `main_research_paper.tex` — generated manuscript (1,829 lines, 54 unique labels, 28 bibliography entries; references resolve). **Do not hand-edit**: regenerate it with `build/assemble.py`.
+- `main_research_paper.tex` — generated manuscript (1,847 lines, 54 unique labels, 28 bibliography entries; references resolve). **Do not hand-edit**: regenerate it with `build/assemble.py`.
 - `examples/phaseA/phaseA_section.tex` — generated Phase A table fragment inserted by the assembler.
-- `main_research_paper.pdf` and `submission/main_research_paper.pdf` — preserved historical 30-page reference PDFs, **not** the final Phase A-Fix PDF.
+- `main_research_paper.pdf` and `submission/main_research_paper.pdf` — preserved historical 30-page reference PDFs, **not** the current Phase B release PDF.
 - `build/bib.tex` — the 28 `\bibitem` entries of the manuscript bibliography.
 - `VERIFIED_REFERENCES.bib` — verified reference database (BibTeX).
 - `build/intro.tex`, `build/conclusion.tex` — source fragments used by the build.
 
 ### Build system
 - `build/assemble.py` — canonical assembler. It reads `build/manuscript_body.tex`, inserts `examples/phaseA/phaseA_section.tex`, preserves the journal class geometry, and prints label/ref/cite inventories. Run `python3 -B build/assemble.py` from any working directory; do not hand-edit `main_research_paper.tex`.
-- Regeneration order: `python3 -B examples/phaseA/phaseA_verify.py`, then `python3 -B examples/phaseA/phaseA_make_tables.py`, then `python3 -B build/assemble.py`. Repeating the generator/assembler sequence produced byte-identical TeX, table fragment, CSV, and verification log (SHA-256 checked).
+- Regeneration/reproduction order: `python3 -B reproduce_all.py` runs `verify_all.py`, Phase A verification, table generation, manuscript assembly, the Tables 1–6 CSV check, Phase 5.2, and Phase 10 in that order. The manual manuscript sequence is `phaseA_verify.py` → `phaseA_make_tables.py` → `build/assemble.py` → `phaseA_table_check.py`. Repeating the generator/assembler sequence produced byte-identical TeX, table fragment, CSV, and verification log (SHA-256 checked).
 - The journal class width is unchanged; the assembler uses 3 em emergency stretch. The first display uses a local `multline` break, and the second theorem has a local font group outside its protected body. No theorem/proposition/lemma/proof/remark/example body was reworded.
 - For a standard clean build, use the flat-source ZIP and `submission/build_manuscript.sh` with TeX Live/Poppler on CI. The local JavaScript harness requires the full public `manuels/texlive.js` tree outside Git and the documented AE/font workaround in a temporary class copy; the two tracked harness files alone are not a complete TeX installation.
 - `PACKAGE_MANIFEST.txt` records the canonical build, true inventories, printed/verified case counts, and the single final package asset. The final ZIP's exact run tag, download URL, and hashes are reported by the packaging workflow.
 
 ### Verification programs (all self-contained, Python 3, no dependencies)
-- `verify_all.py` — consolidated deterministic suite, **36/36 PASS**; exact finite checks are not universal proofs.  The current Phase 10 output is in `examples/phase10/PHASE10_VERIFICATION.txt`.
+- `reproduce_all.py` — single documented entry point for the current reproduction sequence; prints Python version, per-script durations, PASS/FAIL counts, and total runtime.
+- `examples/phaseA/phaseA_table_check.py` — standard-library checker for all six generated tables; compares every data cell and generator coefficient with `phaseA_recomputed.csv`.
+- `verify_all.py` — consolidated deterministic suite, **36/36 PASS**; exact finite checks are not universal proofs.  The current Phase 10 output is in `examples/phase10/PHASE10_VERIFICATION.txt`; the current root snapshot is `verify_all_output.txt`.
 - `phase51/f27.py`, `phase51/n2.py`, `phase51/ex2.py` — Phase 5.1 audit scripts (𝔽₂₇ arithmetic; n = 2 toolkit; reproduction of the λ-QT slot-asymmetry example).
 - `phase52/verify52.py` — Phase 5.2 **fresh independent implementation**: 𝔽₂₇ built from scratch with brute-force inverses; rank by two independent methods (Leibniz minors and span enumeration); the counterexample hull computed by direct membership tests with the 𝔄-valued pairing of Definition 2.1; plus 58 random λ-QT codes checked against Theorem 3.5's exact index conventions. Run: `python3 -B phase52/verify52.py`.
 - `examples/phase10/phase10_conversion_quotient_check.py` — standalone finite-field/linear-algebra check of the Euclidean conversion quotient on all 23 subspaces of `F_4^1`, `F_4^2`, `F_9^1`, and `F_9^2`; exact finite evidence, not a universal proof.
-- Earlier verification programs and their outputs: `ct1_verification.py`, `ct2_prerequisite_check.py`, `ct2_hull_identity_adjudicator.py`, `CT2_INDEPENDENT_VERIFICATION.py`, `CT3_INDEPENDENT_VERIFICATION.py`, `CT3_PHASE2C_REAUDIT.py`, `phase1b_hostile_checks.py`, `PHASE_2D_TARGETED_CHECK.py`, `PHASE_2E_ADJUDICATION.py`, `pilot_audit.py`, `pilot_verification.py` (outputs alongside).
+- Earlier verification programs and their historical outputs: `ct1_verification.py`, `ct2_prerequisite_check.py`, `ct2_hull_identity_adjudicator.py`, `CT2_INDEPENDENT_VERIFICATION.py`, `CT3_INDEPENDENT_VERIFICATION.py`, `CT3_PHASE2C_REAUDIT.py`, `phase1b_hostile_checks.py`, `PHASE_2D_TARGETED_CHECK.py`, `PHASE_2E_ADJUDICATION.py`, `pilot_audit.py`, `pilot_verification.py`. Superseded output logs are in `archive/`; see `archive/README.md`.
 
 ### Key audit documents (most recent first)
 - `examples/phase10/PHASE10_AUDIT_REPORT.md` — scoped Euclidean EAQECC/trace/encoder audit, corrections, final hashes, and reproducibility results.
@@ -58,7 +63,7 @@ This repository contains the complete research record, the manuscript (LaTeX sou
 - `PHASE_5_1_SCOPE_CLOSURE.md` — Phase 5.1: proof of Theorem 3.5 written out; the verified 𝔽₂₇ counterexample to the old Γ-form (σ² ≠ id); correction list E14a–E19; theorem status table.
 - `PHASE_5_SUPERVISOR_REVIEW.md` — Phase 5 defect record (C1–C12, all applied).
 - `AUTHOR_CONFIRMATION_ITEMS.md`, `SUBMISSION_READINESS_CHECKLIST.md` — historical administrative records retained for provenance, not current Phase 10 approval.
-- `REFERENCE_AUDIT_PHASE4.md`, `PHASE_4_SUPERVISOR_REPORT.md`, `PHASE_4_COMPILATION_LOG.txt` — Phase 4 reference and compilation records.
+- `REFERENCE_AUDIT_PHASE4.md`, `PHASE_4_SUPERVISOR_REPORT.md`, and `archive/PHASE_4_COMPILATION_LOG.txt` — Phase 4 reference and historical compilation records.
 - `MAIN_THEOREMS_DRAFT.md`, `CT2_FULL_PROOFS.md`, `manuscript_core_sections_2-4.tex` — historical proof drafts (dated Phase 5.1 notes appended).
 - Earlier phase records: `PHASE_0*`–`PHASE_3_*`, `CT1_*`, `CT2_*`, `CT3_*`, `LITERATURE_AUDIT.md`, `NOVELTY_GATE.md`, `CONTRIBUTION_AND_NOVELTY_STATEMENT.md`, `RESEARCH_GAP_ANALYSIS.md`, and planning documents — complete provenance of the project.
 
@@ -76,7 +81,7 @@ This repository contains the complete research record, the manuscript (LaTeX sou
 
 ### Complete package and author-input records
 - `PACKAGE_MANIFEST.txt` — current canonical-build metadata and the single final release asset, `skew_twist_paper_package.zip`.
-- The final `current-paper-package` release contains exactly one asset, `skew_twist_paper_package.zip`; its run-specific tag and direct download URL are reported by the workflow. The ZIP contains the PDF compiled from the exact fix commit, not either historical reference PDF.
+- The final Phase B `current-paper-package` release contains exactly one asset, `skew_twist_paper_package.zip`; its run-specific tag and direct download URL are reported by the workflow. The ZIP contains the PDF compiled from the exact Phase B commit, not either historical reference PDF.
 - `submission/latex_source_flat.zip` — historical flat editable LaTeX source archive; it is not regenerated by this fix.
 - `submission/AUTHOR_CONFIRMATION_FORM.md` — Phase 15 fill-in form covering all 14 outstanding items with **AUTHOR TO CONFIRM** markers.
 - `submission/author_confirmation_register.md` — the original Phase 14 register; every open item remains marked **AUTHOR INPUT REQUIRED**.
@@ -91,12 +96,19 @@ This repository contains the complete research record, the manuscript (LaTeX sou
 ## Quick start
 
 ```
-python3 -B verify_all.py     # deterministic finite checks; expect 36/36 PASS
-python3 -B phase52/verify52.py  # independent F₂₇ audit; exit 0 (known non-QT NONE diagnostic)
-python3 -B examples/phase10/phase10_conversion_quotient_check.py  # 23-subspace conversion check
-python3 -B examples/phaseA/phaseA_verify.py  # 35 rows; expect ROWS_PASS=35, ROWS_FAIL=0
-python3 -B examples/phaseA/phaseA_make_tables.py  # 16 main + 9 printed supplementary rows
-python3 -B build/assemble.py    # regenerate main_research_paper.tex and check inventories
+python3 -B reproduce_all.py  # documented entry point; expect SCRIPTS_PASS=7, SCRIPTS_FAIL=0
+```
+
+For individual checks, the entry point runs:
+
+```
+python3 -B verify_all.py     # 36/36 checks
+python3 -B examples/phaseA/phaseA_verify.py  # 35/35 rows
+python3 -B examples/phaseA/phaseA_make_tables.py  # 25 printed cases
+python3 -B build/assemble.py    # regenerate manuscript and check inventories
+python3 -B examples/phaseA/phaseA_table_check.py  # 6/6 tables against CSV
+python3 -B phase52/verify52.py  # independent F₂₇ audit; exit 0
+python3 -B examples/phase10/phase10_conversion_quotient_check.py  # 23/23 subspaces
 ```
 
 Repository: `github.com/arunyadav0307-stack/Skew-Twist`, branch `arena/fbca6d70-skew-twist`.
