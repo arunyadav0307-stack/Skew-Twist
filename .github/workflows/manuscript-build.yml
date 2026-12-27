@@ -57,3 +57,20 @@ jobs:
             ${{ runner.temp }}/phase18-output/
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Report validation metadata in run annotations
+        if: always()
+        run: |
+          output_dir="$RUNNER_TEMP/phase18-output"
+          if [[ -f "$output_dir/build-status.txt" ]]; then
+            grep -E '^(STATUS|COMPLETED_PASSES|GENERATED_PAGES|REFERENCE_PAGES|GENERATED_PAGE_SIZE|REFERENCE_PAGE_SIZE)=' "$output_dir/build-status.txt" \
+              | while IFS= read -r line; do printf '::notice::%s\n' "$line"; done || true
+          fi
+          if [[ -f "$output_dir/pdf-sha256.txt" ]]; then
+            pdf_hash=$(awk '{print $1}' "$output_dir/pdf-sha256.txt")
+            printf '::notice::Generated PDF SHA-256: %s\n' "$pdf_hash"
+          fi
+          if [[ -f "$output_dir/pdfinfo.txt" ]]; then
+            grep -E '^(Pages|Page size|File size|PDF version):' "$output_dir/pdfinfo.txt" \
+              | while IFS= read -r line; do printf '::notice::PDF %s\n' "$line"; done || true
+          fi
