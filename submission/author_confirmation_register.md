@@ -1,6 +1,6 @@
-# Author confirmation register — Phase 14
+# Author confirmation register — Phase 14 (carried into Phase 15)
 
-**Status: AUTHOR INPUT REQUIRED for every open item below.**  The supplied author names, order, affiliations, and email addresses are already applied in the manuscript and title-page source.  No postal address, coauthor consent or signature, funding source, conflict detail, ethics approval, author contribution, ORCID identifier, or other unsupported fact has been invented.
+**Status: AUTHOR INPUT REQUIRED for every open item below.**  The Phase 15 fill-in form is [`AUTHOR_CONFIRMATION_FORM.md`](AUTHOR_CONFIRMATION_FORM.md); it uses **AUTHOR TO CONFIRM** markers for the same 14 open items. The supplied author names, order, affiliations, and email addresses are already applied in the manuscript and title-page source.  No postal address, coauthor consent or signature, funding source, conflict detail, ethics approval, author contribution, ORCID identifier, or other unsupported fact has been invented.
 
 | Status | Open fact or decision | Required action before journal upload |
 |---|---|---|
@@ -18,3 +18,5 @@
 | AUTHOR INPUT REQUIRED | Copyright permissions | Confirm whether any third-party excerpt requires permission and obtain it if necessary. No permission is asserted. |
 | AUTHOR INPUT REQUIRED | Declarations-tool Word document | Complete the Elsevier declarations tool and upload its resulting .doc/.docx file. The official guide says author signatures are not required; this Markdown draft is not a substitute. |
 | AUTHOR INPUT REQUIRED | Publication and APC choice | Choose subscription or open access and confirm the applicable APC/funding arrangement. The journal lists USD 3240 excluding taxes; any personalized amount remains unverified. |
+
+The Phase 15 technical and artifact record is [`examples/phase15/PHASE15_FINALIZATION_REPORT.md`](../examples/phase15/PHASE15_FINALIZATION_REPORT.md).

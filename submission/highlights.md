@@ -1,6 +1,6 @@
 # Article highlights
 
-Source: `main_research_paper.tex` (current Phase 14 submission version).
+Source: `main_research_paper.tex` (current Phase 15 submission version; highlight text unchanged).
 
 - Mixed-alphabet κ-Galois pairing with a coupling form
 - Hull dimension via coupling-inclusive Gram rank

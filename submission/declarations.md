@@ -1,12 +1,12 @@
-# Declaration draft — *Finite Fields and Their Applications* — Phase 14
+# Declaration draft — *Finite Fields and Their Applications* — Phase 15
 
 **Status: DRAFT — AUTHOR INPUT REQUIRED.  This is not the Elsevier declarations-tool Word document and has not been submitted.**
 
 The [journal Guide for Authors](https://www.sciencedirect.com/journal/finite-fields-and-their-applications/publish/guide-for-authors) states that the declarations tool should always be completed and that its resulting Word document should be uploaded.  The corresponding author must complete that tool; no portal or declarations-tool action has been performed here.
 
-## Confirmed identifying information
+## Supplied identifying information (applied for author review)
 
-The following supplied details are applied in the manuscript and title-page source:
+The following supplied details are applied in the manuscript and title-page source and are reproduced for review, not newly confirmed:
 
 - Authors, in order: **Arun Kumar Yadav** and **Vipin Gupta**.
 - Affiliations: School of Basic and Applied Sciences, K.R. Mangalam University, Gurugram; Department of Mathematics, Gurugram University, Gurugram.
@@ -37,4 +37,4 @@ Full postal addresses and the corresponding-author designation remain **AUTHOR I
 
 The corresponding author must complete the [Elsevier declarations tool](https://declarations.elsevier.com/) and upload its resulting `.doc` or `.docx` file at the journal’s file-upload step.  This Markdown draft records the review status only and does not assert any unconfirmed declaration.
 
-See [`author_confirmation_register.md`](author_confirmation_register.md) for the complete open-item register.
+See [`author_confirmation_register.md`](author_confirmation_register.md) for the complete open-item register and [`AUTHOR_CONFIRMATION_FORM.md`](AUTHOR_CONFIRMATION_FORM.md) for the Phase 15 fill-in fields and **AUTHOR TO CONFIRM** markers. The Phase 15 technical record is [`examples/phase15/PHASE15_FINALIZATION_REPORT.md`](../examples/phase15/PHASE15_FINALIZATION_REPORT.md).

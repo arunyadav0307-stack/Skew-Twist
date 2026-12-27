@@ -1,26 +1,27 @@
-# Phase 14 final submission status
+# Phase 15 final submission status
 
-**Submission readiness verdict: READY AFTER AUTHOR REVIEW.**  Phase 14 is complete.  No manuscript has been submitted to the journal, PR #1 has not been merged, and Phase 15 has not been started.
+**Submission readiness verdict: READY FOR AUTHOR CONFIRMATION.**  Phase 15 is an author-input and package-finalization review, not journal submission.  No manuscript has been submitted to the journal and PR #1 has not been merged.
 
-## Phase 14 repository review
+The fill-in form is [`AUTHOR_CONFIRMATION_FORM.md`](AUTHOR_CONFIRMATION_FORM.md).  The complete Phase 15 verification, artifact, and author-action record is [`examples/phase15/PHASE15_FINALIZATION_REPORT.md`](../examples/phase15/PHASE15_FINALIZATION_REPORT.md).
 
-- Review start: branch `arena/fbca6d70-skew-twist`, local and remote HEAD `8e330a7c6087ac97b78a58583373f9db73996777`, clean worktree.
-- PR #1: https://github.com/arunyadav0307-stack/Skew-Twist/pull/1 — open and unmerged.
-- The current submission package is under `submission/`; Phase 0–12 audit evidence and historical source records are preserved.
-- No new mathematical results, theorem statements, proofs, definitions, notation, or parameter claims were introduced.  The main manuscript source, main PDF, and flat source ZIP were not changed during Phase 14.
-- The standalone title-page layout was corrected without changing the main manuscript: the duplicate abstract/keywords were removed from that separate file and remain in `main_research_paper.tex` and `submission/abstract_keywords.md`.
+## Phase 15 repository review
+
+- Branch: `arena/fbca6d70-skew-twist`; the Phase 14 base was remote commit `b6f9d01378d759244dee1f928581a4811679367c`.
+- PR #1: https://github.com/arunyadav0307-stack/Skew-Twist/pull/1 — open and unmerged at the start of Phase 15.
+- The initial local checkout had a stale grafted HEAD and an index that did not describe the worktree.  A fetch restored the remote commit; nine missing remote-tracked files under the platform-excluded `build/` directory were restored from that commit without overwriting existing files.  A mixed HEAD/index reset then made the checkout clean.  All 208 remote-tracked files were verified byte-for-byte against the worktree; there were no extra unignored files or content mismatches.
+- Phase 15 created the author form and finalization report and updated administrative submission documents.  It did not change theorem statements, proof bodies, definitions, notation, parameter claims, the main manuscript source, either PDF, or the flat source ZIP.  No broad mathematical novelty audit was started.
 
 ## Author confirmation and declarations
 
-The supplied author names, order, affiliations, and email addresses are applied in the manuscript and title-page source.  The existing corresponding-author designation is retained for review but is **AUTHOR INPUT REQUIRED**.
+The supplied author names, order, affiliations, and email addresses are applied in the manuscript and title-page source for author review.  The existing corresponding-author designation is retained for review but is **AUTHOR INPUT REQUIRED**.
 
-[`submission/author_confirmation_register.md`](author_confirmation_register.md) marks every unresolved fact or decision **AUTHOR INPUT REQUIRED**, including:
+[`AUTHOR_CONFIRMATION_FORM.md`](AUTHOR_CONFIRMATION_FORM.md) covers all 14 Phase 14 outstanding items with exact required information, rationale, fill-in fields, and **AUTHOR TO CONFIRM** markers.  [`author_confirmation_register.md`](author_confirmation_register.md) retains the original register with every open item marked **AUTHOR INPUT REQUIRED**, including:
 
 - corresponding-author designation/current contact details and full postal addresses;
 - all-author approval of the exact version and any required consent/signatures;
 - originality, no concurrent submission, responsible-authority approval, funding, competing interests, ethics, CRediT/acknowledgements, data/code Option C, generative-AI wording, conditional ORCID/addresses, copyright permissions, declarations-tool output, and publication/APC choice.
 
-[`submission/declarations.md`](declarations.md) is now a formal **draft declaration document**, not a fabricated declaration.  It records the confirmed identifying information and flags every unconfirmed declaration for approval.  The official journal guide says the declarations tool should always be completed and its resulting `.doc`/`.docx` file uploaded; that tool and Word output remain **AUTHOR INPUT REQUIRED**.
+[`declarations.md`](declarations.md) is a formal **draft declaration document**, not a fabricated declaration.  It records supplied identifying information and flags every unconfirmed declaration for approval.  The official journal guide says the declarations tool should always be completed and its resulting `.doc`/`.docx` file uploaded; that tool and Word output remain **AUTHOR INPUT REQUIRED**.  This Markdown draft is not a substitute.
 
 ## Standard LaTeX source bundle
 
@@ -28,14 +29,14 @@ The supplied author names, order, affiliations, and email addresses are applied 
 
 - Exactly three flat members: `main_research_paper.tex`, `elsarticle.cls`, and `elsarticle-num.bst`.
 - No nested folders, generated logs, local `t1cmr.fd`, or compile-modified class are included.
-- The archived TeX is byte-identical to `main_research_paper.tex`; the archived class is byte-identical to `source_paper/elsarticle.cls`.
+- The archived TeX is byte-identical to `main_research_paper.tex`; the archived class and bibliography style are byte-identical to their `source_paper/` counterparts.
 - There are no external figures, tables, or input files required by the current manuscript.
 
-**Standard compilation status: UNVERIFIED / NOT SUCCESSFUL IN THIS SANDBOX.**  Native `pdflatex`, `latex`, `xelatex`, `lualatex`, `tectonic`, `kpsewhich`, and `tlmgr` are unavailable, and no full standard TeX Live installation is available.  An attempted offline WebAssembly route could not download its release assets because the redirect hosts are blocked.
+**Standard compilation status: UNVERIFIED / NOT SUCCESSFUL IN THIS SANDBOX.**  Native `pdflatex`, `latex`, `xelatex`, `lualatex`, `tectonic`, `kpsewhich`, and `tlmgr` are unavailable, and no full standard TeX Live installation is available.  The current workspace contains the tracked JS harness but not the ignored full TeX tree/worker needed for a valid clean compilation run.
 
-A clean extraction into `/tmp/phase14_clean_zip_test` and three harness passes returned exit 0, but the final log contains **64 `!` error lines** and an invalid **13-page, 247,710-byte PDF**.  That output was rejected and is not supplied as the manuscript PDF.  The pass logs also contain `kpathsea: pipe(): Function not implemented` while attempting font generation.
+The Phase 14 clean-extraction diagnostic is retained as a limitation, not as a successful Phase 15 compile.  Three harness passes returned exit 0, but the final log contained **64 `!` error lines** and an invalid **13-page, 247,710-byte PDF**.  That output was rejected and is not supplied as the manuscript PDF.  The pass logs contained `kpathsea: pipe(): Function not implemented` while attempting font generation.
 
-The exact missing EC TFM metrics observed are:
+The exact missing EC TFM metrics observed in that diagnostic were:
 
 ```text
 ecbx1200.tfm  ecit1200.tfm  ecti0600.tfm  ecti0700.tfm  ecti0800.tfm
@@ -45,24 +46,24 @@ ecrm1000.tfm  ecrm1200.tfm  ecrm1728.tfm  ectt1000.tfm  ectt1200.tfm
 
 The old JS tree also lacks `expl3.sty`, `xparse.sty`, `etoolbox.sty`, `endfloat.sty`, and `txfonts.sty`; the unmodified class references some of these only conditionally, so they were not the reported fatal errors.  A full standard TeX Live installation would normally supply the standard packages and EC fonts.  No sandbox-specific font hack was added to the upload ZIP.
 
-The known-good PDF is preserved at `submission/main_research_paper.pdf` and is byte-identical to `main_research_paper.pdf`: **30 pages**, rendered with the repository’s documented local AE/font workaround.  It is not represented as a clean standard-TeX-Live compilation.
+The known-good PDF is preserved at `submission/main_research_paper.pdf` and is byte-identical to `main_research_paper.pdf`: **30 pages**, rendered with the repository’s documented local AE/font workaround.  It is not represented as a clean standard-TeX-Live compilation.  The Phase 14 standalone title-page test was a temporary one-page layout check only, not a standard TeX Live result; Phase 15 did not claim a new compile.
 
-The revised standalone `submission/title_page.tex` was tested separately with the same temporary local workaround: **one page, zero error lines**, with both authors and both email addresses present.  This is a layout check only, not a standard TeX Live compilation claim.
+## Package inventory and requirements
 
-## Final package review
-
-| Item | Phase 14 status |
+| Item | Phase 15 status |
 |---|---|
-| `main_research_paper.tex` | Final editable source; assembler reproduction passed; 1,673 lines, 48 labels, 28 bibliography entries. |
-| `main_research_paper.pdf` | Known-good local render; 30 pages; content checks passed. |
+| `main_research_paper.tex` | Final editable source; assembler reproduction passed; 1,673 lines, 48 unique labels, 28 bibliography entries. |
+| `main_research_paper.pdf` | Known-good local render; strict PDF read passed; 30 pages. |
 | `submission/main_research_paper.pdf` | Byte-identical separate tested PDF for the package. |
-| `submission/title_page.tex` | Revised one-page standalone layout; supplied title/authors/affiliations/emails present.  Full postal addresses and corresponding-author confirmation remain **AUTHOR INPUT REQUIRED**. |
+| `submission/title_page.tex` | Supplied title/authors/affiliations/emails present; full postal addresses and corresponding-author confirmation remain **AUTHOR INPUT REQUIRED**. |
 | `submission/cover_letter.md` | Draft, not sent; date, corresponding-author details, postal address, and factual confirmations are marked **AUTHOR INPUT REQUIRED**. |
 | `submission/highlights.md` | Five bullets; counts 52/47/49/56/63, all ≤85 characters. |
-| `submission/abstract_keywords.md` | Current manuscript abstract and six keywords; rendered abstract is 215 words. |
-| `submission/declarations.md` | Formal declaration draft; unconfirmed items flagged **AUTHOR INPUT REQUIRED**.  Declarations-tool Word document remains open. |
-| `submission/author_confirmation_register.md` | Phase 14 register; every open item marked **AUTHOR INPUT REQUIRED**. |
-| `submission/submission_checklist.md` | Updated Phase 14 requirements and verification checklist. |
+| `submission/abstract_keywords.md` | Current manuscript abstract and six keywords; rendered abstract is 215 words. Final keyword/portal metadata remains **AUTHOR INPUT REQUIRED**. |
+| `submission/declarations.md` | Formal declaration draft; unconfirmed items flagged **AUTHOR INPUT REQUIRED**. Declarations-tool Word document remains open. |
+| `submission/author_confirmation_register.md` | Original Phase 14 register; every open item marked **AUTHOR INPUT REQUIRED**. |
+| `submission/AUTHOR_CONFIRMATION_FORM.md` | New Phase 15 form; all 14 items have **AUTHOR TO CONFIRM** markers and fill-in fields. |
+| `submission/submission_checklist.md` | Phase 15 requirements and verification checklist. |
+| `examples/phase15/PHASE15_FINALIZATION_REPORT.md` | Phase 15 verification results, updates, artifact state, and exact author actions. |
 | `submission/latex_source_flat.zip` | Flat structural package passed; standard compilation remains unverified as detailed above. |
 
 No figures, tables, tabular environments, or included artwork are referenced by the current manuscript, so no artwork upload is indicated.  LaTeX source must be uploaded as source files, not as supplemental material.
@@ -85,13 +86,13 @@ d956a5062424f597dbd4569ec526e2ed9fa75ec5efbbcf4463ab431219bea564
 
 ## Official journal requirements
 
-Official sources re-checked during Phase 14:
+Official sources reviewed for this package:
 
 - [Journal Guide for Authors](https://www.sciencedirect.com/journal/finite-fields-and-their-applications/publish/guide-for-authors)
 - [Elsevier LaTeX instructions](https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions)
 - [Elsevier declarations tool](https://declarations.elsevier.com/)
 
-| Requirement | Phase 14 status |
+| Requirement | Phase 15 status |
 |---|---|
 | Editable manuscript source plus PDF | **Prepared:** TeX and separate known-good PDF are present; clean standard compilation is unverified. |
 | Flat LaTeX source archive with non-TeX-Live dependencies | **Structurally prepared:** three flat members and class/style included; no sandbox font hack included. |
@@ -104,27 +105,28 @@ Official sources re-checked during Phase 14:
 | Open access/subscription and APC | **AUTHOR INPUT REQUIRED:** author choice and funding arrangement remain open. |
 | Portal metadata and upload | **NOT PERFORMED:** authorized corresponding author must complete them. |
 
-## Verification results
+## Phase 15 verification results
 
-- `python3 -B verify_all.py`: **36/36 PASS**.
-- Phase 5 regime-A closure check: **PASS**.
-- Phase 6 independent F9 check: **PASS**.
-- Phase 7 slot-symmetry check: **PASS**.
-- Phase 10 conversion quotient check: **PASS**, 23 subspaces.
+- `python3 -B verify_all.py`: exit **0**, **36/36 PASS**.
+- Phase 5 regime-A closure check: exit **0**, **PASS**.
+- Phase 6 independent F9 check: exit **0**, **PASS**.
+- Phase 7 slot-symmetry check: exit **0**, **PASS**.
+- Phase 10 conversion quotient check: exit **0**, **PASS**, 23 subspaces.
 - `phase52/verify52.py`: exit **0**, with the known non-QT `NONE` diagnostic retained.
 - Assembler reproduction from the repository and a relocated copy: **byte-identical**, 48 unique labels, no missing/uncited keys.
-- PDF copies match; abstract, keywords, highlights, author emails, and flat ZIP contents checked.
+- Citation/label check: 48 unique labels, 122 references with no undefined targets, 28 bibliography entries and 28 cited keys with no mismatches.
+- PDF copies match; strict PDF reading found 30 pages and extractable text on every page; abstract, keywords, highlights, author emails, and flat ZIP contents checked.
 - These are finite checks, not new universal proofs or claims of priority, records, optimality, or novelty.
 
 ## Remaining author actions
 
-1. Complete every **AUTHOR INPUT REQUIRED** item in `submission/author_confirmation_register.md`, including full postal addresses and corresponding-author/all-author approvals.
+1. Complete every item in [`AUTHOR_CONFIRMATION_FORM.md`](AUTHOR_CONFIRMATION_FORM.md), including full postal addresses and corresponding-author/all-author approvals; the register retains **AUTHOR INPUT REQUIRED** markers.
 2. Complete the Elsevier declarations tool and upload its resulting Word document; approve the declaration draft rather than treating it as confirmed.
 3. Verify the public research-data/code link and any required repository/deposit/DOI details after the final branch push.
 4. Compile `submission/latex_source_flat.zip` with a full standard TeX Live installation and inspect the resulting PDF; the 15 missing EC metrics above are the observed sandbox limitation.
-5. Complete spelling/grammar review, residual LaTeX-warning review, and remaining bibliography DOI/preprint checks.
+5. Complete spelling/grammar review, residual LaTeX-warning review, final keyword/portal metadata confirmation, and remaining bibliography DOI/preprint checks.
 6. Choose subscription/open access and confirm APC responsibility, then enter metadata and upload only through the authorized corresponding author.
 
 ## Git and PR record
 
-The Phase 14 review began at commit `8e330a7c6087ac97b78a58583373f9db73996777`.  Phase 14 commit/push identifiers and remote verification are recorded in PR #1 and the final response.  PR #1 must remain unmerged unless separately authorized.  No journal submission is claimed.
+The Phase 15 change is based on `b6f9d01378d759244dee1f928581a4811679367c` and is limited to the intended Phase 15 administrative files.  It must be committed and pushed only to `arena/fbca6d70-skew-twist`; no force-push, PR merge, or journal submission is authorized.  After the push, local HEAD, remote HEAD, and PR #1 `headRefOid` are to be checked for equality; the exact final identifiers and clean-worktree result are recorded in the final verification response and the Phase 15 report.

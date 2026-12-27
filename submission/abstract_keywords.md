@@ -1,6 +1,6 @@
-# Abstract and keywords — Phase 14
+# Abstract and keywords — Phase 15
 
-Source: `main_research_paper.tex` (current submission version).  The abstract below is extracted from the generated manuscript; the compiled PDF text contains **215 whitespace-delimited words**, below the journal’s 250-word limit.
+Source: `main_research_paper.tex` (current Phase 15 submission version; mathematical content unchanged).  The abstract below is extracted from the generated manuscript; the compiled PDF text contains **215 whitespace-delimited words**, below the journal’s 250-word limit.
 
 ## Abstract
 
@@ -42,4 +42,4 @@ is made.
 - 94B15
 - 11T71
 
-The six keywords and three MSC entries are reproduced from the manuscript.  The author should confirm the final keyword wording and submission-system metadata.
+The six keywords and three MSC entries are reproduced from the manuscript.  Final keyword wording and submission-system metadata are **AUTHOR INPUT REQUIRED**; the corresponding author must confirm them in the portal. See [`AUTHOR_CONFIRMATION_FORM.md`](AUTHOR_CONFIRMATION_FORM.md), item 14.
