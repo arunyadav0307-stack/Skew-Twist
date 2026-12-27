@@ -16,6 +16,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+VERIFICATION = (HERE / "phaseA_verification.txt").read_text()
+assert "ROWS_PASS=35" in VERIFICATION and "ROWS_FAIL=0" in VERIFICATION
+assert "TOTAL_ROWS=35" in VERIFICATION
 with (HERE / "phaseA_recomputed.csv").open(newline="") as stream:
     ROWS = list(csv.DictReader(stream))
 BY_ID = {row["id"]: row for row in ROWS}

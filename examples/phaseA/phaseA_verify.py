@@ -131,11 +131,10 @@ class GF:
 
 
 FIELDS = {
-    "F2": GF("F2", 2, 1, None),
-    "F3": GF("F3", 3, 1, None),
-    "F4": GF("F4", 2, 2, (1, 1, 1)),
-    "F9": GF("F9", 3, 2, (1, 0, 1)),
+    name: GF(name, int(spec["p"]), int(spec["m"]), spec["modpoly"])
+    for name, spec in CATALOG["fields"].items()
 }
+assert set(FIELDS) == {"F2", "F3", "F4", "F9"}
 for field in FIELDS.values():
     field.check()
 
@@ -354,7 +353,7 @@ def forms(F: GF, n: int, x, y, kappa: int):
 
 
 def gray_weight(vector) -> int:
-    return sum(not FIELDS["F2"].is_zero(element) for element in vector)
+    return sum(any(coefficient != 0 for coefficient in element) for element in vector)
 
 
 def vectors_of_weight(F: GF, ncols: int, weight: int):
@@ -375,7 +374,7 @@ def quantum_certificate(F: GF, basis, dual, ncols: int, K: int):
     A vector is logical precisely when it lies in the Euclidean dual but not
     in the code.  Testing every vector of increasing weight therefore proves
     both the lower bound (no earlier logical vector) and the upper bound (the
-    exhibited witness).  K=0 is handled by a dimension/span equality check.
+    exhibited witness).  K=0 is handled by a dual-containment span check.
     """
     if K == 0:
         # K=0 says E^perp is contained in E; it does not require the dual to
@@ -580,7 +579,10 @@ def main() -> int:
             failures.append((identifier, error))
             emit(f"{identifier}: FAIL: {type(error).__name__}: {error}")
     emit("FIELD_ARITHMETIC=PASS (F2, F3, F4, F9)")
-    emit("SHIFT_CHECKS=PASS (basis checks for all; exhaustive codeword checks when <=1000 codewords)")
+    if failures:
+        emit("SHIFT_CHECKS=SEE ROW FAILURES ABOVE")
+    else:
+        emit("SHIFT_CHECKS=PASS (basis checks for all; exhaustive codeword checks when <=1000 codewords)")
     emit(f"ROWS_PASS={len(results)}")
     emit(f"ROWS_FAIL={len(failures)}")
     emit(f"TOTAL_ROWS={len(IDS)}")
