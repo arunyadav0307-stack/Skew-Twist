@@ -1,6 +1,6 @@
 # Author action required — Phase 21
 
-**Current status: 14 of 14 items remain unresolved for the current exact manuscript/package.** No author approval, declaration, funding detail, competing-interest statement, ethics determination, ORCID, data deposit, permission, or publication choice has been inferred or supplied by this phase.
+**Current status: 14 of 14 items remain unresolved for the current exact manuscript/package.** No author approval, declaration, funding detail, competing-interest statement, ethics determination, ORCID, data deposit, permission, or publication choice has been inferred or supplied by this phase. The Phase 22 editable checklist is [`submission/AUTHOR_INPUT_CHECKLIST.md`](submission/AUTHOR_INPUT_CHECKLIST.md); every row remains `PENDING`.
 
 ## Preserved details and provenance
 

@@ -4,9 +4,10 @@
 
 This repository contains the complete research record, the manuscript (LaTeX source + compiled PDF), the bibliography, the build script, and all verification programs and audit documents for the project on κ-Galois hulls of λ-quasi-twisted (λ-QT) codes over the mixed alphabet 𝔄 = 𝔽 × D, D = 𝔽[v]/⟨v²⟩, with applications to entanglement-assisted quantum error-correcting codes (EAQECCs).
 
-## Current status (Phase 21 author confirmation and submission readiness)
+## Current status (Phase 22 exact PDF audit and submission hold)
 
-- See `AUTHOR_ACTION_REQUIRED.md` and `examples/phase21/PHASE21_AUTHOR_CONFIRMATION_AND_READINESS.md`. The Phase 18 hosted clean build passed, and the exact original artifact was recovered remotely with matching SHA-256 metadata. All 14 author-input items and independent page-by-page visual review remain open. No journal submission has been made; PR #1 remains open and unmerged.
+- See `examples/phase22/PHASE22_FINAL_PDF_VISUAL_AUDIT.md` and `submission/AUTHOR_INPUT_CHECKLIST.md`. Hosted CI run `52043472046` retrieved the exact release asset, verified its expected SHA-256, and rendered 30 pages; its automated checks reported no flags. Arena could not retrieve the CI artifact, so **0/30 pages have been visually inspected**. All 14 author-input items remain pending. No journal submission has been made; PR #1 remains open and unmerged.
+- The Phase 21 author/readiness record is retained at `examples/phase21/PHASE21_AUTHOR_CONFIRMATION_AND_READINESS.md`.
 
 ## Historical status (Phase 16 final author review and submission gate)
 

@@ -1,6 +1,6 @@
 # Phase 16 final submission status
 
-> **Phase 21 current status:** See `../examples/phase21/PHASE21_AUTHOR_CONFIRMATION_AND_READINESS.md` and `../AUTHOR_ACTION_REQUIRED.md`. The Phase 18 hosted clean build passed and the exact original artifact was recovered remotely with matching SHA-256 metadata. Independent visual review and all 14 author-input items remain open. The Phase 16 verdict below is retained as historical; no journal submission has occurred.
+> **Phase 22 current status:** See `../examples/phase22/PHASE22_FINAL_PDF_VISUAL_AUDIT.md` and `AUTHOR_INPUT_CHECKLIST.md`. Hosted CI run `52043472046` verified the exact release PDF hash and rendered 30 pages, but Arena could not retrieve the artifact; independent visual review (0/30 pages) and all 14 author-input items remain open. The Phase 16 verdict below is retained as historical; no journal submission has occurred.
 
 **Submission readiness verdict: HOLD — TECHNICAL ISSUE.**  Phase 16 is a final author-input and submission-gate review, not journal submission.  Clean standard-TeX-Live compilation remains unresolved.  No manuscript has been submitted to the journal and PR #1 has not been merged.
 
