@@ -1416,6 +1416,203 @@ Gray distance $2$ are regenerated in \texttt{verify\_all.py}, section C
 (checks C1--C3); $d_{Q}=1$ also follows from Proposition~\ref{prop:purev}.
 \end{proof}
 
+% BEGIN PHASE A CONSOLIDATED TABLES
+\noindent Table~\ref{tab:consolidated-code-parameters} below collects the seven manuscript pairing cases and nine additional computed examples.  The computational field conventions are \(\F_{9}=\F_{3}[t]/\langle t^{2}+1\rangle\), with elements \(a+bt\) and register code \(a+3b\) (so code \(3\) is \(t\), and code \(4\) is \(1+t\)), and \(\F_{4}=\F_{2}[\alpha]/\langle\alpha^{2}+\alpha+1\rangle\), with elements \(a+b\alpha\) and register code \(a+2b\).  The table uses these polynomial names elementwise; a genuine \(\lambda=1\) remains \(1\).
+
+Regime (A/B/C) is determined by \(f=x^{n}-\lambda\): A means that \(f\) is irreducible; B means that \(f\) is squarefree reducible (\(\gcd(f,f')=1\)); and C means that \(f\) has a repeated factor (\(\gcd(f,f')\) is nonconstant).  The classical rank column uses only the stacked matrix \(\widetilde\Gamma=(\Gamma_{1}^{\mathsf T}\mid\Gamma_{2}^{\mathsf T}\mid\Gamma_{3}^{\mathsf T})\), and \(\operatorname{rank}(\widetilde\Gamma)=k-\dim h_{\kappa}\), with hull dimension taken over the field.
+
+\begin{table}[!htbp]
+\centering
+\caption{Classical parameters for seven manuscript pairing cases and nine additional computed examples.}
+\label{tab:consolidated-code-parameters}
+{\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccccc ccc@{}}
+\hline
+ID & $\F_q$ & $n$ & $\lambda$ & $\kappa$ & $k$ & Regime & $\operatorname{rank}(\widetilde\Gamma)$ & $\dim h_\kappa$ & $d_A$ & $d_{\mathrm{Gray}}$ \\
+\hline
+\texttt{M01} & \(\F_{9}\) & 1 & \(1\) & 0 & 1 & A & 1 & 0 & 2 & 2 \\
+\texttt{M02} & \(\F_{9}\) & 1 & \(1\) & 0 & 1 & A & 1 & 0 & 1 & 2 \\
+\texttt{M03a}$^{\dagger}$ & \(\F_{4}\) & 2 & \(1\) & 0 & 3 & C & 0 & 3 & 2 & 2 \\
+\texttt{M03b}$^{\dagger}$ & \(\F_{4}\) & 2 & \(1\) & 1 & 3 & C & 0 & 3 & 2 & 2 \\
+\texttt{M04} & \(\F_{9}\) & 2 & \(t\) & 0 & 1 & B & 0 & 1 & 2 & 2 \\
+\texttt{M05} & \(\F_{9}\) & 2 & \(t\) & 0 & 3 & B & 2 & 1 & 2 & 2 \\
+\texttt{M06} & \(\F_{9}\) & 2 & \(1\) & 0 & 1 & B & 1 & 0 & 4 & 6 \\
+\texttt{N01} & \(\F_{2}\) & 2 & \(1\) & 0 & 2 & C & 2 & 0 & 3 & 4 \\
+\texttt{N02} & \(\F_{2}\) & 2 & \(1\) & 0 & 2 & C & 0 & 2 & 2 & 2 \\
+\texttt{N03} & \(\F_{2}\) & 3 & \(1\) & 0 & 2 & B & 2 & 0 & 4 & 6 \\
+\texttt{N04} & \(\F_{2}\) & 3 & \(1\) & 0 & 3 & B & 3 & 0 & 4 & 4 \\
+\texttt{N05} & \(\F_{3}\) & 2 & \(1\) & 0 & 2 & B & 1 & 1 & 2 & 2 \\
+\texttt{N06} & \(\F_{3}\) & 2 & \(2\) & 0 & 2 & A & 2 & 0 & 3 & 4 \\
+\texttt{N07} & \(\F_{3}\) & 3 & \(1\) & 0 & 2 & C & 1 & 1 & 4 & 6 \\
+\texttt{N08} & \(\F_{3}\) & 3 & \(2\) & 0 & 3 & C & 3 & 0 & 3 & 5 \\
+\texttt{N09} & \(\F_{3}\) & 3 & \(1\) & 0 & 3 & C & 3 & 0 & 4 & 5 \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Euclidean quantum-conversion parameters for the same 16 cases.}
+\label{tab:consolidated-quantum-parameters}
+{\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc l@{}}
+\hline
+ID & $N$ & $k$ & $c$ & $\dim h_E$ & $K$ & $d_Q$ & EAQECC \\
+\hline
+\texttt{M01} & 3 & 1 & 1 & 0 & 2 & 1 & \([[3,2,1;1]]_9\) \\
+\texttt{M02} & 3 & 1 & 1 & 0 & 2 & 1 & \([[3,2,1;1]]_9\) \\
+\texttt{M03a}$^{\dagger}$ & 6 & 3 & 0 & 3 & 0 & -- & \(K=0\) \\
+\texttt{M03b}$^{\dagger}$ & 6 & 3 & -- & -- & -- & -- & -- \\
+\texttt{M04} & 6 & 1 & 1 & 0 & 5 & 1 & \([[6,5,1;1]]_9\) \\
+\texttt{M05} & 6 & 3 & 3 & 0 & 3 & 1 & \([[6,3,1;3]]_9\) \\
+\texttt{M06} & 6 & 1 & 0 & 1 & 4 & 2 & \([[6,4,2;0]]_9\) \\
+\texttt{N01} & 6 & 2 & 0 & 2 & 2 & 2 & \([[6,2,2;0]]_2\) \\
+\texttt{N02} & 6 & 2 & 2 & 0 & 4 & 2 & \([[6,4,2;2]]_2\) \\
+\texttt{N03} & 9 & 2 & 2 & 0 & 7 & 2 & \([[9,7,2;2]]_2\) \\
+\texttt{N04} & 9 & 3 & 2 & 1 & 5 & 2 & \([[9,5,2;2]]_2\) \\
+\texttt{N05} & 6 & 2 & 1 & 1 & 3 & 2 & \([[6,3,2;1]]_3\) \\
+\texttt{N06} & 6 & 2 & 2 & 0 & 4 & 2 & \([[6,4,2;2]]_3\) \\
+\texttt{N07} & 9 & 2 & 0 & 2 & 5 & 2 & \([[9,5,2;0]]_3\) \\
+\texttt{N08} & 9 & 3 & 1 & 2 & 4 & 2 & \([[9,4,2;1]]_3\) \\
+\texttt{N09} & 9 & 3 & 3 & 0 & 6 & 3 & \([[9,6,3;3]]_3\) \\
+\hline
+\end{tabular}}
+\end{table}
+
+Here \(N=3n\).  For \(\kappa=0\), \(c=\operatorname{rank}(\Gamma_{E})\), \(K=N-2k+c=N-k-\dim h_{E}\), and \(d_{Q}\) is the minimum ordinary Hamming weight in \(E^{\perp}\setminus E\); \(d_{Q}\) is undefined when \(K=0\), and no quantum conversion is asserted for \(\kappa\ne0\).  For a nonzero profile vector \((u\mid d^{0}\mid d^{1})\), \(d_{A}\) minimizes \(\operatorname{wt}(u)+\#\{i:(d^{0}_{i},d^{1}_{i})\ne(0,0)\}\), whereas \(d_{\mathrm{Gray}}\) minimizes ordinary Hamming weight in \(\F^{3n}\).  The dagger marks M03a and M03b, which share a profile code but have different \(\kappa\).
+
+\begin{table}[!htbp]
+\centering
+\caption{Raw generators for the 16 main cases; multiline cells are top-aligned.}
+\label{tab:consolidated-generators}
+{\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l p{0.72\linewidth}@{}}
+\hline
+ID & Raw $S$-module generators \\
+\hline
+\texttt{M01} & \(\bigl((1)\mid(0)\mid(1)\bigr)\) \\
+\texttt{M02} & \(\bigl((0)\mid(1)\mid(1)\bigr)\) \\
+\texttt{M03a}$^{\dagger}$ & \(\begin{gathered}[t]\bigl((1,1)\mid(0,0)\mid(0,0)\bigr)\\[2pt]\bigl((0,0)\mid(1,1)\mid(0,0)\bigr)\\[2pt]\bigl((0,0)\mid(0,0)\mid(1,1)\bigr)\end{gathered}\) \\
+\texttt{M03b}$^{\dagger}$ & \(\begin{gathered}[t]\bigl((1,1)\mid(0,0)\mid(0,0)\bigr)\\[2pt]\bigl((0,0)\mid(1,1)\mid(0,0)\bigr)\\[2pt]\bigl((0,0)\mid(0,0)\mid(1,1)\bigr)\end{gathered}\) \\
+\texttt{M04} & \(\bigl((0,0)\mid(0,0)\mid(2,1+t)\bigr)\) \\
+\texttt{M05} & \(\begin{gathered}[t]\bigl((1,0)\mid(0,0)\mid(2,1+t)\bigr)\\[2pt]\bigl((0,0)\mid(0,0)\mid(2,2+2t)\bigr)\end{gathered}\) \\
+\texttt{M06} & \(\bigl((1,1)\mid(1,1)\mid(1,1)\bigr)\) \\
+\texttt{N01} & \(\bigl((1,0)\mid(0,1)\mid(1,1)\bigr)\) \\
+\texttt{N02} & \(\bigl((1,1)\mid(1,1)\mid(1,0)\bigr)\) \\
+\texttt{N03} & \(\bigl((1,0,1)\mid(1,1,0)\mid(1,1,0)\bigr)\) \\
+\texttt{N04} & \(\bigl((1,0,0)\mid(0,0,1)\mid(1,1,0)\bigr)\) \\
+\texttt{N05} & \(\bigl((1,1)\mid(1,1)\mid(1,0)\bigr)\) \\
+\texttt{N06} & \(\bigl((0,1)\mid(0,1)\mid(1,2)\bigr)\) \\
+\texttt{N07} & \(\bigl((2,1,0)\mid(1,2,0)\mid(1,2,0)\bigr)\) \\
+\texttt{N08} & \(\bigl((0,0,1)\mid(1,2,0)\mid(1,2,0)\bigr)\) \\
+\texttt{N09} & \(\bigl((0,0,1)\mid(1,0,1)\mid(1,2,0)\bigr)\) \\
+\hline
+\end{tabular}}
+\end{table}
+
+Each generator is written \((u\mid d^{0}\mid d^{1})\) in the power basis of \(S\); multiple generators are stacked in one cell.  The element notation is the polynomial notation defined above, not a new numerical parameter convention.
+
+\noindent The full verified register contains 35 cases.  The 16 main rows comprise seven existing manuscript pairing cases and nine additional computed examples.  The other 19 are nine script-only existing witnesses, M07--M15, and ten fixed audit samples, A01--A10.  Tables~\ref{tab:supplementary-classical-parameters} and~\ref{tab:supplementary-quantum-parameters} list those 19 cases, and Table~\ref{tab:supplementary-generators} supplies their raw generators; they are not promoted to additional manuscript examples.  The audit duplicates A01/A06 and A03/A10 remain visible as verified cases but are not counted as distinct canonical codes.
+
+\begin{table}[!htbp]
+\centering
+\caption{Supplementary classical parameters: script-only M07--M15 and audit A01--A10.}
+\label{tab:supplementary-classical-parameters}
+{\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccccc ccc@{}}
+\hline
+ID & $\F_q$ & $n$ & $\lambda$ & $\kappa$ & $k$ & Regime & $\operatorname{rank}(\widetilde\Gamma)$ & $\dim h_\kappa$ & $d_A$ & $d_{\mathrm{Gray}}$ \\
+\hline
+\texttt{M07} & \(\F_{9}\) & 2 & \(t\) & 0 & 5 & B & 4 & 1 & 1 & 1 \\
+\texttt{M08} & \(\F_{9}\) & 2 & \(t\) & 0 & 1 & B & 1 & 0 & 2 & 2 \\
+\texttt{M09} & \(\F_{9}\) & 2 & \(1\) & 0 & 2 & B & 0 & 2 & 1 & 1 \\
+\texttt{M10} & \(\F_{4}\) & 1 & \(1\) & 0 & 1 & A & 0 & 1 & 1 & 1 \\
+\texttt{M11} & \(\F_{9}\) & 2 & \(t\) & 0 & 1 & B & 0 & 1 & 2 & 2 \\
+\texttt{M12} & \(\F_{4}\) & 2 & \(1\) & 0 & 1 & C & 0 & 1 & 2 & 2 \\
+\texttt{M13} & \(\F_{9}\) & 1 & \(1\) & 0 & 1 & A & 1 & 0 & 2 & 2 \\
+\texttt{M14} & \(\F_{9}\) & 1 & \(1\) & 0 & 2 & A & 2 & 0 & 1 & 1 \\
+\texttt{M15} & \(\F_{9}\) & 1 & \(1\) & 0 & 3 & A & 3 & 0 & 1 & 1 \\
+\texttt{A01} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 1 & 1 \\
+\texttt{A02} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 1 & 1 \\
+\texttt{A03} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 0 & 2 & 1 & 1 \\
+\texttt{A04} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 2 & 2 \\
+\texttt{A05} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 2 & 2 \\
+\texttt{A06} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 1 & 1 \\
+\texttt{A07} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 4 & A & 2 & 2 & 1 & 1 \\
+\texttt{A08} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 1 & 2 \\
+\texttt{A09} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 2 & 0 & 2 & 3 \\
+\texttt{A10} & \(\F_{9}\) & 2 & \(1+t\) & 0 & 2 & A & 0 & 2 & 1 & 1 \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Supplementary Euclidean quantum-conversion parameters for the 19 omitted cases.}
+\label{tab:supplementary-quantum-parameters}
+{\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc l@{}}
+\hline
+ID & $N$ & $k$ & $c$ & $\dim h_E$ & $K$ & $d_Q$ & EAQECC \\
+\hline
+\texttt{M07} & 6 & 5 & 5 & 0 & 1 & 2 & \([[6,1,2;5]]_9\) \\
+\texttt{M08} & 6 & 1 & 1 & 0 & 5 & 1 & \([[6,5,1;1]]_9\) \\
+\texttt{M09} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
+\texttt{M10} & 3 & 1 & 1 & 0 & 2 & 1 & \([[3,2,1;1]]_4\) \\
+\texttt{M11} & 6 & 1 & 1 & 0 & 5 & 1 & \([[6,5,1;1]]_9\) \\
+\texttt{M12} & 6 & 1 & 0 & 1 & 4 & 1 & \([[6,4,1;0]]_4\) \\
+\texttt{M13} & 3 & 1 & 0 & 1 & 1 & 1 & \([[3,1,1;0]]_9\) \\
+\texttt{M14} & 3 & 2 & 1 & 1 & 0 & -- & \(K=0\) \\
+\texttt{M15} & 3 & 3 & 3 & 0 & 0 & -- & \(K=0\) \\
+\texttt{A01} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
+\texttt{A02} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
+\texttt{A03} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
+\texttt{A04} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
+\texttt{A05} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
+\texttt{A06} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
+\texttt{A07} & 6 & 4 & 4 & 0 & 2 & 1 & \([[6,2,1;4]]_9\) \\
+\texttt{A08} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
+\texttt{A09} & 6 & 2 & 0 & 2 & 2 & 2 & \([[6,2,2;0]]_9\) \\
+\texttt{A10} & 6 & 2 & 2 & 0 & 4 & 1 & \([[6,4,1;2]]_9\) \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Raw generators for the 19 supplementary cases.}
+\label{tab:supplementary-generators}
+{\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l p{0.72\linewidth}@{}}
+\hline
+ID & Raw $S$-module generators \\
+\hline
+\texttt{M07} & \(\begin{gathered}[t]\bigl((1,0)\mid(0,0)\mid(0,0)\bigr)\\[2pt]\bigl((0,1)\mid(0,0)\mid(0,0)\bigr)\\[2pt]\bigl((0,0)\mid(1,1+t)\mid(0,0)\bigr)\\[2pt]\bigl((0,0)\mid(0,0)\mid(1,0)\bigr)\\[2pt]\bigl((0,0)\mid(0,0)\mid(0,1)\bigr)\end{gathered}\) \\
+\texttt{M08} & \(\bigl((2,1+t)\mid(0,0)\mid(0,0)\bigr)\) \\
+\texttt{M09} & \(\begin{gathered}[t]\bigl((0,0)\mid(0,0)\mid(1,0)\bigr)\\[2pt]\bigl((0,0)\mid(0,0)\mid(0,1)\bigr)\end{gathered}\) \\
+\texttt{M10} & \(\bigl((0)\mid(0)\mid(1)\bigr)\) \\
+\texttt{M11} & \(\bigl((0,0)\mid(0,0)\mid(2,2+2t)\bigr)\) \\
+\texttt{M12} & \(\bigl((0,0)\mid(1,1)\mid(0,0)\bigr)\) \\
+\texttt{M13} & \(\bigl((t)\mid(1)\mid(0)\bigr)\) \\
+\texttt{M14} & \(\begin{gathered}[t]\bigl((1)\mid(0)\mid(0)\bigr)\\[2pt]\bigl((0)\mid(1)\mid(t)\bigr)\end{gathered}\) \\
+\texttt{M15} & \(\begin{gathered}[t]\bigl((1)\mid(0)\mid(0)\bigr)\\[2pt]\bigl((0)\mid(1)\mid(0)\bigr)\\[2pt]\bigl((0)\mid(0)\mid(1)\bigr)\end{gathered}\) \\
+\texttt{A01} & \(\bigl((1,0)\mid(0,0)\mid(0,0)\bigr)\) \\
+\texttt{A02} & \(\bigl((0,0)\mid(1,0)\mid(0,0)\bigr)\) \\
+\texttt{A03} & \(\bigl((0,0)\mid(0,0)\mid(1,0)\bigr)\) \\
+\texttt{A04} & \(\bigl((1,0)\mid(0,0)\mid(0,1)\bigr)\) \\
+\texttt{A05} & \(\bigl((0,1)\mid(0,0)\mid(0,1)\bigr)\) \\
+\texttt{A06} & \(\begin{gathered}[t]\bigl((1,0)\mid(0,0)\mid(0,0)\bigr)\\[2pt]\bigl((0,1)\mid(0,0)\mid(0,0)\bigr)\end{gathered}\) \\
+\texttt{A07} & \(\begin{gathered}[t]\bigl((1,0)\mid(0,0)\mid(0,0)\bigr)\\[2pt]\bigl((0,0)\mid(0,0)\mid(1,0)\bigr)\end{gathered}\) \\
+\texttt{A08} & \(\bigl((0,0)\mid(1,0)\mid(1,0)\bigr)\) \\
+\texttt{A09} & \(\bigl((1,0)\mid(1,0)\mid(1,0)\bigr)\) \\
+\texttt{A10} & \(\begin{gathered}[t]\bigl((0,0)\mid(0,0)\mid(1,0)\bigr)\\[2pt]\bigl((0,0)\mid(0,0)\mid(0,1)\bigr)\end{gathered}\) \\
+\hline
+\end{tabular}}
+\end{table}
+
+These supplementary rows use the same regime, stacked-rank, distance, and quantum conventions as the main tables.  They are finite exact computations on explicit objects, not claims of literature novelty, records, or optimality.
+% END PHASE A CONSOLIDATED TABLES
+
 \begin{remark}[reproducibility and computation versus proof]\label{rem:repro}
 The deterministic script \texttt{verify\_all.py} (standard library only)
 regenerates the finite values in its checks A--I, including the Euclidean
@@ -1432,40 +1629,6 @@ objects, while universal statements rely on the proofs given above.  Larger
 censuses and sanity runs from the project's audit history are recorded in the
 repository and are cited nowhere as proof.
 \end{remark}
-
-% BEGIN PHASE 24 CONSOLIDATED EXAMPLES
-\begin{table}[htbp]
-\centering
-\caption{Consolidated code parameters for the seven manuscript pairing cases and nine new constructions.}
-\label{tab:consolidated-code-parameters}
-{\tiny\setlength{\tabcolsep}{1pt}
-\begin{tabular}{@{}lccccc p{110pt} ccccccc l@{}}
-\hline
-ID & $\F_q$ & $n$ & $\lambda$ & $\kappa$ & $k$ & Generators & $\dim h_\kappa$ & $\rank\Gamma$ & $\dim h_E$ & $d_{\mathfrak A}$ & $d_{\mathrm{Gray}}$ & $c$ & $d_Q$ & EAQECC \\
-\hline
-\texttt{M01} & $\F_{9}$ & 1 & 1 & 0 & 1 & \(\bigl((1)\mid(0)\mid(1)\bigr)\) & 0 & 1 & 0 & 2 & 2 & 1 & 1 & \([[3,2,1;1]]_9\) \\
-\texttt{M02} & $\F_{9}$ & 1 & 1 & 0 & 1 & \(\bigl((0)\mid(1)\mid(1)\bigr)\) & 0 & 1 & 0 & 1 & 2 & 1 & 1 & \([[3,2,1;1]]_9\) \\
-\texttt{M03a}$^{\dagger}$ & $\F_{4}$ & 2 & 1 & 0 & 3 & \(\begin{gathered}\bigl((1,1)\mid(0,0)\mid(0,0)\bigr)\\[1pt]\bigl((0,0)\mid(1,1)\mid(0,0)\bigr)\\[1pt]\bigl((0,0)\mid(0,0)\mid(1,1)\bigr)\end{gathered}\) & 3 & 0 & 3 & 2 & 2 & 0 & -- & $K=0$ \\
-\texttt{M03b}$^{\dagger}$ & $\F_{4}$ & 2 & 1 & 1 & 3 & \(\begin{gathered}\bigl((1,1)\mid(0,0)\mid(0,0)\bigr)\\[1pt]\bigl((0,0)\mid(1,1)\mid(0,0)\bigr)\\[1pt]\bigl((0,0)\mid(0,0)\mid(1,1)\bigr)\end{gathered}\) & 3 & 0 & -- & 2 & 2 & -- & -- & -- \\
-\texttt{M04} & $\F_{9}$ & 2 & 3 & 0 & 1 & \(\bigl((0,0)\mid(0,0)\mid(2,1+t)\bigr)\) & 1 & 0 & 0 & 2 & 2 & 1 & 1 & \([[6,5,1;1]]_9\) \\
-\texttt{M05} & $\F_{9}$ & 2 & 3 & 0 & 3 & \(\begin{gathered}\bigl((1,0)\mid(0,0)\mid(2,1+t)\bigr)\\[1pt]\bigl((0,0)\mid(0,0)\mid(2,2+2t)\bigr)\end{gathered}\) & 1 & 2 & 0 & 2 & 2 & 3 & 1 & \([[6,3,1;3]]_9\) \\
-\texttt{M06} & $\F_{9}$ & 2 & 1 & 0 & 1 & \(\bigl((1,1)\mid(1,1)\mid(1,1)\bigr)\) & 0 & 1 & 1 & 4 & 6 & 0 & 2 & \([[6,4,2;0]]_9\) \\
-\texttt{N01} & $\F_{2}$ & 2 & 1 & 0 & 2 & \(\bigl((1,0)\mid(0,1)\mid(1,1)\bigr)\) & 0 & 2 & 2 & 3 & 4 & 0 & 2 & \([[6,2,2;0]]_2\) \\
-\texttt{N02} & $\F_{2}$ & 2 & 1 & 0 & 2 & \(\bigl((1,1)\mid(1,1)\mid(1,0)\bigr)\) & 2 & 0 & 0 & 2 & 2 & 2 & 2 & \([[6,4,2;2]]_2\) \\
-\texttt{N03} & $\F_{2}$ & 3 & 1 & 0 & 2 & \(\bigl((1,0,1)\mid(1,1,0)\mid(1,1,0)\bigr)\) & 0 & 2 & 0 & 4 & 6 & 2 & 2 & \([[9,7,2;2]]_2\) \\
-\texttt{N04} & $\F_{2}$ & 3 & 1 & 0 & 3 & \(\bigl((1,0,0)\mid(0,0,1)\mid(1,1,0)\bigr)\) & 0 & 3 & 1 & 4 & 4 & 2 & 2 & \([[9,5,2;2]]_2\) \\
-\texttt{N05} & $\F_{3}$ & 2 & 1 & 0 & 2 & \(\bigl((1,1)\mid(1,1)\mid(1,0)\bigr)\) & 1 & 1 & 1 & 2 & 2 & 1 & 2 & \([[6,3,2;1]]_3\) \\
-\texttt{N06} & $\F_{3}$ & 2 & 2 & 0 & 2 & \(\bigl((0,1)\mid(0,1)\mid(1,2)\bigr)\) & 0 & 2 & 0 & 3 & 4 & 2 & 2 & \([[6,4,2;2]]_3\) \\
-\texttt{N07} & $\F_{3}$ & 3 & 1 & 0 & 2 & \(\bigl((2,1,0)\mid(1,2,0)\mid(1,2,0)\bigr)\) & 1 & 1 & 2 & 4 & 6 & 0 & 2 & \([[9,5,2;0]]_3\) \\
-\texttt{N08} & $\F_{3}$ & 3 & 2 & 0 & 3 & \(\bigl((0,0,1)\mid(1,2,0)\mid(1,2,0)\bigr)\) & 0 & 3 & 2 & 3 & 5 & 1 & 2 & \([[9,4,2;1]]_3\) \\
-\texttt{N09} & $\F_{3}$ & 3 & 1 & 0 & 3 & \(\bigl((0,0,1)\mid(1,0,1)\mid(1,2,0)\bigr)\) & 0 & 3 & 0 & 4 & 5 & 3 & 3 & \([[9,6,3;3]]_3\) \\
-\hline
-\end{tabular}}
-{\tiny
-\par\noindent Generator cells list the $S$-module generators $(u\mid d^{0}\mid d^{1})$ in the power basis of $S$; coefficients use $a+bt$ over $\F_{9}$ and $a+b\alpha$ over $\F_{4}$. $\rank\Gamma$ is the combined Gram-matrix rank. $\dagger$ M03a and M03b share a profile code but have different $\kappa$. For $\kappa=0$, $c=\rank\Gamma_{E}$ and $K=N-2k+c$; $K=0$ makes $d_{Q}$ undefined, and $\kappa\ne0$ gives no quantum conversion. For a profile vector, $d_{\mathfrak A}$ minimizes $\wt(u)+\#\{i:(d^{0}_{i},d^{1}_{i})\ne(0,0)\}$, while $d_{\mathrm{Gray}}$ minimizes ordinary Hamming weight in $\F^{3n}$.
-}
-\end{table}
-% END PHASE 24 CONSOLIDATED EXAMPLES
 
 \section{Concluding remarks and scope}\label{sec:conclusion}
 
@@ -1536,20 +1699,23 @@ additional results of this paper.
 
 \section*{Declarations}
 
-\noindent\textbf{Funding:} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+\noindent\textbf{Funding (draft; AUTHOR INPUT REQUIRED):} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.  The author(s) must confirm or replace this draft wording.
 
 \medskip
-\noindent\textbf{Declaration of competing interest:} The authors declare no competing interests.
+\noindent\textbf{Declaration of competing interest (draft; AUTHOR INPUT REQUIRED):} The authors declare no competing interests.  This wording requires author confirmation.
 
 \medskip
-\noindent\textbf{Data and code availability:} The deterministic verification code supporting the finite computations reported in this article is publicly available at\\
+\noindent\textbf{Data and code availability (draft; AUTHOR INPUT REQUIRED):} The deterministic verification code supporting the finite computations reported in this article is publicly available at\\
 \url{https://github.com/arunyadav0307-stack/Skew-Twist}\\
-in the file \texttt{verify\_all.py} of the accompanying repository snapshot; the verification scripts and audit records are included in the repository.
+in the file \texttt{verify\_all.py} of the accompanying repository snapshot; the verification scripts and audit records are included in the repository.  The final public link and accessibility require author confirmation.
+
+\medskip
+\noindent\textbf{Other author declarations:} AUTHOR INPUT REQUIRED for the corresponding-author designation and contact details, full postal addresses, ORCID, ethics, CRediT contributions and acknowledgements, coauthor approval and consent, permissions, and all other declarations requiring author confirmation.  No unconfirmed declaration is asserted here.
 
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 
-During the preparation of this work the author(s) used an AI assistant accessed through Arena.ai's Agent Mode in order to assist in developing the manuscript text and the presentation of its proofs, in revising the manuscript in response to review, in designing and implementing the computational verification of the explicit finite-field examples reported in this article, and in preparing the accompanying submission material. After using this tool/service, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.
+\noindent\textbf{Generative-AI disclosure (draft; AUTHOR INPUT REQUIRED):} During the preparation of this work an AI assistant accessed through Arena.ai's Agent Mode was used to assist with manuscript text and presentation, proof review, computational verification of the explicit finite-field examples, and preparation of submission material.  Author review and approval of this wording and of the required responsibility statement are AUTHOR INPUT REQUIRED.
 
 
 \begin{thebibliography}{99}
