@@ -13,7 +13,7 @@ A. Finite-field arithmetic sanity (spot checks; axiom-level assurance for all be
   [PASS] F9 = F3[t]/(t^2+1): 2*2 = 1, -1 = 2, inverses exist
   [PASS] F9: 2+2 = 1 (characteristic 3), 3^{-1} = 6
 
-B. Manuscript Example 4.5 (Candidate A): standard Euclidean check space
+B. Manuscript Example 4.5 (ex:A): standard Euclidean check space
    F9, n = 2, lam = 1, kappa = 0; C = g*S with g = (1,1 | 1,1 | 1,1)
    classical pair3=(2, 2, 1), Omega=2; Euclidean Gram=[[0]]
   [PASS] B1 classical comparison values phi1=2, phi2=2, phi3=1, Omega=2=-1
@@ -24,9 +24,9 @@ B. Manuscript Example 4.5 (Candidate A): standard Euclidean check space
   [PASS] B6 exact Euclidean d_Q=2: full dual enumerated (dim 5, 59049 vectors); weight 2 realized by (2,0,0,0,0,1)
   [PASS] B7 parameters [[6,4,2]]_9: c=0, K=4, d_Q=2; quantum Singleton equality K+2(d_Q-1)=N+c in the stated regime; not maximally entangled
 
-C. Manuscript Example 4.7 (Candidate B) and Proposition 4.6 (pure-v family)
+C. Manuscript Example 4.7 (ex:B) and Proposition 4.6 (pure-v family)
    Standard Euclidean quantum checks; classical Omega values are comparisons only
-  [PASS] C1 Candidate B: S-closed line, Euclidean Gamma_E=[[7]], c=1, h=0, K=5, exact d_Q=1 -> [[6,5,1;1]]_9
+  [PASS] C1 ex:B: S-closed line, Euclidean Gamma_E=[[7]], c=1, h=0, K=5, exact d_Q=1 -> [[6,5,1;1]]_9
   [PASS] C2 distance trap: classical Gray distance of E is 2, Euclidean quantum distance is 1; classical Omega Gram=[[0]]
   [PASS] C3 pure-v family: Euclidean d_Q=1 for C=V (F9, n=2) and span{(0|v)} (F4, n=1)
 

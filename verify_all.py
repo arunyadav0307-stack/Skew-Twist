@@ -370,7 +370,7 @@ check("F9: 2+2 = 1 (characteristic 3), 3^{-1} = 6", f9f.add(2, 2) == 1 and f9f.i
 
 # ----------------------------------------------------------------------------
 print()
-print("B. Manuscript Example 4.5 (Candidate A): standard Euclidean check space")
+print("B. Manuscript Example 4.5 (ex:A): standard Euclidean check space")
 print("   F9, n = 2, lam = 1, kappa = 0; C = g*S with g = (1,1 | 1,1 | 1,1)")
 # ----------------------------------------------------------------------------
 M = Model(f9f, 2, 1, 0)
@@ -411,7 +411,7 @@ check("B7 parameters [[6,4,2]]_9: c=0, K=4, d_Q=2; quantum Singleton equality K+
 
 # ----------------------------------------------------------------------------
 print()
-print("C. Manuscript Example 4.7 (Candidate B) and Proposition 4.6 (pure-v family)")
+print("C. Manuscript Example 4.7 (ex:B) and Proposition 4.6 (pure-v family)")
 print("   Standard Euclidean quantum checks; classical Omega values are comparisons only")
 # ----------------------------------------------------------------------------
 M = Model(f9f, 2, 3, 0)     # x^2 - 3 splits over F9 (Regime B)
@@ -426,14 +426,14 @@ dQB, dimdB = standard_distance(f9f, CB.rows, CB.rows, NB)
 # The printed code is v*e1*S, not merely an arbitrary F-span.  Invariance of
 # its one-dimensional F-span under the generating shift proves S-closure.
 gB_shift_in_span = in_span(f9f, CB.rows, M.vec(M.rho(gB)), NB)
-check("C1 Candidate B: S-closed line, Euclidean Gamma_E=[[7]], c=1, h=0, K=5, exact d_Q=1 -> [[6,5,1;1]]_9",
+check("C1 ex:B: S-closed line, Euclidean Gamma_E=[[7]], c=1, h=0, K=5, exact d_Q=1 -> [[6,5,1;1]]_9",
       CB.k == 1 and gB_shift_in_span and GB == [[7]] and cB == 1 and len(hB) == 0
       and KB == 5 and dQB == 1 and dimdB == 5)
 # The classical Gray distance and classical Omega Gram are separate comparisons.
 dGrayB = min(sum(1 for x in v if x) for v in CB.members() if any(v))
 check("C2 distance trap: classical Gray distance of E is 2, Euclidean quantum distance is 1; classical Omega Gram=[[0]]",
       dGrayB == 2 and dQB == 1 and gram_omega(M, CB) == [[0]])
-# Pure-v family instances: Candidate B itself, V over F9, and span{(0|v)} over F4.
+# Pure-v family instances: ex:B itself, V over F9, and span{(0|v)} over F4.
 M2 = Model(f9f, 2, 1, 0)
 CV = Code(M2, [((0, 0), (0, 0), (1, 0)), ((0, 0), (0, 0), (0, 1))])
 dQV, dimdV = standard_distance(f9f, CV.rows, CV.rows, 6)
