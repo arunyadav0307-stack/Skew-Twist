@@ -1,0 +1,11 @@
+# Raw Drive download staging (unpacked paper is in source_paper/; keep on disk, out of git)
+google_drive/
+__pycache__/
+*.pyc
+# TeX toolchain tree (63MB, re-obtainable from codeload manuels/texlive.js); harness + fd override ARE committed
+toolchain/texlivejs/*
+!toolchain/texlivejs/harness.js
+!toolchain/texlivejs/t1cmr.fd
+
+# LaTeX build products (reproducible: see PHASE_4_COMPILATION_LOG.txt recipe)
+build/compile/

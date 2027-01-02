@@ -1,0 +1,29 @@
+[V1] C1 = v*e1S with e1 = (2, 4): |C1| = 9 (expect 9), k = 1 (expect 1)
+[V1] pairing table <x|y> for x,y in C1 basis (single generator g = (0,0|0,0|2,4)):
+     <g|g> = (0, 0, 0)   (must be (0,0,0) in A: pure v)
+[V1] dim h(gram) = 1, dim h(brute) = 1; equal: True
+[V1] h = ((0, 0, 0, 0, 1, 8),); dim V = n = 2; T2b as stated predicts h in {0, V}: VIOLATED (dim 1)
+[V1] h T_nu-invariant: False (T0c claims True; general theory says only T_lam)
+PASS - V1 hand example: h(C1) = C1 of dim 1 (T2b violation) with gram == brute | 
+PASS - V1 hand example: T0c fails (h not T_nu-invariant) | 
+PASS - V2 F9 split-S dichotomy  n=2 lam=3: LCD <=> rank(G) = k ; self-orth <=> G = 0 (120 codes) | violations=0, self-orth found=0 (max k=0), self-dual=0, brute mismatches=0
+PASS - V2 F9 field-S dichotomy  n=2 lam=4: LCD <=> rank(G) = k ; self-orth <=> G = 0 (120 codes) | violations=0, self-orth found=0 (max k=0), self-dual=0, brute mismatches=0
+PASS - V2 F9 self-dual const    n=2 lam=1: LCD <=> rank(G) = k ; self-orth <=> G = 0 (120 codes) | violations=0, self-orth found=0 (max k=0), self-dual=0, brute mismatches=0
+PASS - V2 F9 self-dual const    n=3 lam=1: LCD <=> rank(G) = k ; self-orth <=> G = 0 (120 codes) | violations=0, self-orth found=0 (max k=0), self-dual=0, brute mismatches=0
+PASS - V2 F9 non-semisimple p|n n=3 lam=1: LCD <=> rank(G) = k ; self-orth <=> G = 0 (120 codes) | violations=0, self-orth found=0 (max k=0), self-dual=0, brute mismatches=0
+PASS - V2 F4 char-2 split-ish   n=2 lam=2: LCD <=> rank(G) = k ; self-orth <=> G = 0 (120 codes) | violations=0, self-orth found=0 (max k=0), self-dual=0, brute mismatches=0
+PASS - V2 F4 char-2 dichotomy   n=3 lam=2: LCD <=> rank(G) = k ; self-orth <=> G = 0 (120 codes) | violations=0, self-orth found=0 (max k=0), self-dual=0, brute mismatches=0
+PASS - V2 F4 self-dual const    n=3 lam=1: LCD <=> rank(G) = k ; self-orth <=> G = 0 (120 codes) | violations=0, self-orth found=0 (max k=0), self-dual=0, brute mismatches=0
+PASS - V3 dichotomy census split-S (n=2 F9 lam=3): h in {0,V} | 33856 codes, 80 violations (>0 expected); T2c violations (non-sep, h!=0): 64
+PASS - V3 dichotomy census field-S (n=2 F9 lam=4): h in {0,V} | 13287 codes, 0 violations (0 expected)
+PASS - V4 self-dual search F9 n=2 lam=1 (k = 3, 400 random modules) | self-dual found: 0 (none expected: isotropic S-modules too small)
+PASS - V4 self-dual search F9 n=2 lam=3 (k = 3, 400 random modules) | self-dual found: 0 (none expected: isotropic S-modules too small)
+PASS - V4 self-dual search F4 n=2 lam=1 (k = 3, 400 random modules) | self-dual found: 0 (none expected: isotropic S-modules too small)
+PASS - V4 self-dual search F4 n=2 lam=2 (k = 3, 400 random modules) | self-dual found: 0 (none expected: isotropic S-modules too small)
+PASS - V4 self-dual search F4 n=4 lam=1 (k = 6, 400 random modules) | self-dual found: 0 (none expected: isotropic S-modules too small)
+PASS - V5 1-generator codes (200): LCD/self-orth criteria hold | violations=0
+PASS - V6 self-orth census split-S (n=2 F9 lam=3): self-dual count | self-orth codes: 3, max self-orth dim: 2 (3n/2 = 3), self-dual: 0
+PASS - V6 self-orth census field-S (n=2 F9 lam=4): self-dual count | self-orth codes: 1, max self-orth dim: 2 (3n/2 = 3), self-dual: 0
+
+SUMMARY: 20/20 test groups PASS, 0 FAIL
+Reproduce: python3 CT2_INDEPENDENT_VERIFICATION.py > CT2_INDEPENDENT_VERIFICATION_OUTPUT.txt

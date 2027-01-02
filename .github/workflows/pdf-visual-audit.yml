@@ -1,0 +1,125 @@
+name: pdf-visual-audit
+
+# Phase 22 recovery/render pipeline. This workflow runs only when this workflow
+# or its audit script is pushed to the current branch. It does not submit the
+# manuscript, merge a PR, or commit generated PDF/page images.
+on:
+  push:
+    branches:
+      - arena/fbca6d70-skew-twist
+    paths:
+      - .github/workflows/pdf-visual-audit.yml
+      - examples/phase22/pdf_audit.py
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the audit branch
+        uses: actions/checkout@v4
+
+      - name: Retrieve the exact PDF without using a reference PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -u
+          input_dir="$RUNNER_TEMP/phase22-input"
+          mkdir -p "$input_dir/release" "$input_dir/original"
+          : > "$input_dir/retrieval.log"
+          set +e
+          gh release download phase20-recovery-52041687581-1 \
+            --pattern main_research_paper.pdf \
+            --dir "$input_dir/release" --repo "$GH_REPO" 2>&1 | tee -a "$input_dir/retrieval.log"
+          release_rc=${PIPESTATUS[0]}
+          release_pdf=$(find "$input_dir/release" -type f -name main_research_paper.pdf -print -quit)
+          if [[ $release_rc -eq 0 && -n "$release_pdf" && -s "$release_pdf" ]]; then
+            pdf="$release_pdf"
+            source=phase20-release
+          else
+            echo "Release retrieval failed or was incomplete; trying original Phase 18 artifact" | tee -a "$input_dir/retrieval.log"
+            gh run download 52040100624 --name manuscript-phase18-build \
+              --dir "$input_dir/original" --repo "$GH_REPO" 2>&1 | tee -a "$input_dir/retrieval.log"
+            original_rc=${PIPESTATUS[0]}
+            original_pdf=$(find "$input_dir/original" -type f -name main_research_paper.pdf -print -quit)
+            if [[ $original_rc -eq 0 && -n "$original_pdf" && -s "$original_pdf" ]]; then
+              pdf="$original_pdf"
+              source=original-phase18-artifact
+            else
+              echo "Exact PDF retrieval failed through both routes" | tee -a "$input_dir/retrieval.log"
+              exit 1
+            fi
+          fi
+          set -e
+          printf 'PDF_PATH=%s\n' "$pdf" >> "$GITHUB_ENV"
+          printf 'RETRIEVAL_SOURCE=%s\n' "$source" >> "$GITHUB_ENV"
+          printf 'Retrieval source: %s\n' "$source" | tee -a "$input_dir/retrieval.log"
+          sha256sum "$pdf" | tee -a "$input_dir/retrieval.log"
+
+      - name: Install PDF rendering and image-analysis tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            poppler-utils \
+            python3 \
+            python3-pil
+
+      - name: Verify, render, and automatically audit every page
+        env:
+          AUDIT_DIR: ${{ runner.temp }}/phase22-audit
+          EXPECTED_SHA256: 663ce49a31622ec800d72880e0759b48d10a27ea8cdb1887c3e6e0f091b9ee9b
+        run: |
+          set -euo pipefail
+          python3 examples/phase22/pdf_audit.py "$PDF_PATH" "$AUDIT_DIR" \
+            --expected-sha256 "$EXPECTED_SHA256" --expected-pages 30
+          cp "$RUNNER_TEMP/phase22-input/retrieval.log" "$AUDIT_DIR/retrieval.log"
+          printf 'RETRIEVAL_SOURCE=%s\n' "$RETRIEVAL_SOURCE" > "$AUDIT_DIR/retrieval-source.txt"
+
+      - name: Report automated results without claiming visual review
+        if: always()
+        env:
+          AUDIT_DIR: ${{ runner.temp }}/phase22-audit
+        run: |
+          python3 - <<'PY'
+          import csv
+          import json
+          from pathlib import Path
+          import os
+          audit = Path(os.environ['AUDIT_DIR'])
+          metadata_path = audit / 'automated_audit.json'
+          metrics_path = audit / 'page_metrics.csv'
+          if not metadata_path.exists() or not metrics_path.exists():
+              print('::error::Automated audit metadata was not produced; see the retrieval/render logs.')
+          else:
+              metadata = json.loads(metadata_path.read_text())
+              source_path = audit / 'retrieval-source.txt'
+              if source_path.exists():
+                  print(f"::notice::Retrieval source: {source_path.read_text().strip()}")
+              print(f"::notice::Exact PDF SHA-256: {metadata['pdf']['sha256']}")
+              print(f"::notice::Total pages: {metadata['pdfinfo']['pages']}; rendered pages: {metadata['render']['rendered_pages']}")
+              print(f"::notice::Automated flagged pages: {metadata['automated_flagged_pages']}")
+              print(f"::notice::Extracted text pages: {metadata['text']['extracted_page_count']}")
+              print(f"::notice::Global automated flags: {metadata['global_flags']}")
+              print(f"::notice::Font flags: {metadata['fonts']['flags']}")
+              print(f"::notice::URL extraction: {metadata['urls']}")
+              print('::notice::Arena visual inspection: NOT PERFORMED; all pages require human visual review.')
+              with metrics_path.open() as stream:
+                  for row in csv.DictReader(stream):
+                      print(f"::notice::Page {row['page']}: rendered={row['rendered_file']}; dimensions={row['width']}x{row['height']}; nonwhite={row['nonwhite_fraction']}; text_chars={row['text_characters']}; automated_flags={row['automated_flags']}; visual_review=PENDING_HUMAN")
+          PY
+
+      - name: Upload exact PDF, rendered pages, logs, and automated metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase22-exact-pdf-audit
+          path: |
+            ${{ runner.temp }}/phase22-input/
+            ${{ runner.temp }}/phase22-audit/
+          if-no-files-found: warn
+          retention-days: 14

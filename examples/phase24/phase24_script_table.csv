@@ -1,0 +1,10 @@
+id,role,inventory,field,q,n,N,lambda,kappa,regime,k,rank_Gamma,rank_Gamma_tilde,rank_Gamma_Omega,dim_h_kappa,dim_rad_Omega,dim_h_E,c_entanglement,K,d_block_alphabet,d_gray_profile,d_Q,eaqecc,separable,R_closed,source
+M07,existing,script,F9,9,2,6,3,0,B,5,4,4,4,1,1,0,5,1,1,1,2,"[[6,1,2;5]]_9",True,True,verify_all.py F7; explicit anchor for the existential one-sided-invariance statement in prop:sharp(b) (script-only)
+M08,existing,script,F9,9,2,6,3,0,B,1,1,1,1,0,0,0,1,5,2,2,1,"[[6,5,1;1]]_9",True,True,verify_all.py G1-G2; script-only spot-check of prop:criteria(d)
+M09,existing,script,F9,9,2,6,1,0,B,2,0,0,0,2,2,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,True,verify_all.py C3; script-only pure-v instance V over F9 (not a numbered manuscript example)
+M10,existing,script,F4,4,1,3,1,0,A,1,0,0,0,1,1,0,1,2,1,1,1,"[[3,2,1;1]]_4",True,True,verify_all.py C3; script-only pure-v instance over F4
+M11,existing,script,F9,9,2,6,3,0,B,1,0,0,0,1,1,0,1,5,2,2,1,"[[6,5,1;1]]_9",True,True,Historical EX-A4 and the e2 idempotent in C2; explicit pure-v sister witness (script-only)
+M12,existing,script,F4,4,2,6,1,0,C,1,0,0,0,1,1,1,0,4,2,2,1,"[[6,4,1;0]]_4",True,False,CT2_COUNTEREXAMPLES_AND_LIMITATIONS.md CT2-C4; script-only characteristic-two self-orthogonal witness
+M13,existing,script,F9,9,1,3,1,0,A,1,1,1,0,0,1,1,0,1,2,2,1,"[[3,1,1;0]]_9",False,False,verify_all.py H1; old-rule regression. The Euclidean tuple below is a separate check and does not validate the rejected old Omega-dual argument
+M14,existing,script,F9,9,1,3,1,0,A,2,2,2,2,0,0,1,1,0,1,1,,K=0,True,False,verify_all.py H2; K=0 proper-boundary regression
+M15,existing,script,F9,9,1,3,1,0,A,3,3,3,3,0,0,0,3,0,1,1,,K=0,True,True,verify_all.py H3; full-space K=0 regression

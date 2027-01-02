@@ -1,0 +1,172 @@
+name: paper-complete-package
+
+# Build a comprehensive, downloadable paper package from the current tracked
+# branch.  The exact Phase 18 PDF is mandatory; reference PDFs are never a
+# fallback.  Generated ZIP bytes are uploaded as a release asset, not committed.
+on:
+  push:
+    branches:
+      - arena/fbca6d70-skew-twist
+    paths:
+      - .github/workflows/paper-complete-package.yml
+      - examples/paper_package.py
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the current paper branch
+        uses: actions/checkout@v4
+
+      - name: Install PDF inspection and ZIP tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            poppler-utils \
+            unzip \
+            python3
+
+      - name: Retrieve and verify the exact Phase 18 PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EXPECTED_PDF_SHA256: 663ce49a31622ec800d72880e0759b48d10a27ea8cdb1887c3e6e0f091b9ee9b
+        run: |
+          set -u
+          input_dir="$RUNNER_TEMP/paper-package-input"
+          mkdir -p "$input_dir/release" "$input_dir/original"
+          : > "$input_dir/retrieval.log"
+          pdf=""
+          source=""
+          set +e
+          gh release download phase20-recovery-52041687581-1 \
+            --pattern main_research_paper.pdf \
+            --dir "$input_dir/release" --repo "$GH_REPO" 2>&1 | tee -a "$input_dir/retrieval.log"
+          release_rc=${PIPESTATUS[0]}
+          release_pdf=$(find "$input_dir/release" -type f -name main_research_paper.pdf -print -quit)
+          if [[ $release_rc -eq 0 && -n "$release_pdf" && -s "$release_pdf" ]]; then
+            pdf="$release_pdf"
+            source=phase20-release
+          else
+            echo "Release retrieval failed; trying the original Phase 18 build artifact" | tee -a "$input_dir/retrieval.log"
+            gh run download 52040100624 --name manuscript-phase18-build \
+              --dir "$input_dir/original" --repo "$GH_REPO" 2>&1 | tee -a "$input_dir/retrieval.log"
+            original_rc=${PIPESTATUS[0]}
+            original_pdf=$(find "$input_dir/original" -type f -name main_research_paper.pdf -print -quit)
+            if [[ $original_rc -eq 0 && -n "$original_pdf" && -s "$original_pdf" ]]; then
+              pdf="$original_pdf"
+              source=original-phase18-artifact
+            fi
+          fi
+          set -e
+          if [[ -z "$pdf" || ! -s "$pdf" ]]; then
+            echo "Exact Phase 18 PDF could not be retrieved through either approved route" | tee -a "$input_dir/retrieval.log"
+            exit 1
+          fi
+          actual_hash=$(sha256sum "$pdf" | awk '{print $1}')
+          if [[ "$actual_hash" != "$EXPECTED_PDF_SHA256" ]]; then
+            echo "Exact PDF hash mismatch: $actual_hash" | tee -a "$input_dir/retrieval.log"
+            exit 1
+          fi
+          pdfinfo "$pdf" > "$input_dir/exact-pdfinfo.txt"
+          pages=$(awk '$1 == "Pages:" {print $2; exit}' "$input_dir/exact-pdfinfo.txt")
+          if [[ "$pages" != "30" ]]; then
+            echo "Exact PDF page count mismatch: $pages" | tee -a "$input_dir/retrieval.log"
+            exit 1
+          fi
+          printf 'PDF_PATH=%s\n' "$pdf" >> "$GITHUB_ENV"
+          printf 'RETRIEVAL_SOURCE=%s\n' "$source" >> "$GITHUB_ENV"
+          printf 'EXACT_PDF_SHA256=%s\nEXACT_PDF_PAGES=%s\nRETRIEVAL_SOURCE=%s\n' \
+            "$actual_hash" "$pages" "$source" | tee -a "$input_dir/retrieval.log"
+
+      - name: Create and verify the comprehensive paper ZIP
+        run: |
+          set -euo pipefail
+          package_dir="$RUNNER_TEMP/paper-package"
+          mkdir -p "$package_dir"
+          zip="$package_dir/skew_twist_paper_package.zip"
+          python3 examples/paper_package.py . "$PDF_PATH" "$zip" \
+            --retrieval-source "$RETRIEVAL_SOURCE" | tee "$package_dir/package-build.log"
+          unzip -t "$zip" | tee "$package_dir/zip-test.log"
+          unzip -Z1 "$zip" | LC_ALL=C sort > "$package_dir/zip-members.log"
+          hash=$(sha256sum "$zip" | awk '{print $1}')
+          bytes=$(stat -c '%s' "$zip")
+          members=$(unzip -Z1 "$zip" | awk 'END {print NR}')
+          printf 'PACKAGE_SHA256=%s\nPACKAGE_BYTES=%s\nPACKAGE_MEMBERS=%s\n' \
+            "$hash" "$bytes" "$members" >> "$GITHUB_ENV"
+
+      - name: Publish the comprehensive ZIP as a GitHub Release asset
+        id: release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PACKAGE_DIR: ${{ runner.temp }}/paper-package
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          zip="$PACKAGE_DIR/skew_twist_paper_package.zip"
+          test -s "$zip"
+          hash=$(sha256sum "$zip" | awk '{print $1}')
+          bytes=$(stat -c '%s' "$zip")
+          members=$(unzip -Z1 "$zip" | awk 'END {print NR}')
+          tag="paper-complete-package-${RUN_ID}-${RUN_ATTEMPT}"
+          notes="Comprehensive Skew-Twist paper package. ZIP SHA-256: ${hash}. Size: ${bytes} bytes. Members: ${members}. Contains the exact Phase 18 PDF (SHA-256 663ce49a31622ec800d72880e0759b48d10a27ea8cdb1887c3e6e0f091b9ee9b), TeX, bibliography, tracked programs and documents. Reference PDFs are labeled separately. Build run: https://github.com/${GH_REPO}/actions/runs/${RUN_ID}. Visual review and author confirmations remain pending."
+          gh release create "$tag" \
+            --target "${GITHUB_SHA}" \
+            --title "Comprehensive Skew-Twist paper package (run ${RUN_ID})" \
+            --notes "$notes"
+          gh release upload "$tag" "$zip"
+          url="https://github.com/${GH_REPO}/releases/download/${tag}/skew_twist_paper_package.zip"
+          printf 'RELEASE_TAG=%s\n' "$tag" >> "$GITHUB_OUTPUT"
+          printf 'DOWNLOAD_URL=%s\n' "$url" >> "$GITHUB_OUTPUT"
+          printf '::notice::Comprehensive ZIP direct download: %s\n' "$url"
+
+      - name: Upload package verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-complete-package-evidence
+          path: |
+            ${{ runner.temp }}/paper-package/package-metadata.json
+            ${{ runner.temp }}/paper-package/package-build.log
+            ${{ runner.temp }}/paper-package/zip-test.log
+            ${{ runner.temp }}/paper-package/package-contents.log
+            ${{ runner.temp }}/paper-package/zip-members.log
+            ${{ runner.temp }}/paper-package-input/retrieval.log
+            ${{ runner.temp }}/paper-package-input/exact-pdfinfo.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Report package identity and remaining holds
+        if: always()
+        env:
+          PACKAGE_DIR: ${{ runner.temp }}/paper-package
+          RELEASE_URL: ${{ steps.release.outputs.DOWNLOAD_URL }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          package_dir = Path(os.environ['PACKAGE_DIR'])
+          metadata_path = package_dir / 'package-metadata.json'
+          if metadata_path.exists():
+              metadata = json.loads(metadata_path.read_text())
+              print(f"::notice::Comprehensive ZIP: {metadata['filename']}")
+              print(f"::notice::Comprehensive ZIP SHA-256: {metadata['sha256']}")
+              print(f"::notice::Comprehensive ZIP size: {metadata['bytes']} bytes")
+              print(f"::notice::Comprehensive ZIP members: {metadata['members']}")
+              print(f"::notice::Exact PDF SHA-256: {metadata['exact_pdf']['sha256']}")
+              print(f"::notice::Exact PDF pages: {metadata['exact_pdf']['pages']}")
+              print(f"::notice::Exact PDF retrieval: {metadata['exact_pdf']['retrieval_source']}")
+          PY
+          if [[ -n "$RELEASE_URL" ]]; then
+            printf '::notice::Comprehensive ZIP download: %s\n' "$RELEASE_URL"
+          fi
+          echo '::notice::Visual review and all 14 author confirmations remain pending; no submission readiness is claimed.'

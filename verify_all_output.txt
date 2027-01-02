@@ -1,0 +1,81 @@
+Source commit: 0fa214a16e7705504d45838527c463d1fbcff847 | Date: 2026-12-27 UTC
+==========================================================================
+verify_all.py — consolidated reproducibility script (Phase 10)
+Regenerates the finite values in its documented checks (Sections 2-4).
+All checks are deterministic exact computations; see the header on checks vs proofs.
+==========================================================================
+
+A. Finite-field arithmetic sanity (spot checks; axiom-level assurance for all below)
+  [PASS] F4: 2*2 = 3, inverses exist
+  [PASS] F9 = F3[t]/(t^2+1): 2*2 = 1, -1 = 2, inverses exist
+  [PASS] F9: 2+2 = 1 (characteristic 3), 3^{-1} = 6
+
+B. Manuscript Example 4.5 (ex:A): standard Euclidean check space
+   F9, n = 2, lam = 1, kappa = 0; C = g*S with g = (1,1 | 1,1 | 1,1)
+   classical pair3=(2, 2, 1), Omega=2; Euclidean Gram=[[0]]
+  [PASS] B1 classical comparison values phi1=2, phi2=2, phi3=1, Omega=2=-1
+  [PASS] B2 C is T_lambda-invariant (lambda-QT) and k_E = 1
+  [PASS] B3 Euclidean Gamma_E=[[0]], c=0, h=E (dim 1); classical Omega Gram=[[2]] (comparison only)
+  [PASS] B4 K=4 by K=N-2k_E+c and K=N-k_E-dim h (the check-space dimension count)
+  [PASS] B5 Euclidean weight-1 exclusion: <e_i,g>=1 for every i  -- values [1, 1, 1, 1, 1, 1]
+  [PASS] B6 exact Euclidean d_Q=2: full dual enumerated (dim 5, 59049 vectors); weight 2 realized by (2,0,0,0,0,1)
+  [PASS] B7 parameters [[6,4,2]]_9: c=0, K=4, d_Q=2; quantum Singleton equality K+2(d_Q-1)=N+c in the stated regime; not maximally entangled
+
+C. Manuscript Example 4.7 (ex:B) and Proposition 4.6 (pure-v family)
+   Standard Euclidean quantum checks; classical Omega values are comparisons only
+  [PASS] C1 ex:B: S-closed line, Euclidean Gamma_E=[[7]], c=1, h=0, K=5, exact d_Q=1 -> [[6,5,1;1]]_9
+  [PASS] C2 distance trap: classical Gray distance of E is 2, Euclidean quantum distance is 1; classical Omega Gram=[[0]]
+  [PASS] C3 pure-v family: Euclidean d_Q=1 for C=V (F9, n=2) and span{(0|v)} (F4, n=1)
+
+D. Manuscript Proposition 4.2 (strictness of h_A inside rad_Omega) and its count
+   [COMPUTATIONAL CHECK of the corrected printed example; strictness is proved in the
+   manuscript, Proposition 4.2]
+   g = (0 | 1+v): pair3(g,g) = (0, 1, 2), Omega(g,g) = 0; dim h_A = 0, dim rad_Omega = 1
+  [PASS] D1 printed classical values: pair3(g,g) = (0,1,2), Omega(g,g) = 0, h_A = 0, rad_Omega = C (dim 1)
+  [PASS] D2 classical forms are not interchangeable: rank(Gamma_Omega)=0 but Euclidean rank(Gamma_E)=1
+   strictness family over F9, n = 1: 9 distinct one-dimensional codes; 72 nonzero generator vectors
+  [PASS] D3 corrected count (S9): 9 distinct one-dimensional codes, 72 generator vectors (91 lines total)
+
+E. Reduction sanity checks (manuscript Remark 2.8 and Proposition 3.2)
+   [COMPUTATIONAL CHECKS of the printed small examples; the general statements are
+   proved in the manuscript]
+  [PASS] E1 field corner: with d1-blocks zero, phi3 = 0 identically on the sample (pairing decouples)
+  [PASS] E2 idempotent corner: expansion differs (with a=a'=0, b=b'=1: v^2=0 gives v-coefficient 0, u^2=u gives u-coefficient 1 -- the b*b'-term survives only for u^2=u)
+  [PASS] E3 naive transport (Proposition 3.2): true dual of span{(1|v)} has dim 1, naive dual of Phi(C) has dim 2  -- dims 1 vs 2
+
+F. Regime-A structure spot-check and Regime-B counterexamples (manuscript Theorem 3.9,
+   Proposition 3.11) [SPOT-CHECKS of proved statements and VERIFICATIONS of explicit
+   counterexamples; neither constitutes the general proof, which is in the manuscript]
+  [PASS] F1 x^2 - 4 is irreducible over F9 (S a field, Regime A)
+  [PASS] F2a each sample code is genuinely lambda-QT (T_lambda-invariant) - hypothesis of Theorem 3.9
+  [PASS] F2 Regime-A sample (10 fixed codes, F9 n=2 lam=4): dual is the predicted coordinate subspace (Theorem 3.9(a))
+  [PASS] F3 Regime-A sample: h in {0, V} (Theorem 3.9(b) dichotomy)
+  [PASS] F4 Regime-A sample: h = V iff C = A0 x V (Theorem 3.9(b) biconditional)
+  [PASS] F5 Regime-B counterexample C1 = v*e1*S (F9, n=2, lam=3): h = C1, dim 1, h not in {0, V} (Proposition 3.11(a))
+  [PASS] F6 CE-T0c(a): T_nu(h) != h while T_lambda(h) = h (one-sided invariance fails; Proposition 3.11(b))  -- T_nu(h) = span(7, 2) vs h = span(2, 4)
+  [PASS] F7 CE-T0c(b) (k = 5 code): dim h = 1, h = span{(0|v(1+7x))}, T_lambda(h) != h while T_nu(h) = h (Proposition 3.11(b))
+  [PASS] F8 C2 = S(1|v e1) + S(0|v e2) (F9, n=2, lam=3): genuine lambda-QT (T_lambda-invariant), k = 3 (correction S10), non-separable, h = v*e2*S of dim 1 != 0 (Proposition 3.11(a))  -- k = 3, dim pi1 = 2, dim pi2 = 2, dim h = 1
+
+G. One-generator closed form spot-check (manuscript Proposition 3.12(d))
+   [COMPUTATIONAL CHECK of the proved statement on one explicit code]
+  [PASS] G1 C = g*S with g = (e1|0|0), e1 = 2+4x (F9, n=2, lam=3): h = g*W (Proposition 3.12(d)(ii))
+  [PASS] G2 Ann(g) subset W and dim h = dim W - dim Ann(g) (0 = 1 - 1); Ann(g) nontrivial (dim 1)
+
+H. Phase 10 regression checks (counterexample, boundary, Regime-C witness)
+  [PASS] H1 old-rule regression: Omega(g,g)=0, old Omega-dual distance=2, but b=(0,1,-1) is in that dual\E and B*b=(0,0,1) has weight 1  -- old distance=2, transformed=(0, 0, 1)
+  [PASS] H2 K=0 boundary: N=3, k_E=2, c=1, dim h=1, dim E^perp=1, E^perp proper subset E, and no nontrivial logical operator
+  [PASS] H3 full-space boundary: Euclidean dual is zero, c=3, and K=0
+  [PASS] H4 Regime-C witness: rank=3=3n/2, shift fixes all generators, and all three pairing components vanish for kappa=0,1
+  [PASS] H5 trace-symplectic dual equals the raw F_q-dual for exhaustive F9 full-line and non-isotropic-line check spaces  -- full=(True, 1, 1), line=(True, 81, 81)
+  [PASS] H6 trace conventions and F4 full-line dual: Tr(F9/F3)(t)=0, Tr(F9/F3)(1)=2, and the F4 full-line dual is trivial  -- F4 full=(True, 1, 1)
+
+I. Summary
+  36/36 checks PASS
+
+  Scope statement: every item above is a deterministic exact computation.  B and C
+  certify the Euclidean quantum parameters/distances; D retains classical Omega
+  comparisons; H checks the old-rule regression, boundary cases, Regime-C witness,
+  and exhaustive small-space trace-symplectic dual identities.
+  Universal statements (including Theorem 4.3) are PROVED in the manuscript; F and G
+  only spot-check proved statements on fixed inputs and verify explicit counterexamples.
+  Nothing in this script is a proof of a universal statement.

@@ -1,0 +1,12 @@
+phaseG prop:sharp proof exception: PASS (statement unchanged)
+phaseG criteria-sentence exception: PASS
+phaseG slot-order passage: PASS (only authorized sentence changed)
+phaseG def:hull passage: PASS (only authorized sentence changed)
+phaseG audit-material removal: PASS
+theorem: baseline=4 current=4 byte_identity=PASS mismatches=[]
+proposition: baseline=8 current=8 byte_identity=PASS mismatches=[]
+lemma: baseline=6 current=6 byte_identity=PASS mismatches=[]
+proof: baseline=21 current=21 byte_identity=PASS mismatches=[]
+remark: baseline=6 current=6 byte_identity=PASS mismatches=[]
+example: baseline=2 current=2 byte_identity=PASS mismatches=[]
+PROTECTED_BLOCK_AUDIT=PASS

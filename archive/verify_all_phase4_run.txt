@@ -1,0 +1,73 @@
+==========================================================================
+verify_all.py — consolidated reproducibility script (Phase 3)
+Regenerates every numerical value printed in the manuscript core (Sections 2-4).
+All checks are deterministic exact computations; see the header on checks vs proofs.
+==========================================================================
+
+A. Finite-field arithmetic sanity (spot checks; axiom-level assurance for all below)
+  [PASS] F4: 2*2 = 3, inverses exist
+  [PASS] F9 = F3[t]/(t^2+1): 2*2 = 1, -1 = 2, inverses exist
+  [PASS] F9: 2+2 = 1 (characteristic 3), 3^{-1} = 6
+
+B. Manuscript Example 4.5 (Candidate A): F9, n = 2, lam = 1, kappa = 0,
+   C = g*S with g = (1,1 | 1,1 | 1,1)   [COMPUTATIONAL CHECK of printed values;
+   the conversion itself is proved in the manuscript, Theorem 4.3]
+   phi1(g,g) = 2, phi2(g,g) = 2, phi3(g,g) = 1, Omega(g,g) = 2  (-1 in F9: 2)
+  [PASS] B1 printed values phi1=2, phi2=2, phi3=1, Omega=2=-1 (correction S6 values)
+  [PASS] B2 C is T_lambda-invariant (lambda-QT) and k_E = 1
+  [PASS] B3 Gamma_Omega = [[2]] has rank 1 -> c = 1; A-hull dim 0; rad_Omega dim 0
+  [PASS] B4 K = 5 by all three printed routes (N-2kE+c, N-kE-dim h, N+2c-s_ext)
+  [PASS] B5 weight-1 exclusion: Omega(e_i, g) = (1,1,2,2,1,1), all nonzero  -- values [1, 1, 2, 2, 1, 1]
+  [PASS] B6 exact d_Q = 2: full dual enumerated (dim 5, 59049 vectors); weight 2 realized by (2,0,0,0,0,1)
+  [PASS] B7 parameters [[6,5,2;1]]_9: maximally entangled K+c = N = 6; BDH K+2(d_Q-1) = 7 = N+c saturated in the established regime d_Q <= (N+2)/2 (manuscript Remark 4.4); unassisted bound violated (7 > 6)
+
+C. Manuscript Example 4.7 (Candidate B) and Proposition 4.6 (pure-v family)
+   [COMPUTATIONAL CHECK of printed values; the family statement d_Q = 1 is proved
+   in the manuscript, Proposition 4.6]
+  [PASS] C1 Candidate B: k_E = 1, Gamma_Omega = [[0]], c = 0, K = 4, d_Q = 1 (exact) -> [[6,4,1]]_9
+  [PASS] C2 distance trap printed value: classical Gray distance of E is 2, quantum distance is 1
+  [PASS] C3 pure-v family: d_Q = 1 for C = V (F9, n=2, lam=1; exact) and for span{(0|v)} (F4, n=1; exact)
+
+D. Manuscript Proposition 4.2 (strictness of h_A inside rad_Omega) and its count
+   [COMPUTATIONAL CHECK of the corrected printed example; strictness is proved in the
+   manuscript, Proposition 4.2]
+   g = (0 | 1+v): pair3(g,g) = (0, 1, 2), Omega(g,g) = 0; dim h_A = 0, dim rad_Omega = 1
+  [PASS] D1 printed values: pair3(g,g) = (0,1,2), Omega(g,g) = 0, h_A = 0, rad_Omega = C (dim 1)
+  [PASS] D2 entanglement trap: true c = 0, wrong c from A-hull = 1 (parameters differ)
+   strictness family over F9, n = 1: 9 distinct one-dimensional codes; 72 nonzero generator vectors
+  [PASS] D3 corrected count (S9): 9 distinct one-dimensional codes, 72 generator vectors (91 lines total)
+
+E. Reduction sanity checks (manuscript Remark 2.8 and Proposition 3.2)
+   [COMPUTATIONAL CHECKS of the printed small examples; the general statements are
+   proved in the manuscript]
+  [PASS] E1 field corner: with d1-blocks zero, phi3 = 0 identically on the sample (pairing decouples)
+  [PASS] E2 idempotent corner: expansion differs (with a=a'=0, b=b'=1: v^2=0 gives v-coefficient 0, u^2=u gives u-coefficient 1 -- the b*b'-term survives only for u^2=u)
+  [PASS] E3 naive transport (Proposition 3.2): true dual of span{(1|v)} has dim 1, naive dual of Phi(C) has dim 2  -- dims 1 vs 2
+
+F. Regime-A structure spot-check and Regime-B counterexamples (manuscript Theorem 3.9,
+   Proposition 3.11) [SPOT-CHECKS of proved statements and VERIFICATIONS of explicit
+   counterexamples; neither constitutes the general proof, which is in the manuscript]
+  [PASS] F1 x^2 - 4 is irreducible over F9 (S a field, Regime A)
+  [PASS] F2a each sample code is genuinely lambda-QT (T_lambda-invariant) - hypothesis of Theorem 3.9
+  [PASS] F2 Regime-A sample (10 fixed codes, F9 n=2 lam=4): dual is the predicted coordinate subspace (Theorem 3.9(a))
+  [PASS] F3 Regime-A sample: h in {0, V} (Theorem 3.9(b) dichotomy)
+  [PASS] F4 Regime-A sample: h = V iff C = A0 x V (Theorem 3.9(b) biconditional)
+  [PASS] F5 Regime-B counterexample C1 = v*e1*S (F9, n=2, lam=3): h = C1, dim 1, h not in {0, V} (Proposition 3.11(a))
+  [PASS] F6 CE-T0c(a): T_nu(h) != h while T_lambda(h) = h (one-sided invariance fails; Proposition 3.11(b))  -- T_nu(h) = span(7, 2) vs h = span(2, 4)
+  [PASS] F7 CE-T0c(b) (k = 5 code): dim h = 1, h = span{(0|v(1+7x))}, T_lambda(h) != h while T_nu(h) = h (Proposition 3.11(b))
+  [PASS] F8 C2 = S(1|v e1) + S(0|v e2) (F9, n=2, lam=3): genuine lambda-QT (T_lambda-invariant), k = 3 (correction S10), non-separable, h = v*e2*S of dim 1 != 0 (Proposition 3.11(a))  -- k = 3, dim pi1 = 2, dim pi2 = 2, dim h = 1
+
+G. One-generator closed form spot-check (manuscript Proposition 3.12(d))
+   [COMPUTATIONAL CHECK of the proved statement on one explicit code]
+  [PASS] G1 C = g*S with g = (e1|0|0), e1 = 2+4x (F9, n=2, lam=3): h = g*W (Proposition 3.12(d)(ii))
+  [PASS] G2 Ann(g) subset W and dim h = dim W - dim Ann(g) (0 = 1 - 1); Ann(g) nontrivial (dim 1)
+
+H. Summary
+  30/30 checks PASS
+
+  Scope statement: every item above is a deterministic exact computation.  Printed
+  numerical values of the manuscript core are certified by B, C, D, E.  Universal
+  statements (Theorems 3.3, 3.5, 3.9; Lemmas 3.1, 3.4; Propositions 3.2, 3.11, 3.12, 4.1, 4.2, 4.6) are
+  PROVED in the manuscript; sections F and G only spot-check proved statements on fixed inputs and
+  verify the properties of explicit counterexamples.  Nothing in this script is a
+  proof of a universal statement.

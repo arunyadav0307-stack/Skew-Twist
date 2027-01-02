@@ -1,0 +1,22 @@
+Python version: 3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]
+Entry point: reproduce_all.py (Python standard library only)
+verify_all.py: PASS; exit=0; seconds=7.389; checks=36/36; fail=0
+Phase A verifier (35 rows): PASS; exit=0; seconds=6.030; rows=35/35; fail=0
+Phase A table generator: PASS; exit=0; seconds=0.025; printed_cases=25; verification_rows=35
+manuscript assembler: PASS; exit=0; seconds=0.026; labels=54; refs/citations=clean
+Tables 1-6 CSV check: PASS; exit=0; seconds=0.026; tables=6/6; rows=25; row_instances=75; cells=525; generator_coefficients=216; fail=0
+Phase 5.2 regression: PASS; exit=0; seconds=1.309; script-level PASS/FAIL=1/0; independent assertions completed
+Phase 10 quotient regression: PASS; exit=0; seconds=0.018; subspaces=23/23; fail=0
+flat source ZIP TeX freshness: PASS; exit=0; seconds=0.002; archive_structure=PASS; archived_TeX_byte_identity=PASS
+
+FINAL PASS/FAIL SUMMARY
+verify_all.py: PASS — checks=36/36; fail=0
+Phase A verifier (35 rows): PASS — rows=35/35; fail=0
+Phase A table generator: PASS — printed_cases=25; verification_rows=35
+manuscript assembler: PASS — labels=54; refs/citations=clean
+Tables 1-6 CSV check: PASS — tables=6/6; rows=25; row_instances=75; cells=525; generator_coefficients=216; fail=0
+Phase 5.2 regression: PASS — script-level PASS/FAIL=1/0; independent assertions completed
+Phase 10 quotient regression: PASS — subspaces=23/23; fail=0
+flat source ZIP TeX freshness: PASS — archive_structure=PASS; archived_TeX_byte_identity=PASS
+SCRIPTS_PASS=8 SCRIPTS_FAIL=0
+TOTAL_RUNTIME_SECONDS=14.827

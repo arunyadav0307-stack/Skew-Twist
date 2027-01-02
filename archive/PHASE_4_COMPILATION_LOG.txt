@@ -1,0 +1,95 @@
+PHASE 4 COMPILATION LOG — main_research_paper.tex
+Date: 2026-12-22. Branch: arena/acd50401-skew-twist. Repo: /home/user/Skew-Twist.
+
+================================================================================
+1. RESULT
+================================================================================
+LaTeX compilation SUCCEEDED. Final output:
+  main_research_paper.pdf — 25 pages, 429,433 bytes.
+  Final pass: 0 errors ("!" lines), 0 undefined references, 0 rerun warnings,
+  26 bibliography entries resolved, 47 labels, all cross-references resolved.
+  Warnings remaining (harmless, standard): 10 hyperref "Token not allowed in a PDF
+  string (PDFDocEncoding)" notices caused by math in section titles/bookmarks, and
+  8 overfull \hbox warnings (max 16.7pt) — typographic, no content affected.
+
+================================================================================
+2. COMPILER AND HOW IT WAS OBTAINED (no TeX was installed in the sandbox)
+================================================================================
+No pdflatex/latex/xelatex/tectonic/tinytex existed in the sandbox, and the usual
+distribution hosts (release-assets.githubusercontent.com, raw.githubusercontent.com,
+objects.githubusercontent.com, *.github.io) are blocked in this environment; PyPI/npm
+routes were exhausted and documented as dead ends earlier in Phase 4. The viable route
+found and used:
+
+  Engine: manuels/texlive.js (GitHub repo, master), downloaded via codeload.github.com
+  (an allowed host): a committed emscripten build of pdftex ("This is pdfTeX, Version
+  3.1415926-1.40.11 (TeX Live 2010)" binary banner) with a committed texmf tree and a
+  prebuilt latex.fmt, driven from Node.js v22.22.3 in the sandbox.
+
+  Location: toolchain/texlivejs/ in the workspace (63 MB, gitignored; re-obtainable from
+  https://codeload.github.com/manuels/texlive.js/tar.gz/refs/heads/master).
+  Harness: toolchain/texlivejs/harness.js — runs pdftex-worker.js in Node with a
+  synchronous XMLHttpRequest shim over local disk (lazy texmf files), a fake web-worker
+  scope, 384 MB heap, and .aux/.out/.log persistence between passes. Three passes were
+  run per compilation (cross-references and hyperref bookmarks stabilize on pass 3).
+
+  Format/packages available in the tree: amsmath, amssymb, amsthm (amscls), amsfonts,
+  base, geometry, graphics, hyperref, natbib, oberdiek, pdftex-def, psnfss, tools, url,
+  ae, carlisle, etc. ABSENT from the tree: mathtools, lmodern, mathrsfs, EC (ecrm*)
+  fonts, elsarticle.cls (supplied locally from source_paper/). The manuscript therefore
+  loads only fontenc, ae, amsmath, amssymb, amsthm, hyperref.
+
+================================================================================
+3. ERRORS ENCOUNTERED AND FIXED (chronological)
+================================================================================
+Run 1 (first integration, 2 passes): compiled to PDF but with real errors —
+  (a) "Font T1/cmr/m/n/10=ecrm1000 ... not loadable: Metric (TFM) file not found"
+      (and ecrm1200, etc.): the elsarticle.cls requires fontenc[T1] at class load, and
+      this tree has no EC (ecrm*) fonts; LaTeX fell back to nullfont, so the first
+      11-page output was truncated/broken.
+      FIX: added \usepackage{ae} to the manuscript preamble (AE virtual T1 fonts,
+      present in every TeX Live; metric-identical to EC by design) and, because the
+      class selects T1 before any preamble line can act, the COMPILE-DIRECTORY COPY of
+      elsarticle.cls was patched to \RequirePackage{ae} immediately before its own
+      \RequirePackage[T1]{fontenc} (the manuscript source and source_paper/elsarticle.cls
+      are unpatched; the patch is documented in the patched file and is needed only for
+      this local toolchain — Overleaf/any full TeX Live has the EC fonts and compiles
+      the unmodified class). Also provided toolchain/texlivejs/t1cmr.fd (maps T1/cmr
+      onto the AE virtual fonts) as a second safeguard.
+  (b) "Text line contains an invalid character" (x2): the Phase 3 core text contained two
+      literal Unicode em-dashes (U+2014) in the proof of Theorem 3.9(a) and in Example 4.5;
+      pdftex rejects them. FIX (typesetting only): replaced by LaTeX "---" in the
+      integrated manuscript (recorded in the dated note appended to
+      manuscript_core_sections_2-4.tex and in PHASE_4_SUPERVISOR_REPORT.md).
+  (c) All citations/labels undefined on pass 2: the harness started every run with a
+      fresh in-memory filesystem, discarding the .aux from the previous run.
+      FIX: harness.js now persists .aux/.out/.log between runs.
+
+Runs after fixes (3 passes each): 0 errors, 0 undefined references, 0 rerun warnings.
+The final 25-page output was inspected: front matter (title, four authors,
+affiliations, abstract, keywords), Introduction (pp. 2–5), Section 2 (pp. 6–8),
+Section 3 (pp. 9–16), Section 4 (pp. 17–21), Section 5 (p. 22), References [1]–[26]
+(pp. 23–25); extracted PDF text shows correct statement numbers (Theorem 3.9,
+Proposition 3.2, Lemma 3.4, Theorem 4.3, Example 4.5, Proposition 4.6, Remark 4.8,
+Lemma 2.5, Corollary 3.10, Definition 2.7 rendered correctly), no "??" anywhere,
+citations [1]–[26] resolved.
+
+================================================================================
+4. WHAT IS IN THE REPOSITORY FROM THIS COMPILATION
+================================================================================
+  main_research_paper.tex   — the complete manuscript source (1,430 lines)
+  main_research_paper.pdf   — the compiled 25-page PDF (committed)
+  build/                    — assembly pipeline (assemble.py + intro/conclusion/bib
+                              fragments), per-pass logs, compile directory with aux/log
+  toolchain/texlivejs/      — engine + texmf + harness (on disk, gitignored)
+
+================================================================================
+5. OVERLEAF-READY PACKAGE (redundant but provided)
+================================================================================
+The manuscript needs only main_research_paper.tex plus the two files already in
+source_paper/: elsarticle.cls and elsarticle-num.bst. It loads only standard packages
+(fontenc, ae, amsmath, amssymb, amsthm, hyperref); \usepackage{ae} ships with every
+TeX Live, so the unmodified class compiles on Overleaf or any standard installation
+with no local patches. Compilation there is expected to reproduce this output (the
+local cls patch and t1cmr.fd were required only because this sandbox's TeX Live
+2016-era tree lacks the EC fonts).

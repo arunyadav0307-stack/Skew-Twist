@@ -1,0 +1,123 @@
+name: manuscript-recovery
+
+# Recovery-only route for the Phase 18 artifact that could not be downloaded.
+# This workflow runs only when this recovery workflow itself is pushed to the
+# current recovery branch. It does not run on ordinary manuscript commits.
+on:
+  push:
+    branches:
+      - arena/fbca6d70-skew-twist
+    paths:
+      - .github/workflows/manuscript-recovery.yml
+
+# A push event on this same-repository branch provides the write token needed
+# to create a draft release. The release contains only the generated PDF;
+# generated output is never committed to the repository. Actions read access
+# is used only to attempt recovery of the original Phase 18 artifact.
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the recovery branch
+        uses: actions/checkout@v4
+
+      - name: Attempt to recover the original Phase 18 artifact
+        id: original
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -u
+          original_dir="$RUNNER_TEMP/phase18-original-artifact"
+          mkdir -p "$original_dir"
+          set +e
+          gh run download 52040100624 --name manuscript-phase18-build \
+            --dir "$original_dir" --repo "$GH_REPO"
+          rc=$?
+          set -e
+          original_pdf=$(find "$original_dir" -type f -name main_research_paper.pdf -print -quit)
+          if [[ $rc -eq 0 && -n "$original_pdf" && -s "$original_pdf" ]]; then
+            echo "recovered=true" >> "$GITHUB_OUTPUT"
+            echo "pdf_dir=$(dirname "$original_pdf")" >> "$GITHUB_OUTPUT"
+            sha256sum "$original_pdf"
+          else
+            echo "recovered=false" >> "$GITHUB_OUTPUT"
+            echo "Original artifact recovery failed with status $rc"
+          fi
+
+      - name: Install standard TeX Live and PDF inspection tools
+        if: steps.original.outputs.recovered != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            poppler-utils \
+            unzip
+
+      - name: Recover original output or build from the unchanged source ZIP
+        env:
+          ORIGINAL_RECOVERED: ${{ steps.original.outputs.recovered }}
+          ORIGINAL_PDF_DIR: ${{ steps.original.outputs.pdf_dir }}
+        run: |
+          set -euo pipefail
+          output_dir="$RUNNER_TEMP/phase20-recovery-output"
+          mkdir -p "$output_dir"
+          if [[ "$ORIGINAL_RECOVERED" == "true" && -n "$ORIGINAL_PDF_DIR" ]]; then
+            cp -a "$ORIGINAL_PDF_DIR/." "$output_dir/"
+            printf 'RECOVERY_SOURCE=original-phase18-artifact\n' > "$output_dir/recovery-source.txt"
+            echo "Using the original Phase 18 artifact"
+          else
+            printf 'RECOVERY_SOURCE=fresh-rebuild\n' > "$output_dir/recovery-source.txt"
+            echo "Original artifact unavailable; performing an explicitly labeled fresh rebuild"
+            if bash submission/build_manuscript.sh "$output_dir"; then
+              exit 0
+            else
+              rc=$?
+              echo "Build script exited with status $rc"
+              if [[ -f "$output_dir/build-status.txt" ]]; then
+                cat "$output_dir/build-status.txt" || true
+              fi
+              exit "$rc"
+            fi
+          fi
+
+      - name: Publish generated PDF as a draft GitHub Release asset
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OUTPUT_DIR: ${{ runner.temp }}/phase20-recovery-output
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          pdf="$OUTPUT_DIR/main_research_paper.pdf"
+          test -s "$pdf"
+          actual_hash=$(sha256sum "$pdf" | awk '{print $1}')
+          recovery_source=$(cat "$OUTPUT_DIR/recovery-source.txt")
+          printf '::notice::Recovery source: %s\n' "$recovery_source"
+          printf '::notice::Recovery PDF SHA-256: %s\n' "$actual_hash"
+          tag="phase20-recovery-${RUN_ID}-${RUN_ATTEMPT}"
+          gh release create "$tag" \
+            --draft \
+            --title "Phase 20 manuscript recovery (${recovery_source}, run ${RUN_ID})" \
+            --notes "Recovery source: ${recovery_source}. Expected Phase 18 PDF SHA-256: 663ce49a31622ec800d72880e0759b48d10a27ea8cdb1887c3e6e0f091b9ee9b. Actual recovery PDF SHA-256: ${actual_hash}. Recovery run: https://github.com/${GH_REPO}/actions/runs/${RUN_ID}. Generated output is not committed to the repository."
+          gh release upload "$tag" "$pdf"
+
+      - name: Upload complete recovery logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manuscript-phase20-recovery-logs
+          path: ${{ runner.temp }}/phase20-recovery-output/
+          if-no-files-found: warn
+          retention-days: 14

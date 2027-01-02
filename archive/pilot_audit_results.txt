@@ -1,0 +1,15 @@
+[A0] GF(4) polynomial-arithmetic table == pilot MUL table: True
+[A1] orbit length of generator under QT shift: 6 (expect <= 5)
+[A2] rank k = 5 (pilot: 5): True
+[A3] |C| = 1024 = 4^5: True
+[A4] brute-force |Hull| = 4 => h = 1 (pilot rank formula: 1): True
+[A5] min distance d = 4 (pilot: 4): True; witness: (0, 0, 2, 1, 1, 0, 1, 0, 0, 0)
+[A6] QT invariance for ALL codewords: True
+[A7] EAQECC [[10,4,>=4;4]]_2: K-c=0 == 2k-n=0: True; Q-Singleton holds: True
+[B1] pilot-separable: k=6, |Hull|=1, dim pi_r=2, dim pi_s=4 => set-theoretically separable: True
+[B1] pilot-labelled-non-separable: k=7, |Hull|=1, dim pi_r=3, dim pi_s=4 => set-theoretically separable: True
+[B2] Gao normal-form check for pilot data (b=a=1+x,l=1): (1+x) | (x^4+x^3+x^2+x+1)? False -> triple is NOT a valid Gao normal form; module is separable (l' = 0).
+[B3] corrected non-separable (b=1+x, l=1, a=1): k=7 (Thm 2.3 predicts 3+5-1-0=7), dim pi_r=3, dim pi_s=5, separable=False
+[B4] Gao Thm 3.3 predicts hull dim = r+s-deg B-deg A = 8-3-4 = 1; brute force |Hull| = 2 -> h = 1 (|Hull|=2^h)
+[B5] match: True
+Audit done.

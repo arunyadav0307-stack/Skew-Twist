@@ -1,0 +1,90 @@
+Phase 4 targeted verification record
+===================================
+Date: 2026-12-24 (UTC)
+Branch: arena/fbca6d70-skew-twist
+Starting commit: d768ab352d28740b2fdf464136919c2648aaf8de
+
+Scope
+-----
+These are deterministic, exact finite checks and reproducibility checks. They do
+not prove a universal theorem, a literature-absence claim, or novelty. The new
+checker uses only the Python standard library.
+
+1. Phase 4 overlap checker
+--------------------------
+Command:
+  python3 -B examples/phase4/phase4_overlap_check.py
+Exit status: 0
+
+Output:
+  FIELD_CHECKS: F9 sigma^2=id; F16 sigma^2!=id (sigma has order 4)
+  EXPLICIT_F9: manuscript_dual=9 JS_dual=81 manuscript_hull=1 JS_hull=1; witness=(1,2,0)
+  OVERLAP_F9_n1: cases=22 LCD_status_differences=0 hull_size_pairs=[((1, 1), 20), ((9, 9), 2)]
+  OVERLAP_F16_n1_sigma2_not_id: cases=36 LCD_status_differences=0 hull_size_pairs=[((1, 1), 34), ((16, 16), 2)]
+  OVERLAP_F81_n2_lambda4: cases=166 LCD_status_differences=0 hull_size_pairs=[((1, 1), 164), ((81, 81), 2)]
+  PHASE4_OVERLAP_CHECK=PASS
+
+What the checker does:
+  * verifies the finite-field inverses and the stated Frobenius behavior;
+  * verifies that x^2-4 is irreducible over F9 and that the resulting S=F81 is a field;
+  * enumerates the stated structural N-invariant S-subspace class (22, 36, and 166 cases);
+  * checks the manuscript coordinate-dual prediction and the {0,V} biconditional in every case;
+  * computes both duals and both hulls using exact linear algebra;
+  * repeats the n=1 dual/hull computations by independent ambient-vector brute force;
+  * verifies the explicit F9 dual mismatch (9 versus 81) and the witness (1,2,0).
+
+The zero LCD-status differences are finite observations on the stated structural
+overlap class only. They do not establish a general equivalence or a novelty claim.
+
+Correction to the exploratory F4 sample
+---------------------------------------
+The earlier exploratory F4, n=2 enumeration is NOT used as Regime-A evidence.
+In characteristic 2, x^2-lambda is not irreducible over F4 (every element is a
+square, giving a repeated factor). Its former (1,1):34 and (16,16):2 counts must
+not be cited as a Regime-A result. The valid F16, n=1, sigma^2!=id sample in the
+output above is a separate computation and has its own stated scope.
+
+2. Manuscript assembler reproduction
+------------------------------------
+Command:
+  python3 build/assemble.py
+Exit status: 0
+
+Output:
+  main_research_paper.tex written: 1588 lines
+  labels: 46 unique: 46
+  undefined refs: []
+  cite keys not in bib: []
+  bib items never cited: []
+
+The Git blob hash of main_research_paper.tex was
+  4f3abfb285fc24e0d34549f31e2ec62f2acf61ce
+both before and after assembly. Thus the generated manuscript was byte-identical
+to the pre-run file. No manuscript source/content edit was made in Phase 4.
+
+3. Consolidated manuscript verifier
+-----------------------------------
+Command:
+  python3 -B verify_all.py
+Exit status: 0
+Summary:
+  30/30 checks PASS
+
+Relevant Regime-A checks in that run were:
+  [PASS] F1 x^2 - 4 is irreducible over F9 (S a field, Regime A)
+  [PASS] F2a each sample code is genuinely lambda-QT (T_lambda-invariant)
+  [PASS] F2 Regime-A sample (10 fixed codes, F9 n=2 lam=4): dual is the predicted coordinate subspace
+  [PASS] F3 Regime-A sample: h in {0, V}
+  [PASS] F4 Regime-A sample: h = V iff C = A0 x V
+
+These are spot-checks of proved statements and explicit examples, not substitutes
+for the manuscript proofs of Theorem 3.9 or the other universal statements.
+
+4. Whitespace and final status
+------------------------------
+Command:
+  git diff --check
+Exit status: 0.
+
+No LaTeX compilation was performed in this Phase 4 pass. Historical compilation
+logs in the repository were not treated as a new compilation check.

@@ -1,0 +1,36 @@
+id,role,inventory,field,q,n,N,lambda,kappa,regime,k,rank_Gamma,rank_Gamma_tilde,rank_Gamma_Omega,dim_h_kappa,dim_rad_Omega,dim_h_E,c_entanglement,K,d_block_alphabet,d_gray_profile,d_Q,eaqecc,separable,R_closed,source
+M01,existing,manuscript,F9,9,1,3,1,0,A,1,1,1,1,0,0,0,1,2,2,2,1,"[[3,2,1;1]]_9",False,False,"Proposition prop:naive (numerical F9, lambda=1, kappa=0 representative; proposition itself is for arbitrary q, lambda, kappa)"
+M02,existing,manuscript,F9,9,1,3,1,0,A,1,1,1,0,0,1,0,1,2,1,2,1,"[[3,2,1;1]]_9",True,False,"Proposition prop:strict (F9, n=1; lambda=1 representative of the arbitrary nonzero lambda)"
+M03a,existing,manuscript,F4,4,2,6,1,0,C,3,0,0,0,3,3,3,0,0,2,2,,K=0,True,True,"Remark rem:criteria-status, Regime-C self-dual witness, kappa=0"
+M03b,existing,manuscript,F4,4,2,6,1,1,C,3,0,0,,3,,,,,2,2,,,True,True,"Remark rem:criteria-status, same Regime-C profile code with kappa=1; no quantum conversion is claimed"
+M04,existing,manuscript,F9,9,2,6,3,0,B,1,0,0,0,1,1,0,1,5,2,2,1,"[[6,5,1;1]]_9",True,True,Proposition prop:sharp(a) code C1 and Example ex:B Candidate B; duplicate source roles consolidated
+M05,existing,manuscript,F9,9,2,6,3,0,B,3,2,2,2,1,1,0,3,3,2,2,1,"[[6,3,1;3]]_9",False,False,Proposition prop:sharp(a) code C2
+M06,existing,manuscript,F9,9,2,6,1,0,B,1,1,1,1,0,0,1,0,4,4,6,2,"[[6,4,2;0]]_9",False,False,Example ex:A Candidate A
+M07,existing,script,F9,9,2,6,3,0,B,5,4,4,4,1,1,0,5,1,1,1,2,"[[6,1,2;5]]_9",True,True,verify_all.py F7; explicit anchor for the existential one-sided-invariance statement in prop:sharp(b) (script-only)
+M08,existing,script,F9,9,2,6,3,0,B,1,1,1,1,0,0,0,1,5,2,2,1,"[[6,5,1;1]]_9",True,True,verify_all.py G1-G2; script-only spot-check of prop:criteria(d)
+M09,existing,script,F9,9,2,6,1,0,B,2,0,0,0,2,2,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,True,verify_all.py C3; script-only pure-v instance V over F9 (not a numbered manuscript example)
+M10,existing,script,F4,4,1,3,1,0,A,1,0,0,0,1,1,0,1,2,1,1,1,"[[3,2,1;1]]_4",True,True,verify_all.py C3; script-only pure-v instance over F4
+M11,existing,script,F9,9,2,6,3,0,B,1,0,0,0,1,1,0,1,5,2,2,1,"[[6,5,1;1]]_9",True,True,Historical EX-A4 and the e2 idempotent in C2; explicit pure-v sister witness (script-only)
+M12,existing,script,F4,4,2,6,1,0,C,1,0,0,0,1,1,1,0,4,2,2,1,"[[6,4,1;0]]_4",True,False,CT2_COUNTEREXAMPLES_AND_LIMITATIONS.md CT2-C4; script-only characteristic-two self-orthogonal witness
+M13,existing,script,F9,9,1,3,1,0,A,1,1,1,0,0,1,1,0,1,2,2,1,"[[3,1,1;0]]_9",False,False,verify_all.py H1; old-rule regression. The Euclidean tuple below is a separate check and does not validate the rejected old Omega-dual argument
+M14,existing,script,F9,9,1,3,1,0,A,2,2,2,2,0,0,1,1,0,1,1,,K=0,True,False,verify_all.py H2; K=0 proper-boundary regression
+M15,existing,script,F9,9,1,3,1,0,A,3,3,3,3,0,0,0,3,0,1,1,,K=0,True,True,verify_all.py H3; full-space K=0 regression
+A01,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,True,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A02,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,False,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A03,audit,audit,F9,9,2,6,4,0,A,2,0,0,0,2,2,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,True,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A04,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,0,2,4,2,2,1,"[[6,4,1;2]]_9",False,False,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A05,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,0,2,4,2,2,1,"[[6,4,1;2]]_9",False,False,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A06,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,True,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A07,audit,audit,F9,9,2,6,4,0,A,4,2,2,2,2,2,0,4,2,1,1,1,"[[6,2,1;4]]_9",True,True,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A08,audit,audit,F9,9,2,6,4,0,A,2,2,2,0,0,2,0,2,4,1,2,1,"[[6,4,1;2]]_9",True,False,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A09,audit,audit,F9,9,2,6,4,0,A,2,2,2,2,0,0,2,0,2,2,3,2,"[[6,2,2;0]]_9",False,False,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+A10,audit,audit,F9,9,2,6,4,0,A,2,0,0,0,2,2,0,2,4,1,1,1,"[[6,4,1;2]]_9",True,True,"verify_all.py F2 fixed Regime-A sample; audit benchmark, not a manuscript example"
+N01,new,new,F2,2,2,6,1,0,C,2,2,2,0,0,2,2,0,2,3,4,2,"[[6,2,2;0]]_2",False,False,"Phase 24 deterministic S-closure; Regime C, strict h_A < rad_Omega, c=0"
+N02,new,new,F2,2,2,6,1,0,C,2,0,0,0,2,2,0,2,4,2,2,2,"[[6,4,2;2]]_2",False,False,Phase 24 deterministic S-closure; full classical hull but trivial Euclidean hull
+N03,new,new,F2,2,3,9,1,0,B,2,2,2,0,0,2,0,2,7,4,6,2,"[[9,7,2;2]]_2",False,False,"Phase 24 deterministic S-closure; Regime B, high Gray distance and c=k"
+N04,new,new,F2,2,3,9,1,0,B,3,3,3,0,0,3,1,2,5,4,4,2,"[[9,5,2;2]]_2",False,False,"Phase 24 deterministic S-closure; Regime B, intermediate Euclidean hull and strict h_A < rad_Omega"
+N05,new,new,F3,3,2,6,1,0,B,2,1,1,0,1,2,1,1,3,2,2,2,"[[6,3,2;1]]_3",False,False,"Phase 24 deterministic S-closure; Regime B, intermediate classical and Euclidean hulls"
+N06,new,new,F3,3,2,6,2,0,A,2,2,2,0,0,2,0,2,4,3,4,2,"[[6,4,2;2]]_3",False,False,"Phase 24 deterministic S-closure; Regime A, strict h_A < rad_Omega and c=k"
+N07,new,new,F3,3,3,9,1,0,C,2,1,1,1,1,1,2,0,5,4,6,2,"[[9,5,2;0]]_3",False,False,"Phase 24 deterministic S-closure; Regime C, nonzero classical/Omega hull and c=0"
+N08,new,new,F3,3,3,9,2,0,C,3,3,3,3,0,0,2,1,4,3,5,2,"[[9,4,2;1]]_3",False,False,"Phase 24 deterministic S-closure; Regime C, distinct lambda and Euclidean hull dimension two"
+N09,new,new,F3,3,3,9,1,0,C,3,3,3,3,0,0,0,3,6,4,5,3,"[[9,6,3;3]]_3",False,False,"Phase 24 deterministic S-closure; Regime C, exact quantum distance three and c=k"

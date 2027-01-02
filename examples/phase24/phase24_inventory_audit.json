@@ -1,0 +1,75 @@
+{
+  "all_nine_new_distinct_from_structured_old": true,
+  "comparison_count": 387,
+  "current_existing_audit_record_count": 26,
+  "limitation": "The structured comparison covers explicit old records, not every random/census code or the published literature. EX-A7 and source_paper benchmarks are reported separately and are not used as a novelty proof.",
+  "matches_by_new_id": {
+    "N01": [],
+    "N02": [],
+    "N03": [],
+    "N04": [],
+    "N05": [],
+    "N06": [],
+    "N07": [],
+    "N08": [],
+    "N09": []
+  },
+  "method": "independent base-p field arithmetic and RREF; signature=(field,n,lambda,canonical RREF basis); kappa is deliberately not part of the profile-code identity",
+  "new_new_distinct": true,
+  "new_record_count": 9,
+  "new_with_structured_old_match": {},
+  "phase0_register_ids_checked": [
+    "EX-A1",
+    "EX-A2",
+    "EX-A3",
+    "EX-A4",
+    "EX-A5",
+    "EX-A6",
+    "EX-A7",
+    "EX-M1",
+    "EX-M2",
+    "EX-M3",
+    "EX-M4",
+    "EX-M5a",
+    "EX-M5b",
+    "EX-M5c",
+    "EX-M6"
+  ],
+  "phase1_structured_record_count": 17,
+  "schema": "phase24-inventory-audit-v1",
+  "structured_old_record_count": 43,
+  "unstructured_or_excluded_records": [
+    {
+      "id": "EX-A1",
+      "reason": "F27 general linear counterexample; no \u03bb-QT for any \u03bb; excluded from \u03bb-QT deduplication."
+    },
+    {
+      "id": "EX-A2",
+      "reason": "F27, \u03ba=1 slot-asymmetry example; no field overlap with the prime-field new rows."
+    },
+    {
+      "id": "EX-A3",
+      "reason": "F4 CT2-C4 self-orthogonal witness; represented by current M12."
+    },
+    {
+      "id": "EX-A4",
+      "reason": "F9 pure-v sister/V examples; represented by current M04/M09/M11 as applicable."
+    },
+    {
+      "id": "EX-A5",
+      "reason": "Not \u03bb-QT under the current definition; excluded from new-code deduplication."
+    },
+    {
+      "id": "EX-A6",
+      "reason": "Different pilot/double-cyclic frameworks; not comparable to this manuscript's alphabet."
+    },
+    {
+      "id": "EX-A7",
+      "reason": "F3/F4/F8/F9 census and stress tests; no complete explicit basis register, so it cannot prove or disprove literature-wide novelty."
+    },
+    {
+      "id": "source_paper:F2/F3 benchmarks",
+      "reason": "Different alphabet/framework and separate earlier paper; excluded rather than relabeled."
+    }
+  ]
+}

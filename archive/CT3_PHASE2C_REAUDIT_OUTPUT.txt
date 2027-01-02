@@ -1,0 +1,96 @@
+========================================================================
+R1 — Candidate A: E = span{(1,1|1,1|1,1)}, F9, n=2, lam=1, kappa=0
+========================================================================
+[A] N=6, k_E=1, dim_F C=1
+   Gamma_Omega=[[2]]  -> rank c = 1
+   rad_Omega = E cap dual : dim 0 (A-hull dim 0)
+   K = N - 2kE + c        = 5
+   K = N - kE - dim rad   = 5   (must equal)
+   s_ext = 2c+2*dimh+c    = 3;  K = N + 2c - s_ext = 5   (must equal)
+   encoder bound K+c<=N   : 5+1=6 <= 6 : True
+   dim(Omega-dual)        = 5
+   d_Q (dual \ E, Ph2B)   = 2
+   d_Q (dual \ rad, lit.) = 2   (must be equal: D\(E cap D) = D\E)
+   BDH Singleton n+c-K >= 2(d-1): 6+1-5=2 >= 2 : True
+   unassisted Singleton K+2(d-1) <= N: 5+2=7 <= 6 : False
+   classical distance: a-metric (length n=2 over A) = 2; Gray/F9^6-metric = 6
+   T_lambda-invariance of C: True
+
+========================================================================
+R2 — Candidate B: C = v*e1S (e1 = 2+4x), F9, n=2, lam=3, kappa=0 (split-S)
+========================================================================
+[B] N=6, k_E=1, dim_F C=1
+   Gamma_Omega=[[0]]  -> rank c = 0
+   rad_Omega = E cap dual : dim 1 (A-hull dim 1)
+   K = N - 2kE + c        = 4
+   K = N - kE - dim rad   = 4   (must equal)
+   s_ext = 2c+2*dimh+c    = 2;  K = N + 2c - s_ext = 4   (must equal)
+   encoder bound K+c<=N   : 4+0=4 <= 6 : True
+   dim(Omega-dual)        = 5
+   d_Q (dual \ E, Ph2B)   = 1
+   d_Q (dual \ rad, lit.) = 1   (must be equal: D\(E cap D) = D\E)
+   BDH Singleton n+c-K >= 2(d-1): 6+0-4=2 >= 0 : True
+   unassisted Singleton K+2(d-1) <= N: 4+0=4 <= 6 : True
+   classical Gray distance of E = 2 (Phase 2B W1: d(C)=2 in Gray metric)
+
+========================================================================
+R3 — Adversarial: 0 != rad_Omega strictly inside E (c=1, k_E=2)
+========================================================================
+   E = span{g1=(1, 1, 1, 1, 1, 1), g2=(0, 0, 0, 0, 1, 2)}
+[R3] N=6, k_E=2, dim_F C=2
+   Gamma_Omega=[[2, 0], [0, 0]]  -> rank c = 1
+   rad_Omega = E cap dual : dim 1 (A-hull dim 1)
+   K = N - 2kE + c        = 3
+   K = N - kE - dim rad   = 3   (must equal)
+   s_ext = 2c+2*dimh+c    = 5;  K = N + 2c - s_ext = 3   (must equal)
+   encoder bound K+c<=N   : 3+1=4 <= 6 : True
+   dim(Omega-dual)        = 4
+   d_Q (dual \ E, Ph2B)   = 2
+   d_Q (dual \ rad, lit.) = 2   (must be equal: D\(E cap D) = D\E)
+   BDH Singleton n+c-K >= 2(d-1): 6+1-3=4 >= 2 : True
+   unassisted Singleton K+2(d-1) <= N: 3+2=5 <= 6 : True
+   rad_Omega = [(0, 0, 0, 0, 1, 2)] strictly inside E (dim 1 < 2): entanglement from rad_Omega only
+
+========================================================================
+R4 — Adversarial: A-hull vs rad_Omega entanglement trap (F9, n=1, C = span{(0|1+v)})
+========================================================================
+[R4 true] N=3, k_E=1, dim_F C=1
+   Gamma_Omega=[[0]]  -> rank c = 0
+   rad_Omega = E cap dual : dim 1 (A-hull dim 0)
+   K = N - 2kE + c        = 1
+   K = N - kE - dim rad   = 1   (must equal)
+   s_ext = 2c+2*dimh+c    = 2;  K = N + 2c - s_ext = 1   (must equal)
+   encoder bound K+c<=N   : 1+0=1 <= 3 : True
+   dim(Omega-dual)        = 2
+   d_Q (dual \ E, Ph2B)   = 1
+   d_Q (dual \ rad, lit.) = 1   (must be equal: D\(E cap D) = D\E)
+   BDH Singleton n+c-K >= 2(d-1): 3+0-1=2 >= 0 : True
+   unassisted Singleton K+2(d-1) <= N: 1+0=1 <= 3 : True
+   pair3(g,g) = (0, 1, 2), Omega(g,g) = 0
+   TRUE: c = rank Gamma_Omega = 0, K = 1
+   WRONG (A-hull route): c_wrong = kE - dim h_A = 1 - 0 = 1, K_wrong = 2
+   -> using the A-hull as entanglement source gives WRONG parameters: True
+   CORRECTION CHECK: F4 n=1 g=(1|v): pair3=(1, 0, 0), Omega(g,g)=1 (Phase 2B wrote 2=0; the plain dot is 2 but Omega is 1)
+
+========================================================================
+R5 — Random cross-checks over F9 (n=2, lam=1) and F4 (n=1, lam=1)
+========================================================================
+   random codes checked: 880; failures: 0
+
+========================================================================
+R6 — Distance sanity: d_Q vs classical distances (both candidates)
+========================================================================
+   Candidate A: d_Q = 2 (quantum) vs d_a(C) = 2 (A-metric) vs d_Gray(E) = 6 — coincidentally
+                d_Q = d_a here, but d_Gray = 6; Phase 2B never converted between them.
+   Candidate B: d_Q = 1 (quantum) vs d_Gray(E) = 2 (classical) — d_Q < d_Gray: the trap.
+   Interpretation: d_Q = 1 means the EAQECC corrects 0 errors (valid, distance-trivial),
+                 NOT distance 0 (which would be a degenerate/non-code).
+
+========================================================================
+   PASS - R1 Candidate A
+   PASS - R2 Candidate B
+   PASS - R3 rad_Omega strict inside E
+   PASS - R4 A-hull vs rad_Omega trap (correct example)
+   PASS - R5 random cross-checks
+SUMMARY: 5/5 re-audit groups PASS, 0 FAIL
+Reproduce: python3 CT3_PHASE2C_REAUDIT.py > CT3_PHASE2C_REAUDIT_OUTPUT.txt

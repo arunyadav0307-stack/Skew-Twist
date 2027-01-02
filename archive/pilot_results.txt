@@ -1,0 +1,14 @@
+=== Part A: QT code over GF(4) ===
+GF(4): w=2, lambda=w^2=3, lambda^3=1 (expect 1)
+Generator rows=5, n=10, rank k=5, pivots=[0, 1, 2, 3, 4]
+rank(G G^dagger)=4 => Hermitian hull dim h=1
+QT invariance (row0 shifted in code): True
+min distance d=4 (enumeration over 4^5)
+Classical [10,5,4]_4, h=1 => EAQECC [[10,4,>=4;4]]_2 (Guenda/Galindo hull construction), K-c=0
+
+=== Part B: Z2 double-cyclic ===
+Separable (b=1+x,a=1+x): k=6, h=0; Gao-Wu-Fu predicts h=0 => match=True
+Non-separable (l=1): k=7, h=0
+Double-cyclic invariance: separable True  non-separable True
+Brute force: |C|=128, |Hull|=1 => h=0, matches rank formula=True
+Pilot done.

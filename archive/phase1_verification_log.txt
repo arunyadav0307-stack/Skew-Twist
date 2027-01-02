@@ -1,0 +1,58 @@
+========================================================================================
+SKEW-TWIST PHASE 1 — DUAL-ENGINE INDEPENDENT VERIFICATION SUITE
+Pure Python 3.11 Standard Library Only (Engine A + Independent Engine B, zero shared code)
+========================================================================================
+
+[STEP 1] Verifying Finite Field Axioms (Engine A & Independent Engine B)...
+  F4  | F_4 = F_2[α]/<α^2 + α + 1> (encoding: 0=0, 1=1, 2=α, 3=α+1) -> DUAL-ENGINE ARITHMETIC & AXIOMS PASS
+  F8  | F_8 = F_2[α]/<α^3 + α + 1> (encoding: a0 + 2*a1 + 4*a2 <-> a0 + a1*α + a2*α^2) -> DUAL-ENGINE ARITHMETIC & AXIOMS PASS
+  F9  | F_9 = F_3[α]/<α^2 + 1> (encoding: a0 + 3*a1 <-> a0 + a1*α) -> DUAL-ENGINE ARITHMETIC & AXIOMS PASS
+  F16 | F_16 = F_2[α]/<α^4 + α + 1> (encoding: a0 + 2*a1 + 4*a2 + 8*a3 <-> a0 + a1*α + a2*α^2 + a3*α^3) -> DUAL-ENGINE ARITHMETIC & AXIOMS PASS
+  F25 | F_25 = F_5[α]/<α^2 + α + 2> (encoding: a0 + 5*a1 <-> a0 + a1*α) -> DUAL-ENGINE ARITHMETIC & AXIOMS PASS
+  F27 | F_27 = F_3[α]/<α^3 - α + 1> (encoding: a0 + 3*a1 + 9*a2 <-> a0 + a1*α + a2*α^2) -> DUAL-ENGINE ARITHMETIC & AXIOMS PASS
+
+[STEP 2] Dual-Engine Regression Check on Existing Manuscript Examples (NOT counted as new)...
+  BASE-01 | main_research_paper.tex Example 4.5 ([[6,5,2;1]]_9) -> PASS (A==B) | k=1, hA=0, radO=0, c=1, K=5, dQ=2 ([[6,5,2;1]]_9), dA=4, dGray=6, dim C^perp_0=3 (3n-k=5)
+  BASE-02 | main_research_paper.tex Example 4.7 ([[6,4,1]]_9) -> PASS (A==B) | k=1, hA=1, radO=1, c=0, K=4, dQ=1 ([[6,4,1;0]]_9), dA=2, dGray=2, dim C^perp_0=5 (3n-k=5)
+
+[STEP 3] Dual-Engine Full Audit of 15 Genuinely NEW λ-QT Examples (EX-01..EX-15)...
+  EX-01 | F8  n=2(N= 6) lam=3 (α + 1)      κ=1 reg=C k=3 r(Γ~)=2 h=1(dir=1) dA=1 dG=1 | Classical κ=1 (h==L:False, hTlam:False, hTnu:True, omit3:2, idem:0) -> DUAL-ENGINE PASS
+  EX-02 | F8  n=2(N= 6) lam=3 (α + 1)      κ=1 reg=C k=3 r(Γ~)=2 h=1(dir=1) dA=2 dG=2 | Classical κ=1 (h==L:True, hTlam:True, hTnu:False, omit3:1, idem:0) -> DUAL-ENGINE PASS
+  EX-03 | F4  n=2(N= 6) lam=2 (α)          κ=1 reg=C k=4 r(Γ~)=2 h=2(dir=2) dA=1 dG=1 | Classical κ=1 (h==L:True, hTlam:True, hTnu:True, omit3:2, idem:0) -> DUAL-ENGINE PASS
+  EX-04 | F9  n=2(N= 6) lam=3 (α)          κ=1 reg=B k=4 r(Γ~)=2 h=2(dir=2) dA=1 dG=1 | Classical κ=1 (h==L:True, hTlam:True, hTnu:True, omit3:4, idem:2) -> DUAL-ENGINE PASS
+  EX-05 | F27 n=3(N= 9) lam=2 (2)          κ=1 reg=C k=3 r(Γ~)=2 h=1(dir=1) dA=3 dG=3 | Classical κ=1 (h==L:True, hTlam:True, hTnu:True, omit3:2, idem:0) -> DUAL-ENGINE PASS
+  EX-06 | F16 n=2(N= 6) lam=1 (1)          κ=1 reg=C k=3 r(Γ~)=2 h=1(dir=1) dA=1 dG=1 | Classical κ=1 (h==L:True, hTlam:True, hTnu:True, omit3:3, idem:1) -> DUAL-ENGINE PASS
+  EX-07 | F4  n=4(N=12) lam=1 (1)          κ=0 reg=C k=3 r(Γ~)=2 h=1(dir=1) dA=5 dG=7 | EAQECC=[[12,8,2;2]]_4 (hA=1, radO=1, c=2, K=8, dQ=2, pure=True, MDS=False, ent_ass=False) -> DUAL-ENGINE PASS
+  EX-08 | F4  n=3(N= 9) lam=2 (α)          κ=0 reg=A k=3 r(Γ~)=3 h=0(dir=0) dA=4 dG=5 | EAQECC=[[9,5,3;2]]_4 (hA=0, radO=1, c=2, K=5, dQ=3, pure=True, MDS=False, ent_ass=False) -> DUAL-ENGINE PASS
+  EX-09 | F4  n=3(N= 9) lam=1 (1)          κ=0 reg=B k=3 r(Γ~)=3 h=0(dir=0) dA=4 dG=5 | EAQECC=[[9,3,2;0]]_4 (hA=0, radO=3, c=0, K=3, dQ=2, pure=True, MDS=False, ent_ass=False) -> DUAL-ENGINE PASS
+  EX-10 | F8  n=2(N= 6) lam=3 (α + 1)      κ=0 reg=C k=2 r(Γ~)=2 h=0(dir=0) dA=3 dG=5 | EAQECC=[[6,3,3;1]]_8 (hA=0, radO=1, c=1, K=3, dQ=3, pure=True, MDS=True, ent_ass=True) -> DUAL-ENGINE PASS
+  EX-11 | F8  n=2(N= 6) lam=3 (α + 1)      κ=0 reg=C k=4 r(Γ~)=4 h=0(dir=0) dA=2 dG=3 | EAQECC=[[6,2,5;4]]_8 (hA=0, radO=0, c=4, K=2, dQ=5, pure=True, MDS=False, ent_ass=True) -> DUAL-ENGINE PASS
+  EX-12 | F27 n=2(N= 6) lam=2 (2)          κ=0 reg=A k=2 r(Γ~)=2 h=0(dir=0) dA=3 dG=5 | EAQECC=[[6,4,3;2]]_27 (hA=0, radO=0, c=2, K=4, dQ=3, pure=True, MDS=True, ent_ass=True) -> DUAL-ENGINE PASS
+  EX-13 | F16 n=2(N= 6) lam=1 (1)          κ=0 reg=C k=3 r(Γ~)=3 h=0(dir=0) dA=2 dG=4 | EAQECC=[[6,2,4;2]]_16 (hA=0, radO=1, c=2, K=2, dQ=4, pure=True, MDS=True, ent_ass=True) -> DUAL-ENGINE PASS
+  EX-14 | F25 n=2(N= 6) lam=2 (2)          κ=0 reg=B k=3 r(Γ~)=3 h=0(dir=0) dA=2 dG=4 | EAQECC=[[6,3,4;3]]_25 (hA=0, radO=0, c=3, K=3, dQ=4, pure=True, MDS=True, ent_ass=True) -> DUAL-ENGINE PASS
+  EX-15 | F4  n=3(N= 9) lam=1 (1)          κ=0 reg=B k=5 r(Γ~)=2 h=3(dir=3) dA=1 dG=1 | EAQECC=[[9,1,3;2]]_4 (hA=3, radO=3, c=2, K=1, dQ=3, pure=False, MDS=False, ent_ass=False) -> DUAL-ENGINE PASS
+
+[STEP 4] Dual-Engine Independent Verification of Lemma 3.4 & Proposition 3.12(c) Audit Counterexamples...
+  AUDIT-01: {"id": "AUDIT-01", "purpose": "Refutes Lemma 3.4 (dim C^{perp_0} = 3n - k) on existing manuscript Example 4.5 [[6,5,2;1]]_9", "field": "F_9 = F_3[α]/<α^2 + 1> (encoding: a0 + 3*a1 <-> a0 + a1*α)", "n": 2, "N": 6, "k": 1, "3n_minus_k": 5, "dim_C_perp_0_direct": 3, "Gamma_tilde_zero": false, "T_lambda_invariant": true, "hull_dim": 0, "C_strict_subset_C_perp_0": true, "lemma_3_4_false_here": true} -> DUAL-ENGINE VERIFIED
+  AUDIT-02: {"id": "AUDIT-02", "purpose": "Refutes Lemma 3.4 (dim C^{perp_0} = 3n - k) on a genuine T_1-invariant lambda-QT code over F_4, n=4, lam=1", "field": "F_4 = F_2[α]/<α^2 + α + 1> (encoding: 0=0, 1=1, 2=α, 3=α+1)", "n": 4, "N": 12, "k": 2, "3n_minus_k": 10, "dim_C_perp_0_direct": 6, "Gamma_tilde_zero": true, "T_lambda_invariant": true, "hull_dim": 2, "C_strict_subset_C_perp_0": true, "lemma_3_4_false_here": true} -> DUAL-ENGINE VERIFIED
+  AUDIT-03: {"id": "AUDIT-03", "purpose": "Strict self-orthogonality (C subsetneq C^{perp_0}) on genuine T_1-invariant lambda-QT code over F_4, n=4, lam=1 (Gamma=0, k=5, dim C^{perp_0}=7 > k=5; contrast AUDIT-02 where dim C^{perp_0}=6 != 10=3n-k)", "field": "F_4 = F_2[α]/<α^2 + α + 1> (encoding: 0=0, 1=1, 2=α, 3=α+1)", "n": 4, "N": 12, "k": 5, "3n_minus_k": 7, "dim_C_perp_0_direct": 7, "Gamma_tilde_zero": true, "T_lambda_invariant": true, "hull_dim": 5, "C_strict_subset_C_perp_0": true, "lemma_3_4_false_here": false} -> DUAL-ENGINE VERIFIED
+  AUDIT-01b: {"id": "AUDIT-01b", "purpose": "Minimal n=1 counterexample refuting Lemma 3.4: C = F(1|1) in F_9^3 (k=1, 3n-k=2, dim C^{perp_0}=0 != 2)", "field": "F_9 = F_3[α]/<α^2 + 1> (encoding: a0 + 3*a1 <-> a0 + a1*α)", "n": 1, "N": 3, "generators_str": ["(1 (1) | 1 (1) | 1 (1))"], "k": 1, "3n_minus_k": 2, "dim_C_perp_0_direct": 0, "lemma_3_4_false_here": true} -> DUAL-ENGINE VERIFIED
+  AUDIT-04: {"id": "AUDIT-04", "purpose": "Proposition 3.12(c) audit: manuscript proof at L977-982 cites false Lemma 3.4, whereas statement C=C^{perp_0} iff (Gamma=0 and 2k=3n) holds for kappa=0 via Prop 4.1 nondegeneracy of Omega", "field": "F_4 = F_2[α]/<α^2 + α + 1> (encoding: 0=0, 1=1, 2=α, 3=α+1)", "n": 2, "N": 6, "generators_str": ["(1 (1), 1 (1) | 0 (0), 0 (0) | 0 (0), 0 (0))", "(0 (0), 0 (0) | 0 (0), 0 (0) | 1 (1), 0 (0))", "(0 (0), 0 (0) | 0 (0), 0 (0) | 0 (0), 1 (1))"], "k": 3, "2k": 6, "3n": 6, "Gamma_tilde_zero": true, "dim_C_perp_0_direct": 3, "C_eq_C_perp_0": true, "is_T_lambda_invariant": true, "published_proof_valid": false, "statement_true_for_kappa_0": true} -> DUAL-ENGINE VERIFIED
+  AUDIT-05: {"id": "AUDIT-05", "purpose": "Verifies Theorem 4.3(c) edge case: E^{perp_Omega} subsetneq E (non-self-dual!) has E^{perp_Omega}\\E = empty so d_Q is undefined", "field": "F_9 = F_3[α]/<α^2 + 1> (encoding: a0 + 3*a1 <-> a0 + a1*α)", "n": 2, "N": 6, "generators_str": ["(1 (1), 0 (0) | 0 (0), 0 (0) | 0 (0), 0 (0))", "(0 (0), 1 (1) | 0 (0), 0 (0) | 0 (0), 0 (0))", "(0 (0), 0 (0) | 0 (0), 0 (0) | 1 (1), 0 (0))", "(0 (0), 0 (0) | 0 (0), 0 (0) | 0 (0), 1 (1))"], "k_E": 4, "dim_E_dual": 2, "dim_rad_Omega": 2, "c_rank_Gamma_Omega": 2, "K": 0, "E_perp_Omega_subseteq_E": true, "E_omega_self_dual": false, "d_Q": null, "dual_Omega_min_nonzero_wt": 1} -> DUAL-ENGINE VERIFIED
+
+[STEP 5] Diversity & Coverage Summary:
+  New examples constructed & dual-verified : 15 (EX-01, EX-02, EX-03, EX-04, EX-05, EX-06, EX-07, EX-08, EX-09, EX-10, EX-11, EX-12, EX-13, EX-14, EX-15)
+  Fields covered                            : ['F4', 'F8', 'F9', 'F16', 'F25', 'F27'] (q = [4, 8, 9, 16, 25, 27])
+  Block lengths n covered                   : [2, 3, 4]
+  Regimes covered                          : {'A': ['EX-08', 'EX-12'], 'B': ['EX-04', 'EX-09', 'EX-14', 'EX-15'], 'C': ['EX-01', 'EX-02', 'EX-03', 'EX-05', 'EX-06', 'EX-07', 'EX-10', 'EX-11', 'EX-13']}
+  κ = 0 (EAQECC-eligible)                  : ['EX-07', 'EX-08', 'EX-09', 'EX-10', 'EX-11', 'EX-12', 'EX-13', 'EX-14', 'EX-15'] (9 examples)
+  κ ≠ 0 (Galois pairing)                   : ['EX-01', 'EX-02', 'EX-03', 'EX-04', 'EX-05', 'EX-06'] (6 examples; σ²≠id: ['EX-01', 'EX-02', 'EX-05', 'EX-06'])
+  Hull dimensions covered                   : [0, 1, 2, 3]
+  φ₃ strictly changes hull dim             : ['EX-01', 'EX-04', 'EX-05', 'EX-06']
+  Idempotent v²=v changes hull dim          : ['EX-01', 'EX-02', 'EX-03', 'EX-05', 'EX-15']
+  Right-slot h_κ(C) ≠ naive left-slot L    : ['EX-01']
+  Strict h_A ⊊ rad_Omega (c_true ≠ c_hA)   : ['EX-08', 'EX-09', 'EX-10', 'EX-13']
+  BDH-saturated MDS EAQECCs                : ['EX-10', 'EX-12', 'EX-13', 'EX-14']
+  Strictly entanglement-assisted EAQECCs   : ['EX-10', 'EX-11', 'EX-12', 'EX-13', 'EX-14']
+  Total elapsed time                       : 8.582 s
+========================================================================================

@@ -1,0 +1,119 @@
+[
+  {
+    "family": "Example 5.1 (F_4^4, n=5, lam=1, k=1)",
+    "orbits": "[(1, 1), (2, 2), (1, 1), (2, 2), (1, 1), (2, 2), (1, 1), (2, 2)]",
+    "total_codes": 4096,
+    "nonzero_joint_terms": 65,
+    "lcd_codes": 256,
+    "mean_hull_dim": "4",
+    "var_hull_dim": "4"
+  },
+  {
+    "family": "Example 5.2 (F_8, n=7, lam=1, k=1)",
+    "orbits": "[(1, 1), (6, 1)]",
+    "total_codes": 128,
+    "nonzero_joint_terms": 16,
+    "lcd_codes": 4,
+    "mean_hull_dim": "3/2",
+    "var_hull_dim": "3/8"
+  },
+  {
+    "family": "F_16/F_4 (n=5, lam=1, k=1)",
+    "orbits": "[(1, 2), (4, 2)]",
+    "total_codes": 32,
+    "nonzero_joint_terms": 10,
+    "lcd_codes": 4,
+    "mean_hull_dim": "2",
+    "var_hull_dim": "1"
+  },
+  {
+    "family": "F_4 (n=5, lam=omega, k=1)",
+    "orbits": "[(1, 1), (2, 2)]",
+    "total_codes": 8,
+    "nonzero_joint_terms": 6,
+    "lcd_codes": 4,
+    "mean_hull_dim": "1",
+    "var_hull_dim": "1"
+  },
+  {
+    "family": "Example 5.3 (F_4 x F_16, n=5, lam=(omega,1), k=1)",
+    "orbits": "[(1, 1), (2, 2), (1, 2), (4, 2)]",
+    "total_codes": 256,
+    "nonzero_joint_terms": 40,
+    "lcd_codes": 16,
+    "mean_hull_dim": "3",
+    "var_hull_dim": "2"
+  },
+  {
+    "family": "F_3 (n=4, lam=1, k=0)",
+    "orbits": "[(1, 1), (1, 1), (1, 2)]",
+    "total_codes": 8,
+    "nonzero_joint_terms": 5,
+    "lcd_codes": 8,
+    "mean_hull_dim": "0",
+    "var_hull_dim": "0"
+  },
+  {
+    "family": "F_3 (n=4, lam=-1, k=0)",
+    "orbits": "[(2, 2)]",
+    "total_codes": 4,
+    "nonzero_joint_terms": 3,
+    "lcd_codes": 2,
+    "mean_hull_dim": "1",
+    "var_hull_dim": "1"
+  },
+  {
+    "family": "F_9 (n=4, lam=1, k=1)",
+    "orbits": "[(1, 1), (1, 1), (1, 1), (1, 1)]",
+    "total_codes": 16,
+    "nonzero_joint_terms": 5,
+    "lcd_codes": 16,
+    "mean_hull_dim": "0",
+    "var_hull_dim": "0"
+  },
+  {
+    "family": "F_9 (n=4, lam=i, k=1)",
+    "orbits": "[(2, 2)]",
+    "total_codes": 4,
+    "nonzero_joint_terms": 3,
+    "lcd_codes": 2,
+    "mean_hull_dim": "1",
+    "var_hull_dim": "1"
+  },
+  {
+    "family": "F_9 (n=4, lam=-1, k=1)",
+    "orbits": "[(2, 1), (2, 1)]",
+    "total_codes": 16,
+    "nonzero_joint_terms": 6,
+    "lcd_codes": 4,
+    "mean_hull_dim": "1",
+    "var_hull_dim": "1/2"
+  },
+  {
+    "family": "F_9 (n=8, lam=1, k=1)",
+    "orbits": "[(1, 1), (1, 1), (1, 1), (1, 1), (2, 1), (2, 1)]",
+    "total_codes": 256,
+    "nonzero_joint_terms": 21,
+    "lcd_codes": 64,
+    "mean_hull_dim": "1",
+    "var_hull_dim": "1/2"
+  },
+  {
+    "family": "F_25 (n=6, lam=1, k=1)",
+    "orbits": "[(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]",
+    "total_codes": 64,
+    "nonzero_joint_terms": 7,
+    "lcd_codes": 64,
+    "mean_hull_dim": "0",
+    "var_hull_dim": "0"
+  },
+  {
+    "family": "Example 5.4 (F_32, n=31, lam=1, k=1)",
+    "orbits": "[(1, 1), (10, 1), (10, 1), (10, 1)]",
+    "total_codes": 2147483648,
+    "nonzero_joint_terms": 248,
+    "lcd_codes": 16,
+    "mean_hull_dim": "15/2",
+    "var_hull_dim": "15/8"
+  }
+]

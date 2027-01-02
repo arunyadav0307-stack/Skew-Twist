@@ -1,0 +1,70 @@
+Phase 2 verification record
+Session date: 2026-12-24 (UTC)
+Branch: arena/fbca6d70-skew-twist
+Base commit: 2c30524eda6f93bd3d36c98721ab535310c084f3
+
+1. Assembler and reproducibility
+
+Command:
+  python3 build/assemble.py
+
+Output on the final reproduction run:
+  main_research_paper.tex written: 1568 lines
+  labels: 46 unique: 46
+  undefined refs: []
+  cite keys not in bib: []
+  bib items never cited: []
+
+The assembled file was copied, the assembler was run again, and `cmp -s`
+confirmed byte-for-byte reproduction:
+  ASSEMBLER_BYTE_FOR_BYTE_REPRODUCTION=PASS
+
+2. Deterministic finite checks
+
+Command:
+  python3 -B verify_all.py
+
+Exit status: 0
+Summary:
+  30/30 checks PASS
+
+Section F rechecked the explicit Regime-B counterexample properties used in
+Proposition 3.11, including F5--F8. Section G rechecked the displayed
+one-generator closed-form spot checks. These are exact finite checks of the
+displayed objects, not proofs of universal statements and not novelty proofs.
+
+3. TeX structure and bibliography checks
+
+  TEX_ENVIRONMENT_BALANCE=PASS 77 environments
+  REFERENCE_AND_BIBLIOGRAPHY_CHECK=PASS 46 labels, 26 citation keys, 26 bib items
+
+The independent structure check confirmed balanced begin/end environments,
+no undefined references, no missing bibliography items, and no uncited
+bibliography items. This is not a LaTeX compilation.
+
+4. Deliverable structure
+
+  DELIVERABLE_STRUCTURE=PASS eight report parts, five manuscript contributions, six matrix rows
+
+5. Diff and whitespace checks
+
+  GIT_DIFF_CHECK=PASS
+
+A word-level diff of `build/conclusion.tex` and `main_research_paper.tex`
+showed only the targeted Regime-B conclusion correction and associated line
+reflow. No raw core theorem, proof, example, parameter, bibliography entry,
+or verifier was edited.
+
+6. Final file hashes (SHA-256)
+
+  fdcd9d0221731a461c7d175a31fa182c1362d6b18f31c651d6fd65090275edef  main_research_paper.tex
+  b200072e9291377ebebf77f58ff1b41989785fd3e2539f71adab9dfdef5f5212  build/conclusion.tex
+  6d1d7e203a17b386b3117f9adbfa6e6dd4fccd61fdccfc82a73714a5d6139a0e  build/assemble.py
+  d633665254e704d2e0ac3edc9d608d914150b4b1b1354a8c2bdbd48ee17ee074  examples/phase2/NOVELTY_MATRIX.md
+  abc14dd6e6ea3f27c1bc9fed1b652757bbf0d5a96ce8015146d1bb46f24202b7  examples/phase2/PHASE2_MANUSCRIPT_NOVELTY_REPORT.md
+
+7. Explicit non-checks and limits
+
+No LaTeX/PDF compilation was run. No exhaustive literature census was run.
+Near-miss literature and finite computations were not treated as novelty
+proofs. Exact quantum parameter-record status remains unresolved.

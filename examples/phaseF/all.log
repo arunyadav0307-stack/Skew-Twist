@@ -1,0 +1,66 @@
+RegimeA F2 n=1 lambda=1: codes=16 checks=16 failures=0
+RegimeA F3 n=1 lambda=1: codes=28 checks=28 failures=0
+RegimeA F3 n=1 lambda=2: codes=28 checks=28 failures=0
+RegimeA F3 n=2 lambda=2: codes=184 checks=184 failures=0
+RegimeA F4 n=1 lambda=1: codes=44 checks=88 failures=0
+RegimeA F4 n=1 lambda=2: codes=44 checks=88 failures=0
+RegimeA F4 n=1 lambda=3: codes=44 checks=88 failures=0
+RegimeA F4 n=3 lambda=2: codes=8324 checks=16648 failures=0
+RegimeA F4 n=3 lambda=3: codes=8324 checks=16648 failures=0
+RegimeA F9 n=1 lambda=1: codes=184 checks=368 failures=0
+RegimeA F9 n=1 lambda=2: codes=184 checks=368 failures=0
+RegimeA F9 n=1 lambda=3: codes=184 checks=368 failures=0
+RegimeA F9 n=1 lambda=4: codes=184 checks=368 failures=0
+RegimeA F9 n=1 lambda=5: codes=184 checks=368 failures=0
+RegimeA F9 n=1 lambda=6: codes=184 checks=368 failures=0
+RegimeA F9 n=1 lambda=7: codes=184 checks=368 failures=0
+RegimeA F9 n=1 lambda=8: codes=184 checks=368 failures=0
+RegimeA F9 n=2 lambda=4: codes=13288 checks=26576 failures=0
+RegimeA F9 n=2 lambda=5: codes=13288 checks=26576 failures=0
+RegimeA F9 n=2 lambda=7: codes=13288 checks=26576 failures=0
+RegimeA F9 n=2 lambda=8: codes=13288 checks=26576 failures=0
+Random F4 Regime A: codes=500 failures=0 options=5
+Random F4 Regime B: codes=500 failures=0 options=1
+Random F4 Regime C: codes=500 failures=0 options=3
+Random F9 Regime A: codes=500 failures=0 options=12
+Random F9 Regime B: codes=500 failures=0 options=4
+Random F9 Regime C: codes=500 failures=0 options=8
+Quantum M01: printed=1 Euclidean=1 symplectic=1 tests=82
+Quantum M02: printed=1 Euclidean=1 symplectic=1 tests=2
+Quantum M03a: K=0, D subset E=True
+Quantum M04: printed=1 Euclidean=1 symplectic=1 tests=2
+Quantum M05: printed=1 Euclidean=1 symplectic=1 tests=162
+Quantum M06: printed=2 Euclidean=2 symplectic=2 tests=483
+Quantum M07: printed=2 Euclidean=2 symplectic=2 tests=58088
+Quantum M08: printed=1 Euclidean=1 symplectic=1 tests=162
+Quantum M09: printed=1 Euclidean=1 symplectic=1 tests=2
+Quantum M10: printed=1 Euclidean=1 symplectic=1 tests=2
+Quantum M11: printed=1 Euclidean=1 symplectic=1 tests=2
+Quantum M12: printed=1 Euclidean=1 symplectic=1 tests=2
+Quantum M13: printed=1 Euclidean=1 symplectic=1 tests=162
+Quantum M14: K=0, D subset E=True
+Quantum M15: K=0, D subset E=True
+Quantum N01: printed=2 Euclidean=2 symplectic=2 tests=38
+Quantum N02: printed=2 Euclidean=2 symplectic=2 tests=20
+Quantum N03: printed=2 Euclidean=2 symplectic=2 tests=56
+Quantum N04: printed=2 Euclidean=2 symplectic=2 tests=65
+Quantum N05: printed=2 Euclidean=2 symplectic=2 tests=51
+Quantum N06: printed=2 Euclidean=2 symplectic=2 tests=115
+Quantum N07: printed=2 Euclidean=2 symplectic=2 tests=202
+Quantum N08: printed=2 Euclidean=2 symplectic=2 tests=1547
+Quantum N09: printed=3 Euclidean=3 symplectic=3 tests=3403
+Trace M10: {'id': 'M10', 'N': 3, 'q': 4, 'E_dimension': 1, 'E_elements_tested_per_side_candidate': 4, 'trace_side_candidates_tested': 64, 'euclidean_side_candidates_tested': 64, 'trace_side_size': 16, 'euclidean_side_size': 16, 'factor_spaces_equal': True, 'product_pairs_checked_by_factorization': 256, 'trace_product_pairs_enumerated': 256, 'euclidean_product_pairs_enumerated': 256, 'full_product_digests_equal': True, 'full_product_sets_equal': True, 'full_phase_space_size': 4096}
+Trace M12: {'id': 'M12', 'N': 6, 'q': 4, 'E_dimension': 1, 'E_elements_tested_per_side_candidate': 4, 'trace_side_candidates_tested': 4096, 'euclidean_side_candidates_tested': 4096, 'trace_side_size': 1024, 'euclidean_side_size': 1024, 'factor_spaces_equal': True, 'product_pairs_checked_by_factorization': 1048576, 'trace_product_pairs_enumerated': 1048576, 'euclidean_product_pairs_enumerated': 1048576, 'full_product_digests_equal': True, 'full_product_sets_equal': True, 'full_phase_space_size': 16777216}
+Trace M01: {'id': 'M01', 'N': 3, 'q': 9, 'E_dimension': 1, 'E_elements_tested_per_side_candidate': 9, 'trace_side_candidates_tested': 729, 'euclidean_side_candidates_tested': 729, 'trace_side_size': 81, 'euclidean_side_size': 81, 'factor_spaces_equal': True, 'product_pairs_checked_by_factorization': 6561, 'trace_product_pairs_enumerated': 6561, 'euclidean_product_pairs_enumerated': 6561, 'full_product_digests_equal': True, 'full_product_sets_equal': True, 'full_phase_space_size': 531441}
+Trace M13: {'id': 'M13', 'N': 3, 'q': 9, 'E_dimension': 1, 'E_elements_tested_per_side_candidate': 9, 'trace_side_candidates_tested': 729, 'euclidean_side_candidates_tested': 729, 'trace_side_size': 81, 'euclidean_side_size': 81, 'factor_spaces_equal': True, 'product_pairs_checked_by_factorization': 6561, 'trace_product_pairs_enumerated': 6561, 'euclidean_product_pairs_enumerated': 6561, 'full_product_digests_equal': True, 'full_product_sets_equal': True, 'full_phase_space_size': 531441}
+Criteria F4 n=1 lambda=1 kappa=0 regime=A k=1 h=1 dimW=1 dimAnn=0 ambient_exhaustive=True
+Criteria F4 n=1 lambda=1 kappa=1 regime=A k=1 h=1 dimW=1 dimAnn=0 ambient_exhaustive=True
+Criteria F4 n=2 lambda=1 kappa=0 regime=C k=1 h=1 dimW=2 dimAnn=1 ambient_exhaustive=True
+Criteria F4 n=2 lambda=1 kappa=1 regime=C k=2 h=1 dimW=1 dimAnn=0 ambient_exhaustive=True
+Criteria F4 n=3 lambda=1 kappa=1 regime=B k=3 h=1 dimW=1 dimAnn=0 ambient_exhaustive=False
+Criteria F9 n=1 lambda=1 kappa=0 regime=A k=1 h=1 dimW=1 dimAnn=0 ambient_exhaustive=True
+Criteria F9 n=1 lambda=1 kappa=1 regime=A k=1 h=1 dimW=1 dimAnn=0 ambient_exhaustive=True
+Criteria F9 n=2 lambda=3 kappa=1 regime=B k=2 h=2 dimW=2 dimAnn=0 ambient_exhaustive=False
+Criteria F9 n=3 lambda=1 kappa=1 regime=C k=3 h=1 dimW=1 dimAnn=0 ambient_exhaustive=False
+WROTE /home/user/Skew-Twist/examples/phaseF/phaseF_results_all.json
+FAILURES=0

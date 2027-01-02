@@ -1,0 +1,127 @@
+Skew-Twist Phase D package manifest
+===================================
+
+Branch: arena/fbca6d70-skew-twist
+Source snapshot named in verify_all_output.txt: 0fa214a16e7705504d45838527c463d1fbcff847
+Source snapshot date: 2026-12-27 UTC
+Protected-text comparison baseline: d001985c702125590d320f305596cf3a07aa5a95
+
+Canonical sources and entry points
+----------------------------------
+Canonical repaired body: build/manuscript_body.tex
+Assembler: build/assemble.py
+Generated Phase A fragment: examples/phaseA/phaseA_section.tex
+Generated manuscript: main_research_paper.tex (do not hand-edit)
+Reproduction entry point: reproduce_all.py
+Table/CSV checker: examples/phaseA/phaseA_table_check.py
+Generated manuscript SHA-256: 429a71c66d3db6ba9b79e08d8d62326680414e713cfb82404ff0175c1751e77a
+Generated manuscript lines: 1850
+Generated manuscript labels: 54 total; 54 unique
+Bibliography entries: 28
+
+Reproduction and measured runtime
+---------------------------------
+Run: python3 -B reproduce_all.py
+The entry point uses only the Python standard library and prints the Python
+version, per-step durations, per-step PASS/FAIL results, and total runtime.
+Measured representative runtime on Python 3.11.2: 14.219 seconds total.
+Execution order: verify_all.py; Phase A verifier; Phase A table generator;
+manuscript assembler; Tables 1-6 CSV checker; Phase 5.2; Phase 10 quotient check;
+flat-source ZIP TeX freshness guard.  Thus there are seven Python scripts plus
+one archive guard, eight steps in total.  Any failed step makes the entry point
+exit nonzero after reporting all steps.
+
+Current step results
+--------------------
+verify_all.py: PASS, 36/36 checks, 0 failures.
+Phase A verifier: PASS, 35/35 rows, 0 failures; TOTAL_ROWS=35.
+Phase A table generator: PASS, 25 printed cases (16 main + 9 supplementary),
+  35 verification rows retained.
+Manuscript assembler: PASS, 54 unique labels, undefined refs/citations/bib
+  inconsistencies all empty.
+Tables 1-6 CSV checker: PASS, 6/6 tables, 25 distinct printed cases,
+  75 table-row instances, 525 data cells, 216 generator coefficients,
+  0 failures.
+Phase 5.2 regression: PASS at script level (1/1; 0 failures); independent
+  assertions completed.
+Phase 10 quotient regression: PASS, 23/23 subspaces, 0 failures.
+Flat-source ZIP TeX freshness: PASS; archived TeX is byte-identical to the
+  current main_research_paper.tex.
+Overall entry-point result: SCRIPTS_PASS=8; SCRIPTS_FAIL=0.
+
+Flat source archive
+-------------------
+Archive: submission/latex_source_flat.zip
+Archive SHA-256: 584db6b93de18a2b06949e9c560b4d9f0f454d2f3e3470c01c7af803d4f7e023
+Members: main_research_paper.tex; elsarticle.cls; elsarticle-num.bst
+The archived TeX, class, and BST were read back and matched their current
+sources.  submission/build_manuscript.sh pins the refreshed archive hash.
+
+Clean reproduction bundle
+-------------------------
+Command: bash submission/make_clean_bundle.sh
+Generated output: submission/clean_bundle.zip (intentionally not committed)
+Members: 22
+Bytes: 179915
+SHA-256: b22bcbe10517f1bed22c0eb7cbcaa1ac44b9b4dfba6aaf8e3d3168eb51557603
+The complete member list is in submission/CLEAN_BUNDLE.md.  A fresh extraction
+passed reproduce_all.py with 8/8 steps and 0 failures.  The bundle excludes
+archive/, phase reports, PDFs, generated build products, and itself.
+
+Case inventory and table reproducibility
+----------------------------------------
+Printed manuscript cases: 25 = 16 main rows + M07-M15 (9 supplementary rows).
+Verification rows retained: 35; ROWS_PASS=35; ROWS_FAIL=0.
+Audit-only A01-A10 rows remain in examples/phaseA/phaseA_recomputed.csv and
+examples/phaseA/phaseA_verification.txt, not in the printed supplementary tables.
+The six table environments are checked cell by cell against the CSV, including
+all raw-generator coefficients.  The generated manuscript contains the same
+Phase A fragment as examples/phaseA/phaseA_section.tex.
+
+PDF and final release asset
+---------------------------
+The final exact-commit PDF is built by the existing current-paper-package
+workflow.  Its final commit, release tag/download link, page count, and PDF
+SHA-256 are recorded in that run and its release metadata; historical repository
+PDFs are not substitutes.  The final release contains one asset,
+skew_twist_paper_package.zip, only after a successful exact-commit build.
+Visual inspection was NOT PERFORMED; this is not a submission-readiness claim.
+
+Historical output archive
+-------------------------
+Superseded early-phase output logs are under archive/.  See archive/README.md:
+they are historical and are not current evidence.  That file lists every moved
+file still referenced by current scripts and states that historical scripts will
+not run unchanged.  The root verify_all_output.txt is the current 36/36 snapshot
+with the corrected 2026-12-27 source-commit date; the old Phase 3 snapshot is
+preserved as archive/verify_all_output_phase3.txt.
+
+Protected-text diff summary
+---------------------------
+Compared with d001985c702125590d320f305596cf3a07aa5a95, the expanded audit
+reports byte identity after only the two existing optional example-title
+normalizations and the single exact ex:B phrase replacement: theorem 4/4;
+proposition 8/8; lemma 6/6; proof 21/21; remark 6/6; example 2/2.  The Phase A
+table fragment is outside those protected environments and was regenerated for
+the requested notation coverage.  No other protected environment body was changed.
+
+Open author notation decisions
+------------------------------
+The h_A/h_kappa and S collisions remain open author decisions, as recorded in
+submission/NOTATION_REPORT.md.  They were not silently resolved or reclassified
+as new mathematical claims in Phase D.
+
+Declaration status
+------------------
+The generated manuscript retains the Declarations section.  No Declarations
+wording was changed in Phase D, and no author declaration or approval was
+invented.  Generated TeX contains zero AUTHOR INPUT REQUIRED occurrences; the
+current PDF-text check is performed by the exact-commit hosted build rather than
+inferred from a historical PDF.  Unconfirmed items remain marked in
+submission/declarations.md and the author-input registers.
+
+Workflow constraint
+-------------------
+No CI workflow files were changed for Phase D.  The existing packaging workflow
+is used once for the final asset after the single final commit and push; PR #1
+remains open and unmerged.

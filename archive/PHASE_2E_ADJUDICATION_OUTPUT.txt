@@ -1,0 +1,94 @@
+==== (A) CE-T0c(a),(b) reproduction: F9, n=2, kappa=0, lam=3, nu=6 ====
+(a) dimC=1 dimh=1 Tlam(h)=h: True  Tnu(h)=h: False
+(b) dimC=5 dimh=1 h=[(0, 0, 0, 0, 1, 7)]
+    Tlam(h)=h: False (docs claim False)   Tnu(h)=h: True (docs claim True)
+
+==== (B) adjoint identity: stated vs correct ====
+F4, n=3, lam=1, kappa=0, 300 random pairs x 3 blocks (900 checks):
+  stated '<T_l x,y> = lam<x,T_nu y>'        FAILS 636 times
+  correct '<T_l x,y> = <x,T_nu^{-1} y>'     FAILS 0 times
+  '<T_l x, T_nu y> = <x,y>'                FAILS 0 times
+  C^{perp} is T_nu-invariant (nu-QT): True
+  n=1, lam=2: stated lhs=2, stated rhs=1 (equal? False); correct rhs=2 (equal? True)
+
+==== (C) Lemma (dagger): (ab)^dag = lam^{-1} x a^dag b^dag ? ====
+Regime B  F9 n=2 (lam=3, n=2, kappa=0): holds 31, FAILS 169
+   counterexample a=(1, 5) b=(6, 7): (ab)^dag=(2, 7) vs formula=(2, 8)
+F9 n=2: x^2 - lam irreducible for lam in [4, 5, 7, 8]
+Regime A  F9 n=2 (lam=4, n=2, kappa=0): holds 43, FAILS 157
+   counterexample a=(2, 6) b=(5, 8): (ab)^dag=(8, 8) vs formula=(8, 1)
+Regime A  F9 n=2 (lam=5, n=2, kappa=0): holds 47, FAILS 153
+   counterexample a=(2, 1) b=(4, 4): (ab)^dag=(0, 6) vs formula=(0, 5)
+Regime A  F9 n=2 (lam=7, n=2, kappa=0): holds 39, FAILS 161
+   counterexample a=(8, 7) b=(2, 1): (ab)^dag=(1, 7) vs formula=(1, 5)
+n=1       F9 n=1 (lam=4, n=1, kappa=0): holds 47, FAILS 153
+   counterexample a=(4,) b=(8,): (ab)^dag=(3,) vs formula=(8,)
+n=3 cyc   F4 n=3 (lam=1, n=3, kappa=0): holds 34, FAILS 166
+   counterexample a=(0, 0, 3) b=(1, 2, 3): (ab)^dag=(3, 2, 1) vs formula=(1, 3, 2)
+
+==== (C2) what IS the true dagger rule? (Regime A, F9 n=2) ====
+lam = 4 (Regime A), S = F9[x]/(x^2-4), a field.
+   a=(4, 3) b=(0, 1): (ab)^dag=(4, 5)  a^dag b^dag=(3, 4)  ratio c=(5, 7)  (lam^{-1}x=(0, 5))
+   a=(2, 4) b=(5, 0): (ab)^dag=(1, 7)  a^dag b^dag=(2, 1)  ratio c=(0, 5)  (lam^{-1}x=(0, 5))
+   a=(2, 0) b=(7, 8): (ab)^dag=(4, 5)  a^dag b^dag=(1, 4)  ratio c=(0, 5)  (lam^{-1}x=(0, 5))
+   a=(8, 6) b=(8, 5): (ab)^dag=(4, 3)  a^dag b^dag=(2, 4)  ratio c=(8, 0)  (lam^{-1}x=(0, 5))
+   a=(7, 5) b=(8, 3): (ab)^dag=(3, 4)  a^dag b^dag=(0, 3)  ratio c=(7, 5)  (lam^{-1}x=(0, 5))
+   a=(7, 8) b=(3, 6): (ab)^dag=(3, 5)  a^dag b^dag=(2, 3)  ratio c=(5, 3)  (lam^{-1}x=(0, 5))
+   a=(2, 0) b=(8, 2): (ab)^dag=(1, 4)  a^dag b^dag=(6, 1)  ratio c=(0, 5)  (lam^{-1}x=(0, 5))
+   a=(2, 7) b=(6, 1): (ab)^dag=(7, 5)  a^dag b^dag=(0, 7)  ratio c=(2, 5)  (lam^{-1}x=(0, 5))
+
+==== (D) (C1b)/(C1c) adjudication: h = g.W ? W S-submodule ? dim h = dim W - dim Ann(g) ? ====
+Regime B F9 n=2 lam=3: h=g.W ok 40 / bad 0 ; W S-submodule ok 40 / bad 0 ; dim h = dimW - dimAnn(g) ok 40 / bad 0
+Regime A F9 n=2 lam=4: h=g.W ok 40 / bad 0 ; W S-submodule ok 40 / bad 0 ; dim h = dimW - dimAnn(g) ok 40 / bad 0
+
+==== (E) NEW Regime-A claim: C^{perp} coordinate structure; dichotomy; bi-invariance ====
+   IFF FAIL C=[(1, 0, 2, 1, 4, 7), (0, 1, 4, 2, 2, 4)] h=[] isV=True isA0xV=False
+   IFF FAIL C=[(1, 0, 0, 0, 1, 6), (0, 1, 0, 0, 7, 1), (0, 0, 1, 0, 8, 2), (0, 0, 0, 1, 8, 8)] h=[] isV=True isA0xV=False
+   IFF FAIL C=[(1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] h=[] isV=True isA0xV=False
+Regime A F9 n=2 lam=4 kappa=0: 150 codes | dual-coord ok 150 bad 0 | dichotomy ok 150 bad 0 | iff ok 0 bad 150 | bi-inv ok 150 bad 0
+   IFF FAIL C=[(1, 0, 5), (0, 1, 7)] h=[] isV=True isA0xV=False
+   IFF FAIL C=[(1, 5, 2)] h=[] isV=True isA0xV=False
+   IFF FAIL C=[(1, 0, 1), (0, 1, 1)] h=[] isV=True isA0xV=False
+   DICHOTOMY FAIL C=[(0, 0, 1)] h=[(0, 0, 1)]
+Regime A F9 n=1 lam=4 kappa=0 (random 400): 400 codes | dual-coord ok 400 bad 0 | dichotomy ok 399 bad 1 | iff ok 1 bad 399 | bi-inv ok 400 bad 0
+   IFF FAIL C=[] h=[] isV=True isA0xV=False
+   IFF FAIL C=[] h=[] isV=True isA0xV=False
+   DICHOTOMY FAIL C=[(0, 0, 1)] h=[(0, 0, 1)]
+   DICHOTOMY FAIL C=[(0, 0, 1)] h=[(0, 0, 1)]
+   IFF FAIL C=[(0, 1, 0)] h=[] isV=True isA0xV=False
+   DICHOTOMY FAIL C=[(0, 0, 1)] h=[(0, 0, 1)]
+Regime A F3 n=1 lam=2 kappa=0 (EXHAUSTIVE k<=2): 379 codes | dual-coord ok 379 bad 0 | dichotomy ok 350 bad 29 | iff ok 5 bad 374 | bi-inv ok 379 bad 0
+   IFF FAIL C=[] h=[] isV=True isA0xV=False
+   IFF FAIL C=[] h=[] isV=True isA0xV=False
+   DICHOTOMY FAIL C=[(0, 0, 1)] h=[(0, 0, 1)]
+   DICHOTOMY FAIL C=[(0, 0, 1)] h=[(0, 0, 1)]
+   DICHOTOMY FAIL C=[(0, 0, 1)] h=[(0, 0, 1)]
+   IFF FAIL C=[(0, 1, 0)] h=[] isV=True isA0xV=False
+Regime A F4 n=1 lam=3 kappa=0 (EXHAUSTIVE k<=2): 2081 codes | dual-coord ok 2081 bad 0 | dichotomy ok 1982 bad 99 | iff ok 9 bad 2072 | bi-inv ok 2081 bad 0
+   IFF FAIL C=[(1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] h=[] isV=True isA0xV=False
+   IFF FAIL C=[(1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] h=[] isV=True isA0xV=False
+   IFF FAIL C=[(1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] h=[] isV=True isA0xV=False
+Regime A F9 n=2 lam=4 kappa=1: 100 codes | dual-coord ok 100 bad 0 | dichotomy ok 100 bad 0 | iff ok 0 bad 100 | bi-inv ok 100 bad 0
+   IFF FAIL C=[(1, 0, 4), (0, 1, 2)] h=[] isV=True isA0xV=False
+   IFF FAIL C=[(1, 6, 3)] h=[] isV=True isA0xV=False
+   IFF FAIL C=[(1, 0, 4), (0, 1, 7)] h=[] isV=True isA0xV=False
+   DICHOTOMY FAIL C=[(1, 0, 0), (0, 0, 1)] h=[(0, 0, 1)]
+   DICHOTOMY FAIL C=[(0, 0, 1)] h=[(0, 0, 1)]
+   DICHOTOMY FAIL C=[(1, 0, 0), (0, 0, 1)] h=[(0, 0, 1)]
+Regime A F9 n=1 lam=4 kappa=1 (random 400): 400 codes | dual-coord ok 400 bad 0 | dichotomy ok 397 bad 3 | iff ok 1 bad 399 | bi-inv ok 400 bad 0
+
+==== (F) nu = lambda case in Regime A (kappa=0, lam^2 = 1, lam != 1) ====
+F3 n=2 lam=2: nu=2 (nu==lam: True), x^2-lam irreducible: True
+   IFF FAIL C=[] h=[] isV=True isA0xV=False
+   IFF FAIL C=[] h=[] isV=True isA0xV=False
+   DUAL MISMATCH C=[(0, 0, 0, 0, 0, 1)] pat=(False, False, True) dual=[(1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] expected=[(1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)]
+   DICHOTOMY FAIL C=[(0, 0, 0, 0, 0, 1)] h=[(0, 0, 0, 0, 0, 1)]
+   DUAL MISMATCH C=[(0, 0, 0, 0, 0, 1)] pat=(False, False, True) dual=[(1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] expected=[(1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)]
+   DICHOTOMY FAIL C=[(0, 0, 0, 0, 0, 1)] h=[(0, 0, 0, 0, 0, 1)]
+   DUAL MISMATCH C=[(0, 0, 0, 0, 1, 0)] pat=(False, False, True) dual=[(1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 0, 1, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)] expected=[(1, 0, 0, 0, 0, 0), (0, 1, 0, 0, 0, 0), (0, 0, 0, 0, 1, 0), (0, 0, 0, 0, 0, 1)]
+   DICHOTOMY FAIL C=[(0, 0, 0, 0, 1, 0)] h=[(0, 0, 0, 0, 1, 0)]
+   IFF FAIL C=[(0, 0, 0, 1, 0, 0)] h=[] isV=True isA0xV=False
+Regime A nu=lam F3 n=2 lam=2: 266086 codes | dual-coord ok 96458 bad 169628 | dichotomy ok 262298 bad 3788 | iff ok 3788 bad 262298 | bi-inv ok 262322 bad 3764
+F9 n=2 lam=2: nu=2 (nu==lam: True), x^2-lam irreducible: False
+
+==== done ====
